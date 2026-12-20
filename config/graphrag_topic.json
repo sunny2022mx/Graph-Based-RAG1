@@ -1,0 +1,70 @@
+{
+  "site_title": "GraphRAG 研究速递",
+  "site_subtitle": "Graph-Based Retrieval-Augmented Generation",
+  "site_description": "跟踪图结构检索、知识图谱增强生成、图上的多跳检索与长期记忆。",
+  "language": "zh-CN",
+  "timezone": "Asia/Shanghai",
+  "update_every_days": 3,
+  "max_results_per_query": 25,
+  "max_papers_per_report": 12,
+  "relevance_threshold": 2,
+  "arxiv_categories": ["cs.AI", "cs.IR", "cs.CL", "cs.LG"],
+  "queries": [
+    "\"graph rag\"",
+    "\"graph retrieval augmented generation\"",
+    "\"knowledge graph\" AND \"retrieval augmented generation\"",
+    "\"graph-based retrieval\" AND LLM",
+    "\"multi-hop retrieval\" AND LLM"
+  ],
+  "include_keywords": {
+    "graph rag": 8,
+    "graphrag": 8,
+    "graph retrieval augmented generation": 8,
+    "knowledge graph": 4,
+    "graph-based retrieval": 5,
+    "graph based retrieval": 5,
+    "graph neural": 2,
+    "multi-hop retrieval": 4,
+    "multi hop retrieval": 4,
+    "entity graph": 3,
+    "reasoning graph": 3,
+    "long-term memory": 2,
+    "long term memory": 2,
+    "retrieval augmented": 2,
+    "rag": 1
+  },
+  "exclude_keywords": [
+    "image classification",
+    "molecular property prediction",
+    "social network link prediction"
+  ],
+  "seed_papers": [
+    {
+      "id": "2404.16130",
+      "title": "From Local to Global: A Graph RAG Approach to Query-Focused Summarization",
+      "url": "https://arxiv.org/abs/2404.16130",
+      "date": "2024-04-24",
+      "category": "GraphRAG / global summarization",
+      "priority": "P0",
+      "reason": "GraphRAG 的基础工作，使用社区层级摘要支持跨文档的全局问题。"
+    },
+    {
+      "id": "2405.14831",
+      "title": "HippoRAG: Neurobiologically Inspired Long-Term Memory for Large Language Models",
+      "url": "https://arxiv.org/abs/2405.14831",
+      "date": "2024-05-23",
+      "category": "Graph memory / multi-hop retrieval",
+      "priority": "P0",
+      "reason": "把知识图谱和检索结合成长期记忆，适合跟踪多跳关联与增量知识。"
+    },
+    {
+      "id": "2410.05779",
+      "title": "LightRAG: Simple and Fast Retrieval-Augmented Generation",
+      "url": "https://arxiv.org/abs/2410.05779",
+      "date": "2024-10-08",
+      "category": "Graph indexing / efficient RAG",
+      "priority": "P0",
+      "reason": "代表轻量图索引路线，兼顾低层实体检索与高层关系检索。"
+    }
+  ]
+}

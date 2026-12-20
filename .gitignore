@@ -1,0 +1,31 @@
+staging_pdfs/
+.git-old-archive/
+preview-*.png
+_tmp_*.txt
+_mineru_*.json
+_mineru_*.log
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# The copied Visual SSL archive contains more than 1 GB of old source
+# artifacts. GraphRAG pages do not reference these files, so keep them local.
+assets/mineru/
+_publish_logs/
+staging_pdfs/
+
+# Legacy Visual SSL files stay on the local copy and are excluded from GitHub.
+assets/ssl-game.js
+assets/styles.css
+assets/visual-ssl.css
+data/2026-05-22.md
+data/2026-05-24.md
+issues/
+papers/
+scripts/cleanup_visual_ssl_reports.py
+scripts/build_visual_ssl_site.py
+scripts/publish_visual_ssl_site.py
+scripts/start_visual_ssl_preference_receiver.ps1
+scripts/visual_ssl_preference_receiver.py
+scripts/visual_ssl_retention_report.py
