@@ -1,5 +1,7 @@
 # GraphRAG 研究速递
 
+在线页面：[https://sunny2022mx.github.io/Graph-Based-RAG1/](https://sunny2022mx.github.io/Graph-Based-RAG1/)
+
 这是一个静态 GitHub Pages 论文速递站点，主题已经切换为 Graph-Based Retrieval-Augmented Generation。论文选择由 `config/graphrag_topic.json` 控制，包含 arXiv 检索词、关键词权重、排除词、收录数量和更新间隔。
 
 ## 本地更新
