@@ -4,12 +4,14 @@ import argparse
 import json
 import re
 import sys
-import urllib.error
+import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+
+from dblp_source import USER_AGENT, fetch_index, search_url, title_key
 
 
 ATOM = "http://www.w3.org/2005/Atom"
@@ -28,30 +30,14 @@ def arxiv_id(value: str) -> str:
     return match.group(1) if match else value.strip()
 
 
-def query_arxiv(query: str, max_results: int) -> list[dict]:
-    params = urllib.parse.urlencode(
-        {
-            "search_query": f"({query})",
-            "start": 0,
-            "max_results": max_results,
-            "sortBy": "submittedDate",
-            "sortOrder": "descending",
-        }
-    )
-    payload = b""
-    last_error: Exception | None = None
-    for scheme in ("https", "http"):
-        url = f"{scheme}://export.arxiv.org/api/query?{params}"
-        request = urllib.request.Request(url, headers={"User-Agent": "graphrag-digest/2.0"})
-        try:
-            with urllib.request.urlopen(request, timeout=45) as response:
-                payload = response.read()
-            break
-        except (urllib.error.URLError, TimeoutError) as exc:
-            last_error = exc
-    if not payload:
-        raise last_error or RuntimeError("arXiv API returned no data")
+def query_arxiv(params: dict) -> list[dict]:
+    url = "https://export.arxiv.org/api/query?" + urllib.parse.urlencode(params)
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(request, timeout=45) as response:
+        return parse_arxiv(response.read())
 
+
+def parse_arxiv(payload: bytes) -> list[dict]:
     root = ET.fromstring(payload)
     papers: list[dict] = []
     for entry in root.findall(f"{{{ATOM}}}entry"):
@@ -66,9 +52,9 @@ def query_arxiv(query: str, max_results: int) -> list[dict]:
         ]
         categories = [
             node.attrib.get("term", "")
-            for node in entry.findall("{http://arxiv.org/schemas/atom}category")
+            for node in entry.findall(f"{{{ATOM}}}category")
         ]
-        if ident and title:
+        if re.fullmatch(r"\d{4}\.\d{4,5}", ident) and title and abstract:
             papers.append(
                 {
                     "id": ident,
@@ -91,7 +77,7 @@ def score_paper(paper: dict, config: dict) -> tuple[int, list[str]]:
     score = 0
     hits: list[str] = []
     for keyword, weight in config.get("include_keywords", {}).items():
-        if keyword.lower() in blob:
+        if re.search(r"\b" + re.escape(keyword.lower()) + r"\b", blob):
             score += int(weight)
             hits.append(keyword)
     for keyword in config.get("exclude_keywords", []):
@@ -106,7 +92,7 @@ def split_sentences(text: str) -> list[str]:
     text = clean_text(text)
     if not text:
         return []
-    pieces = re.split(r"(?<=[.!?。！？])\s+", text)
+    pieces = re.split(r"(?<=[.!?])\s+|(?<=[。！？])", text)
     return [piece.strip() for piece in pieces if piece.strip()]
 
 
@@ -124,128 +110,152 @@ def infer_category(title: str, abstract: str) -> str:
 
 
 def editorial_fields(paper: dict, category: str, priority: str, hits: list[str]) -> dict:
-    title = paper.get("title", "这篇论文")
-    abstract = clean_text(paper.get("abstract", paper.get("summary", "")))
-    sentences = split_sentences(abstract)
-    first = sentences[0] if sentences else "摘要没有提供可直接拆分的研究问题描述。"
-    second = sentences[1] if len(sentences) > 1 else "摘要没有展开方法细节，需结合原文方法图和算法段落核对。"
-    third = sentences[2] if len(sentences) > 2 else "摘要没有给出足够的实验细节，建议直接查看原文表格。"
-    fourth = sentences[3] if len(sentences) > 3 else ""
-    blob = f"{title} {abstract}".lower()
-
-    if "global" in blob and "summar" in blob:
-        quick = "用图上的社区层级摘要回答跨文档的全局问题。"
-    elif "memory" in blob or "hipporag" in blob:
-        quick = "把图结构当作可更新的长期记忆，重点解决多跳关联的保存与检索。"
-    elif "hypergraph" in blob or "multi-hop" in blob or "multi hop" in blob:
-        quick = "围绕多跳问题设计图上的路径检索，让证据链比单段相似度更完整。"
-    elif "evidence" in blob or "ground" in blob:
-        quick = "把图上的可达性和可验证证据分开，关注答案是否真的有来源支撑。"
-    elif "index" in blob or "efficient" in blob or "light" in blob:
-        quick = "用更轻量的图索引降低 GraphRAG 的构建或查询成本。"
-    else:
-        quick = "从图结构、知识组织或检索路径切入改进 RAG。"
-
-    method_hint = "摘要中的方法描述需要结合原文核对。"
-    if any(word in blob for word in ("community", "cluster", "hierarch")):
-        method_hint = "重点看社区发现、层级摘要和查询路由如何串起来。"
-    elif any(word in blob for word in ("pagerank", "diffusion", "propagation", "gnn")):
-        method_hint = "重点看图传播或图神经网络如何把问题扩展到相关节点。"
-    elif any(word in blob for word in ("agent", "planner", "decompose")):
-        method_hint = "重点看问题分解、检索动作和最终证据合并是否形成闭环。"
-    elif any(word in blob for word in ("temporal", "time", "bi-temporal")):
-        method_hint = "重点看时间约束如何进入图检索和最终答案合成。"
-
-    evidence = fourth or "摘要未列出具体指标，需在原文中核对数据集、基线、消融和成本。"
-    limitation = "建议核对图构建误差、检索预算、数据集覆盖范围，以及收益是否来自额外的模型或更长上下文。"
-    summary = (
-        f"{quick} 论文要解决的问题是：{first} "
-        f"方法上，摘要描述：{second} "
-        f"实验或分析结果包括：{third} "
-        f"从 GraphRAG 视角，{method_hint} 阅读时优先检查证据链、图构建成本和对比基线。"
-    )
+    # New records without editorial notes use the authors' actual sentences.
+    # Do not infer a result or an experiment from a sentence's position.
+    sentences = split_sentences(paper.get("abstract", ""))
+    summary = (" ".join(sentences[:2]) + " […] " + " ".join(sentences[-2:])
+               if len(sentences) > 4 else " ".join(sentences))
     return {
-        "category": category,
-        "priority": priority,
-        "quick_summary": quick,
-        "summary": summary,
-        "problem": f"论文要解决的问题是：{first}",
-        "method": f"方法摘要：{second} {method_hint}",
-        "contribution": f"摘要给出的贡献或结果：{third}",
-        "evidence": f"证据摘要：{evidence}",
-        "limitations": limitation,
-        "reading_order": "先看问题定义和方法总图，再看检索/图构建消融，最后核对端到端生成指标。",
-        "keywords": hits[:8],
+        "category": category, "priority": priority, "keywords": hits[:8],
+        "quick_summary": sentences[0] if sentences else paper["title"],
+        "summary": summary, "excerpt": True,
     }
 
 
+def annotate(paper: dict, config: dict) -> dict:
+    score, hits = score_paper(paper, config)
+    category = paper.get("category") or infer_category(paper["title"], paper.get("abstract", ""))
+    fields = editorial_fields(paper, category, paper.get("priority") or priority_for(score), hits)
+    custom = config.get("editorial_overrides", {}).get(paper["id"], {})
+    annotated = {**paper, "score": score, "hits": hits, **fields, **custom}
+    if custom.get("summary"):
+        annotated.pop("excerpt", None)
+    annotated["reason"] = annotated["summary"]
+    return annotated
+
+
 def seed_rows(config: dict) -> list[dict]:
-    rows: list[dict] = []
-    for seed in config.get("seed_papers", []):
-        paper = dict(seed)
-        paper.setdefault("abstract", seed.get("reason", ""))
-        paper.setdefault("summary", seed.get("reason", ""))
-        paper.setdefault("authors", [])
-        paper.setdefault("categories", [])
-        paper.setdefault("score", 100)
-        paper.setdefault("hits", ["seed paper"])
-        paper["is_seed"] = True
-        fields = editorial_fields(paper, seed.get("category", "GraphRAG / RAG"), seed.get("priority", "P1"), ["seed paper"])
-        paper.update(fields)
-        paper["reason"] = paper["summary"]
-        rows.append(paper)
-    return rows
+    return [annotate(dict(seed, is_seed=True, published=seed["date"], authors=[],
+                          categories=[], abstract=seed["reason"]), config)
+            for seed in config.get("seed_papers", [])]
 
 
-def collect(config: dict) -> list[dict]:
-    by_id: dict[str, dict] = {}
-    errors: list[str] = []
-    for query in config.get("queries", []):
+def read_json(path: Path, default):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+
+
+def history(folder: Path, day: str) -> tuple[set[str], set[str]]:
+    ids, titles = set(), set()
+    for path in folder.glob("20??-??-??.json"):
+        if path.stem < day:
+            for item in read_json(path, []):
+                ids.add(item["id"])
+                titles.add(title_key(item["title"]))
+    for path in folder.glob("20??-??-??.md"):
+        if path.stem < day and not path.with_suffix(".json").exists():
+            ids.update(re.findall(r"arxiv\.org/abs/(\d{4}\.\d{4,5})", path.read_text(encoding="utf-8")))
+    return ids, titles
+
+
+def dblp_candidates(index: dict, config: dict, seen: set[str], day: str) -> list[dict]:
+    notes = config.get("editorial_overrides", {})
+    entries = [x for x in index["papers"] if x.get("arxiv_id") and x["year"] <= day[:4]]
+    # Sort the first batch by editorial choice. Later additions take precedence.
+    entries.sort(key=lambda x: (
+        x["arxiv_id"] in seen, max(x["first_seen"], x.get("updated_on", "")) != day,
+        x["venue"] == "CoRR", x["arxiv_id"] not in notes,
+        -int(x["year"]), notes.get(x["arxiv_id"], {}).get("priority", "P2"),
+        -int(x["arxiv_id"].replace(".", "")), x["url"],
+    ))
+    return entries
+
+
+def choose(papers: list[dict], seeds: list[dict], limit: int, quota: int,
+           seen: set[str], past_titles: set[str]) -> list[dict]:
+    result = []
+    titles = {title_key(x["title"]) for x in seeds}
+    ids = {x["id"] for x in seeds}
+    slots = max(0, limit - len(seeds))
+    def select(items, n):
+        for paper in items:
+            if n <= 0 or len(result) >= slots:
+                break
+            ident, key = paper["id"], title_key(paper["title"])
+            if ident in ids or key in titles:
+                continue
+            result.append(paper)
+            titles.add(key)
+            ids.add(ident)
+            n -= 1
+
+    fresh = [x for x in papers if x["id"] not in seen and title_key(x["title"]) not in past_titles]
+    for batch in (fresh, papers):
+        select((x for x in batch if "dblp" in x), max(0, quota - sum("dblp" in x for x in result)))
+        select((x for x in batch if "dblp" not in x), slots)
+        select(batch, slots)
+    return result + seeds[:limit]
+
+
+def collect(config: dict, folder: Path, day: str) -> tuple[list[dict], dict]:
+    term = config["dblp_query"].strip().rstrip("。")
+    if not term:
+        raise ValueError("Missing DBLP search term")
+    old = read_json(folder / "dblp.json", {})
+    try:
+        index = fetch_index(term, day, old)
+    except (OSError, ValueError, KeyError) as exc:
+        if old.get("query") != term or not old.get("papers"):
+            raise
+        print(f"DBLP unavailable, retaining index from {old['checked']}: {exc}", file=sys.stderr)
+        index = old
+
+    seen, past_titles = history(folder, day)
+    limit = int(config["max_papers_per_report"])
+    quota = min(limit, int(config["dblp_picks"]))
+    candidates = dblp_candidates(index, config, seen, day)
+    by_id = {row["arxiv_id"]: row for row in candidates}
+    by_title = {title_key(row["title"]): row for row in index["papers"] if row["year"] <= day[:4]}
+    selected_ids = list(by_id)[:max(quota * 2, 12)]
+    requests = []
+    if selected_ids:
+        requests.append({"id_list": ",".join(selected_ids), "max_results": len(selected_ids)})
+    for query in config["queries"]:
+        requests.append({"search_query": f"({query})", "start": 0,
+                         "max_results": int(config["max_results_per_query"]),
+                         "sortBy": "submittedDate", "sortOrder": "descending"})
+
+    pool = {}
+    for i, params in enumerate(requests):
+        if i:
+            time.sleep(3.1)
         try:
-            results = query_arxiv(query, int(config.get("max_results_per_query", 25)))
-        except Exception as exc:
-            errors.append(f"{query}: {exc}")
+            results = query_arxiv(params)
+        except (OSError, ET.ParseError, ValueError) as exc:
+            print(f"arXiv query {i + 1} unavailable: {exc}", file=sys.stderr)
             continue
         for paper in results:
-            score, hits = score_paper(paper, config)
-            if score < int(config.get("relevance_threshold", 2)):
+            ident = paper["id"]
+            if not paper["published"] or paper["published"] > day:
                 continue
-            current = by_id.get(paper["id"])
-            if current is None or score > current["score"]:
-                paper.update(score=score, hits=hits)
-                by_id[paper["id"]] = paper
+            record = by_id.get(ident) or by_title.get(title_key(paper["title"]))
+            if record:
+                paper["dblp"] = record
+            paper = annotate(paper, config)
+            if paper["score"] >= int(config["relevance_threshold"]):
+                pool[ident] = paper
 
-    ranked = sorted(by_id.values(), key=lambda item: (item["score"], item.get("date", "")), reverse=True)
-    limit = int(config.get("max_papers_per_report", 12))
     seeds = seed_rows(config)
-    seed_by_id = {item["id"]: item for item in seeds}
-    # Keep a stable foundations shelf while giving the current issue's new
-    # work the lead positions. A seed that also appears in arXiv results uses
-    # its curated local entry so it is not duplicated.
-    fresh = [paper for paper in ranked if paper["id"] not in seed_by_id]
-    selected = fresh[: max(0, limit - len(seeds))] + seeds
-    for paper in selected:
-        if "summary" not in paper or not paper.get("summary"):
-            paper["summary"] = paper.get("abstract", "")
-        category = paper.get("category") or infer_category(paper.get("title", ""), paper.get("abstract", ""))
-        priority = paper.get("priority") or priority_for(int(paper.get("score", 0)))
-        paper.update(editorial_fields(paper, category, priority, paper.get("hits", [])))
-        paper.update(config.get("editorial_overrides", {}).get(paper["id"], {}))
-        paper["reason"] = paper["summary"]
-    priority_order = {"P0": 0, "P1": 1, "P2": 2, "P3": 3}
-    selected.sort(
-        key=lambda item: (
-            bool(item.get("is_seed")),
-            priority_order.get(item.get("priority", "P2"), 2),
-            -int(item.get("score", 0)),
-            item.get("date", ""),
-        )
-    )
-    if errors:
-        print("arXiv query warnings:", file=sys.stderr)
-        for error in errors:
-            print(f"- {error}", file=sys.stderr)
-    return selected[: max(limit, len(seeds))]
+    if not set(pool).difference(x["id"] for x in seeds):
+        return [], index
+    rank = {ident: i for i, ident in enumerate(by_id)}
+    ranked = sorted(pool.values(), key=lambda x: (
+        rank.get(x["id"], len(rank)), x.get("excerpt", False),
+        -date.fromisoformat(x["published"]).toordinal(), -x["score"], x["id"]
+    ))
+    papers = choose(ranked, seeds, limit, quota, seen, past_titles)
+    if not any("dblp" in x for x in papers):
+        print("Warning: no DBLP abstracts available. Full bibliographic index retained.", file=sys.stderr)
+    return papers, index
 
 
 def priority_for(score: int) -> str:
@@ -263,7 +273,7 @@ def report_markdown(papers: list[dict], config: dict, run_date: str) -> str:
         f"# {config.get('site_title', 'GraphRAG 研究速递')} - {run_date}",
         "",
         f"> 检索日期：{run_date}。主题：{config.get('site_subtitle', 'Graph-Based Retrieval-Augmented Generation')}。",
-        "> 检索范围：arXiv cs.AI、cs.IR、cs.CL、cs.LG，按配置中的 GraphRAG 关键词去重和排序。",
+        f"> 每日检索 [DBLP]({search_url(config['dblp_query'])}) 和 arXiv。本期 {sum('dblp' in p for p in papers)} 篇附 DBLP 题录。报告日期为选编日期。",
         "",
         "## 论文索引",
         "",
@@ -274,14 +284,17 @@ def report_markdown(papers: list[dict], config: dict, run_date: str) -> str:
         score = int(paper.get("score", 0))
         priority = paper.get("priority") or priority_for(score)
         category = paper.get("category") or infer_category(paper.get("title", ""), paper.get("abstract", ""))
-        quick = clean_text(paper.get("quick_summary", paper.get("summary", ""))).replace("|", " ")[:240]
-        lines.append(f"| {priority} | [{paper['title']}]({paper['url']}) | {category} | {score} | {quick} |")
+        quick = clean_text(paper["summary"]).replace("|", " ")
+        if record := paper.get("dblp"):
+            category = f"[{record['venue']} {record['year']}]({record['url']}) · {category}"
+        title = paper["title"].replace("|", " ")
+        lines.append(f"| {priority} | [{title}]({paper['url']}) | {category} | {score} | {quick} |")
     lines.extend(
         [
             "",
             "## 主题说明",
             "",
-            f"本期重点覆盖 {', '.join(config.get('include_keywords', {}).keys())}。每篇论文的详细卡片由摘要自动拆成问题、方法、贡献、证据和边界五个部分，精读结论请以原文为准。",
+            "会议或期刊信息来自 DBLP，论文内容依据 arXiv 摘要整理。预印本与正式出版版本可能有差异。",
             "",
         ]
     )
@@ -289,17 +302,28 @@ def report_markdown(papers: list[dict], config: dict, run_date: str) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Fetch GraphRAG papers from arXiv and write a Markdown report.")
+    parser = argparse.ArgumentParser(description="Fetch GraphRAG papers from DBLP and arXiv.")
     parser.add_argument("--config", type=Path, default=Path(__file__).parents[1] / "config" / "graphrag_topic.json")
     parser.add_argument("--output-dir", type=Path, default=Path(__file__).parents[1] / "reports")
-    parser.add_argument("--date", default=date.today().isoformat())
-    parser.add_argument("--offline", action="store_true", help="Use configured seed papers without querying arXiv.")
+    parser.add_argument("--date", default=datetime.now(timezone(timedelta(hours=8))).date().isoformat())
+    parser.add_argument("--offline", action="store_true", help="Check the saved reports without querying or writing.")
     args = parser.parse_args()
     config = load_config(args.config)
-    papers = seed_rows(config) if args.offline else collect(config)
+    args.date = date.fromisoformat(args.date).isoformat()
+    if args.offline:
+        print(f"Saved digest: {len(read_json(args.output_dir / 'latest.json', []))} papers")
+        return
+    papers, index = collect(config, args.output_dir, args.date)
     if not papers:
-        raise SystemExit("No papers matched. Edit include_keywords or lower relevance_threshold in the config.")
+        if not (args.output_dir / "latest.json").exists() or index["checked"] != args.date:
+            raise SystemExit("No usable abstracts or fresh DBLP index. Preserving the last digest.")
+        print("::warning::No usable arXiv abstracts. Only the DBLP library will be refreshed.")
     args.output_dir.mkdir(parents=True, exist_ok=True)
+    if index:
+        (args.output_dir / "dblp.json").write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"DBLP {index['checked']}: {index['records']} records, {len(index['papers'])} unique papers")
+    if not papers:
+        return
     report = report_markdown(papers, config, args.date)
     dated = args.output_dir / f"{args.date}.md"
     latest = args.output_dir / "latest.md"

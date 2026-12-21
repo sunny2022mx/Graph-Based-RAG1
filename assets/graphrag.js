@@ -29,7 +29,11 @@
       card.classList.toggle('is-liked', likes.includes(id));
       card.classList.toggle('is-dismissed', dismissed.includes(id));
       const readButton = card.querySelector('[data-read-toggle]');
-      if (readButton) readButton.classList.toggle('on', reads.includes(id));
+      if (readButton) {
+        readButton.classList.toggle('on', reads.includes(id));
+        readButton.setAttribute('aria-pressed', String(reads.includes(id)));
+        readButton.title = reads.includes(id) ? '取消已读' : '标记已读';
+      }
       card.querySelectorAll('[data-pref-toggle]').forEach((button) => {
         const set = button.dataset.prefToggle === 'like' ? likes : dismissed;
         button.classList.toggle('on', set.includes(id));
@@ -50,11 +54,12 @@
     });
   }
   function countdown() {
-    const now = new Date(`${today}T00:00:00`);
     document.querySelectorAll('[data-deadline]').forEach((item) => {
       const value = item.dataset.deadline, output = item.querySelector('[data-countdown]');
       if (!value || !output) return;
-      const days = Math.ceil((new Date(`${value}T23:59:59`) - now) / 86400000);
+      const isAoE = ['AoE', 'UTC-12'].includes(item.dataset.timezone);
+      const localDate = isAoE ? new Date(Date.now() - 12 * 3600000).toISOString().slice(0, 10) : today;
+      const days = (Date.parse(value) - Date.parse(localDate)) / 86400000;
       item.classList.toggle('past', days < 0);
       output.textContent = days < 0 ? '已截止' : days === 0 ? '今天截止' : `${days} 天内`;
     });
@@ -66,7 +71,7 @@
       const next = values.includes(id) ? values.filter((x) => x !== id) : [...values, id];
       put(readKey, next);
       const dates = get(datesStorageKey); if (!dates.includes(today)) dates.push(today); put(datesStorageKey, dates);
-      updateProgress(); return;
+      updateProgress(); filter(); return;
     }
     const pref = event.target.closest('[data-pref-toggle]');
     if (pref) {
@@ -74,19 +79,31 @@
       const otherKey = key === likeKey ? dismissKey : likeKey;
       const values = get(key), other = get(otherKey);
       put(key, values.includes(id) ? values.filter((x) => x !== id) : [...values, id]);
-      put(otherKey, other.filter((x) => x !== id)); updateProgress();
+      put(otherKey, other.filter((x) => x !== id)); updateProgress(); filter();
     }
   });
   const search = document.querySelector('[data-catalog-search]');
   const category = document.querySelector('[data-catalog-category]');
   const priority = document.querySelector('[data-catalog-priority]');
+  const status = document.querySelector('[data-status]');
   const cards = [...document.querySelectorAll('[data-catalog-card]')];
   function filter() {
     const q = (search?.value || '').toLowerCase().trim(), c = category?.value || 'all', p = priority?.value || 'all';
     let visible = 0;
-    cards.forEach((card) => { const ok = (!q || card.dataset.keywords.includes(q)) && (c === 'all' || card.dataset.category === c) && (p === 'all' || card.dataset.priority === p); card.hidden = !ok; if (ok) visible += 1; });
+    cards.forEach((card) => {
+      const state = status?.value;
+      const match = !state ? !card.classList.contains('is-dismissed')
+        : state === 'all' || (state === 'unread' ? !card.classList.contains('is-read') : card.classList.contains('is-' + state));
+      const ok = match && (!q || card.dataset.keywords.includes(q))
+        && (c === 'all' || card.dataset.category === c) && (p === 'all' || card.dataset.priority === p);
+      card.hidden = !ok;
+      if (ok) visible += 1;
+    });
     const count = document.querySelector('[data-catalog-count]'); if (count) count.textContent = `${visible} 篇论文`;
+    const empty = document.querySelector('[data-empty]'); if (empty) empty.hidden = visible > 0;
   }
-  [search, category, priority].forEach((el) => el && el.addEventListener('input', filter));
+  [search, category, priority, status].forEach((el) => el && el.addEventListener('input', filter));
+  window.addEventListener('pageshow', () => { updateProgress(); filter(); });
+  window.addEventListener('storage', () => { updateProgress(); filter(); });
   updateProgress(); countdown(); filter();
 })();

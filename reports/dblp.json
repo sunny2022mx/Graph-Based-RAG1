@@ -1,0 +1,3220 @@
+{
+  "query": "GraphRAG",
+  "checked": "2026-12-21",
+  "records": 244,
+  "publications": 240,
+  "papers": [
+    {
+      "url": "https://dblp.org/rec/journals/csi/SalehpourSZL27",
+      "title": "Graph-language synergy in intelligent information systems: A systems-level review of GNN-LLM integration, GraphRAG, and knowledge-grounded reasoning",
+      "year": "2027",
+      "venue": "Comput. Stand. Interfaces",
+      "doi": "https://doi.org/10.1016/J.CSI.2026.104179",
+      "authors": [
+        "Arash Salehpour",
+        "Alireza Souri",
+        "Sisi Zhou",
+        "Kuanching Li"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/dke/BashirP27",
+      "title": "DEEPGRAG: Augmenting LLMs with knowledge graphs via GraphRAG and Chain-of-Thought for domain-specific QA",
+      "year": "2027",
+      "venue": "Data Knowl. Eng.",
+      "doi": "https://doi.org/10.1016/J.DATAK.2026.102656",
+      "authors": [
+        "Aneesa Bashir",
+        "Rong Peng"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/eswa/RioBPCCS27",
+      "title": "A multimodal GraphRAG engine for semantic knowledge extraction in industrial environments",
+      "year": "2027",
+      "venue": "Expert Syst. Appl.",
+      "doi": "https://doi.org/10.1016/J.ESWA.2026.133441",
+      "authors": [
+        "Alberto del Río",
+        "Verónica Ruiz Bejerano",
+        "Alice Petit",
+        "Lucas Colomines",
+        "Paschalis Choropanitis",
+        "Javier Serrano"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/icann/YangC26",
+      "title": "MHGraphRAG: Multimodal Hypergraph-Based Retrieval-Augmented Generation via Community Detection",
+      "year": "2027",
+      "venue": "ICANN (3)",
+      "doi": "https://doi.org/10.1007/978-3-032-38410-2_9",
+      "authors": [
+        "Haodong Yang",
+        "Jia Cai"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/icic/TongLC26",
+      "title": "GraphRAG or Fine-Tuning? Evaluating Knowledge Integration via Manually Extracted Graphs in Traditional Chinese Medicine",
+      "year": "2027",
+      "venue": "ICIC (29)",
+      "doi": "https://doi.org/10.1007/978-981-92-3495-0_22",
+      "authors": [
+        "Yu Tong",
+        "Zhihan Lin",
+        "Chuipu Cai"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/icic/QiuZPX26",
+      "title": "MatGraphRAG: Orchestrating Structured Retrieval and Multi-agent Planning for Constraint-Aware Material Formulation Design",
+      "year": "2027",
+      "venue": "ICIC (8)",
+      "doi": "https://doi.org/10.1007/978-981-92-3403-5_3",
+      "authors": [
+        "Xiang Qiu",
+        "An Zeng",
+        "Dan Pan",
+        "Ruiwei Xie"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/iconip/HeZLDX26",
+      "title": "Dynamic K-Hop Subgraph Retrieval for GraphRAG via Joint Coverage and Confidence Evaluation",
+      "year": "2027",
+      "venue": "ICONIP (4)",
+      "doi": "https://doi.org/10.1007/978-981-92-8125-1_31",
+      "authors": [
+        "Li He",
+        "Qilong Zheng",
+        "Jie Liu",
+        "Jianyong Duan",
+        "Ran Xing"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/ipm/NoughabiZD27",
+      "title": "Query perturbation robustness in GraphRAG: Analysis and mitigation through entity reranking",
+      "year": "2027",
+      "venue": "Inf. Process. Manag.",
+      "doi": "https://doi.org/10.1016/J.IPM.2026.105298",
+      "authors": [
+        "Havva Alizadeh Noughabi",
+        "Fattane Zarrinkalam",
+        "Ali Dehghantanha"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/isci/VermaSB27",
+      "title": "An explainable GraphRAG framework for hallucination resistant in air quality intelligence and decision support",
+      "year": "2027",
+      "venue": "Inf. Sci.",
+      "doi": "https://doi.org/10.1016/J.INS.2026.124430",
+      "authors": [
+        "Apoorva Verma",
+        "Karishma Sharma",
+        "Leena Bhatia"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/ksem/LeiGXWCZ26",
+      "title": "ID-GraphRAG: An Incremental Construction Framework of Document-Level Retrieval-Augmented Knowledge Graphs with Multi-agent Verification",
+      "year": "2027",
+      "venue": "KSEM (3)",
+      "doi": "https://doi.org/10.1007/978-981-92-2856-0_11",
+      "authors": [
+        "Yuhang Lei",
+        "Xuchao Gong",
+        "Zhangyang Xu",
+        "Qiuyuan Wu",
+        "Bo Chen",
+        "Runlong Zhu"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/micai/AlmaguerRBDFA26",
+      "title": "Reconciliation Before Retrieval: An Auditable Authority Layer for GraphRAG over Historical MARC21 Bibliographic Heritage",
+      "year": "2027",
+      "venue": "MICAI (2)",
+      "doi": "https://doi.org/10.1007/978-3-032-44179-9_30",
+      "authors": [
+        "Marcelo Eugenio García Almaguer",
+        "Raúl Miranda Romero",
+        "Gildardo Jair Zepeda Balderas",
+        "Kevin Urrieta Díaz",
+        "Guillermo Armando Zamora Flores",
+        "Luis Andres Moran Alvarado"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/raid/FeiFWGSZ26",
+      "title": "CoT-GraphPoison: A Novel Poisoning Attack Targeting Chain-of-Reasoning in GraphRAG",
+      "year": "2027",
+      "venue": "RAID (3)",
+      "doi": "https://doi.org/10.1007/978-3-032-42939-1_5",
+      "authors": [
+        "Zeming Fei",
+        "Hongming Fei",
+        "Xiaoyang Wang",
+        "Prosanta Gope",
+        "Biplab Sikdar",
+        "Ying Zhang"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/aaai/ChengZWFHGPL26",
+      "title": "GraphRAG-Induced Dual Knowledge Structure Graphs for Personalized Learning Path Recommendation",
+      "year": "2026",
+      "venue": "AAAI",
+      "doi": "https://doi.org/10.1609/AAAI.V40I17.38479",
+      "authors": [
+        "Xinghe Cheng",
+        "Zihan Zhang",
+        "Jiapu Wang",
+        "Liangda Fang",
+        "Chaobo He",
+        "Quanlong Guan",
+        "Shirui Pan",
+        "Weiqi Luo"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/aaai/HuangBHZW26",
+      "title": "Relink: Constructing Query-Driven Evidence Graph On-the-Fly for GraphRAG",
+      "year": "2026",
+      "venue": "AAAI",
+      "doi": "https://doi.org/10.1609/AAAI.V40I37.40382",
+      "authors": [
+        "Manzong Huang",
+        "Chenyang Bu",
+        "Yi He",
+        "Xingrui Zhuo",
+        "Xindong Wu"
+      ],
+      "arxiv_id": "2601.07192",
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/acl/ChenZXWGHZS26",
+      "title": "LegalGraphRAG: Multi-Agent Graph Retrieval-Augmented Generation for Reliable Legal Reasoning",
+      "year": "2026",
+      "venue": "ACL (1)",
+      "doi": "https://doi.org/10.18653/V1/2026.ACL-LONG.1738",
+      "authors": [
+        "Zerui Chen",
+        "Qinggang Zhang",
+        "Zhishang Xiang",
+        "Zhimin Wei",
+        "Linfeng Gao",
+        "Xiao Huang",
+        "Zhihong Zhang",
+        "Jinsong Su"
+      ],
+      "arxiv_id": "2605.28120",
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/acl/YangZWLW26",
+      "title": "Query-Efficient Agentic Graph Extraction Attacks on GraphRAG Systems",
+      "year": "2026",
+      "venue": "ACL (1)",
+      "doi": "https://doi.org/10.18653/V1/2026.ACL-LONG.727",
+      "authors": [
+        "Shuhua Yang",
+        "Jiahao Zhang",
+        "Yilong Wang",
+        "Dongwon Lee",
+        "Suhang Wang"
+      ],
+      "arxiv_id": "2601.14662",
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/acl/NoughabiZD26",
+      "title": "Defense Against Knowledge Poisoning Attack on GraphRAG",
+      "year": "2026",
+      "venue": "ACL (2)",
+      "doi": "https://doi.org/10.18653/V1/2026.ACL-SHORT.47",
+      "authors": [
+        "Havva Alizadeh Noughabi",
+        "Fattane Zarrinkalam",
+        "Ali Dehghantanha"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/acl/ChenPPHDLZ26",
+      "title": "MED-COPILOT: A Medical Assistant Powered by GraphRAG and Similar Patient Case Retrieval",
+      "year": "2026",
+      "venue": "ACL (3)",
+      "doi": "https://doi.org/10.18653/V1/2026.ACL-DEMO.49",
+      "authors": [
+        "Shuheng Chen",
+        "Namratha Patil",
+        "Haonan Pan",
+        "Angel Hsing-Chi Hwang",
+        "Yao Du",
+        "Ruishan Liu",
+        "Jieyu Zhao"
+      ],
+      "arxiv_id": "2603.00460",
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/acl/SongTYLT26",
+      "title": "EHRAG: Bridging Semantic Gaps in Lightweight GraphRAG via Hybrid Hypergraph Construction and Retrieval",
+      "year": "2026",
+      "venue": "ACL (Findings)",
+      "doi": "https://doi.org/10.18653/V1/2026.FINDINGS-ACL.1233",
+      "authors": [
+        "Yifan Song",
+        "Xingjian Tao",
+        "Zhicheng Yang",
+        "Yihong Luo",
+        "Jing Tang"
+      ],
+      "arxiv_id": "2604.17458",
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/acl/XuYWX26",
+      "title": "GCIG: GraphRAG-based Cross-document Instruction Generation for Boosting LLM Reasoning",
+      "year": "2026",
+      "venue": "ACL (Findings)",
+      "doi": "https://doi.org/10.18653/V1/2026.FINDINGS-ACL.871",
+      "authors": [
+        "Xiaoliang Xu",
+        "Huang Yuan",
+        "Junmei Wang",
+        "Can Xu"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/acl/WangXZWDZM26",
+      "title": "WildGraphBench: Benchmarking GraphRAG with Wild-Source Corpora",
+      "year": "2026",
+      "venue": "ACL (Findings)",
+      "doi": "https://doi.org/10.18653/V1/2026.FINDINGS-ACL.679",
+      "authors": [
+        "Pengyu Wang",
+        "Benfeng Xu",
+        "Licheng Zhang",
+        "Shaohan Wang",
+        "Mingxuan Du",
+        "Chiwei Zhu",
+        "Zhendong Mao"
+      ],
+      "arxiv_id": "2602.02053",
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/tiot/ChamotraB26",
+      "title": "SAGE: An Adaptive IoT Honeypot with FSM-Driven Protocol Emulation and GraphRAG-Powered Response Generation",
+      "year": "2026",
+      "venue": "ACM Trans. Internet Things",
+      "doi": "https://doi.org/10.1145/3769011",
+      "authors": [
+        "Saurabh Chamotra",
+        "Ferdous A. Barbhuiya"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/asunam/MelhemAA25",
+      "title": "GraphRAG-Based NLP at Risk: Graphemic Dot-Level Adversarial Attack on Arabic Sentiment and LLM Retrieval-Augmented Models",
+      "year": "2026",
+      "venue": "ASONAM (1)",
+      "doi": "https://doi.org/10.1007/978-3-032-13513-1_21",
+      "authors": [
+        "Abdullah Melhem",
+        "Ahmed Aleroud",
+        "Craig Douglas Albert"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/asunam/YuVT25",
+      "title": "GraphRAG-V: Fast Multi-hop Retrieval via Text-Chunk Communities",
+      "year": "2026",
+      "venue": "ASONAM (3)",
+      "doi": "https://doi.org/10.1007/978-3-032-14107-1_1",
+      "authors": [
+        "Tengkai Yu",
+        "Srinivasan Venkatesh",
+        "Alex Thomo"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/aei/QiuLXSGLQ26",
+      "title": "A GraphRAG-driven multi-agent framework for worker-centric construction process compliance supervision via egocentric video",
+      "year": "2026",
+      "venue": "Adv. Eng. Informatics",
+      "doi": "https://doi.org/10.1016/J.AEI.2026.104642",
+      "authors": [
+        "Zijin Qiu",
+        "Jiepeng Liu",
+        "Yi Xia",
+        "Wenchen Shan",
+        "Jingjing Guo",
+        "Pengkun Liu",
+        "Hongtuo Qi"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/artmed/KimYJ26",
+      "title": "MedSumGraph: enhancing GraphRAG for medical QA with summarization and optimized prompts",
+      "year": "2026",
+      "venue": "Artif. Intell. Medicine",
+      "doi": "https://doi.org/10.1016/J.ARTMED.2025.103311",
+      "authors": [
+        "Daeho Kim",
+        "Soyeop Yoo",
+        "Okran Jeong"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/bracis/BaptistaG25",
+      "title": "GraphRAG on Electronic Health Record: A Knowledge Graph-Enhanced RAG Approach for Healthcare Information Access",
+      "year": "2026",
+      "venue": "BRACIS (1)",
+      "doi": "https://doi.org/10.1007/978-3-032-15987-8_41",
+      "authors": [
+        "João V. R. Baptista",
+        "Luís Paulo F. Garcia"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/bigdatasociety/SanhuezaMFCD26",
+      "title": "GraphRAG for the Chilean dictatorship: A knowledge graph approach to human rights archives",
+      "year": "2026",
+      "venue": "Big Data Soc.",
+      "doi": "https://doi.org/10.1177/20539517261490265",
+      "authors": [
+        "Darwin Sanhueza",
+        "Domingo Mery",
+        "Antonia Fonck",
+        "Hugo Rojas Corral",
+        "Jocelyn Dunstan"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/biodatamining/ElbiachNG26",
+      "title": "GraphRAG-ADR: a knowledge graph-enhanced approach for extracting Adverse Drug Reactions (ADRs) from patient narratives",
+      "year": "2026",
+      "venue": "BioData Min.",
+      "doi": "https://doi.org/10.1186/S13040-026-00597-3",
+      "authors": [
+        "Oumayma Elbiach",
+        "El Habib Nfaoui",
+        "Hanane Grissette"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/compsac/LamEATM26",
+      "title": "SemGraphRAG: Hybrid RAG with Semantic Knowledge Graph Integration",
+      "year": "2026",
+      "venue": "COMPSAC",
+      "doi": "https://doi.org/10.1109/COMPSAC69091.2026.00265",
+      "authors": [
+        "An Ngoc Lam",
+        "Brian Elvesæter",
+        "Roberto Avogadro",
+        "Aleena Thomas",
+        "Xiang Ma"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2610-28216",
+      "title": "A Multimodal Engineering GraphRAG Framework for Post-Wind-Event Building Assessment and Recovery Inference",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2610.28216",
+      "arxiv_id": "2610.28216",
+      "authors": [
+        "Seyedeh Fatemeh Mirfakhar",
+        "Reda Snaiki",
+        "Rocio L. Segura"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2609-26237",
+      "title": "ABAI at COLIEE 2026 Task 1: Multi-Stage Retrieval with GraphRAG-Enhanced Meta-Learning, and a Post-Hoc Study of the Cross-Validation-to-Test Gap",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2609.26237",
+      "arxiv_id": "2609.26237",
+      "authors": [
+        "Minhan Cho",
+        "Soyoung Park",
+        "Daejin Choi",
+        "Jinyoung Han"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2608-01269",
+      "title": "ACE-GraphRAG: Agentic Context Engineering for Hierarchical GraphRAG",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2608.01269",
+      "arxiv_id": "2608.01269",
+      "authors": [],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2609-29083",
+      "title": "Advancing the Physical Internet with GraphRAG: A New Way to Review and Integrate Existing Research",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2609.29083",
+      "arxiv_id": "2609.29083",
+      "authors": [
+        "Hisatoshi Naganawa",
+        "Enna Hirata",
+        "Russell G. Thompson",
+        "Akira Yamada"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2605-18770",
+      "title": "Agentic GraphRAG: Navigating Unstructured Financial Data with Collaborative AI",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2605.18770",
+      "arxiv_id": "2605.18770",
+      "authors": [
+        "Arthur Capozzi",
+        "Dirk Helbing"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2610-23559",
+      "title": "An Interactive GraphRAG Workspace for Reifying, Auditing, and Steering Conversational AI Memories",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2610.23559",
+      "arxiv_id": "2610.23559",
+      "authors": [
+        "Munshi Md Arafat Hussain",
+        "Md. Abdur Rahman",
+        "Md. Saeed Siddik"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2610-30710",
+      "title": "Automated Enrichment Analysis with GraphRAG: Efficient Multi-Database ORA Extraction and Biological Interpretation",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2610.30710",
+      "arxiv_id": "2610.30710",
+      "authors": [
+        "Guangcan Li",
+        "Shuyuan Zheng",
+        "Jiayao Liu",
+        "Shigeto Seno",
+        "Makoto Onizuka"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2610-09026",
+      "title": "BEACON-SP: Ontology-Grounded GraphRAG Framework for Clinical Suicide Risk Assessment",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2610.09026",
+      "arxiv_id": "2610.09026",
+      "authors": [
+        "Kemal Davaslioglu",
+        "Nathan Conger",
+        "Sastry Kompella",
+        "Yalin E. Sagduyu",
+        "Nathaniel D. Bastian"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2605-28004",
+      "title": "Beyond Chunk-Local Extraction: Cross-Chunk Graph Augmentation for GraphRAG",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2605.28004",
+      "arxiv_id": "2605.28004",
+      "authors": [
+        "Jiaming Zhang",
+        "Yibo Zhao",
+        "Jing Yu",
+        "Jianxiang Yu",
+        "Xiang Li"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2608-28766",
+      "title": "Beyond Vector Search: Comparing Classical RAG with Hybrid GraphRAG for Climate Science Q\\&A",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2608.28766",
+      "arxiv_id": "2608.28766",
+      "authors": [
+        "Daniel Naiff",
+        "Ronnie Alves",
+        "Gustavo Pinto"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2607-16208",
+      "title": "ColGraphRAG: Late-Interaction Evidence Retrieval for Multimodal GraphRAG",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2607.16208",
+      "arxiv_id": "2607.16208",
+      "authors": [
+        "Seonok Kim"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2605-03476",
+      "title": "CuraView: A Multi-Agent Framework for Medical Hallucination Detection with GraphRAG-Enhanced Knowledge Verification",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2605.03476",
+      "arxiv_id": "2605.03476",
+      "authors": [
+        "Severin Ye",
+        "Xiao Kong",
+        "Xiaopeng He",
+        "Guangsu Yan",
+        "Dongsuk Oh"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2602-23372",
+      "title": "Democratizing GraphRAG: Linear, CPU-Only Graph Retrieval for Multi-Hop QA",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2602.23372",
+      "arxiv_id": "2602.23372",
+      "authors": [
+        "Qizhi Wang"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2604-09666",
+      "title": "Do We Still Need GraphRAG? Benchmarking RAG and GraphRAG for Agentic Search Systems",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2604.09666",
+      "arxiv_id": "2604.09666",
+      "authors": [
+        "Dongzhe Fan",
+        "Zheyi Xue",
+        "Siyuan Liu",
+        "Qiaoyu Tan"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2605-21994",
+      "title": "Ex-GraphRAG: Interpretable Evidence Routing for Graph-Augmented LLMs",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2605.21994",
+      "arxiv_id": "2605.21994",
+      "authors": [
+        "Yoav Kor Sade",
+        "Arvindh Arun",
+        "Rishi Puri",
+        "Steffen Staab",
+        "Maya Bechler-Speicher"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2610-40971",
+      "title": "FieldGuideRAG: Image-Grounded GraphRAG for Fine-Grained Recognition with Vision-Language Models",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2610.40971",
+      "arxiv_id": "2610.40971",
+      "authors": [
+        "Jiacheng Ding",
+        "Yanliang Qi",
+        "Cong Guo",
+        "Peihua Mai"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2603-20252",
+      "title": "FinReflectKG - HalluBench: GraphRAG Hallucination Benchmark for Financial Question Answering Systems",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2603.20252",
+      "arxiv_id": "2603.20252",
+      "authors": [
+        "Mahesh Kumar",
+        "Bhaskarjit Sarmah",
+        "Stefano Pasquali"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2603-19276",
+      "title": "From Flat to Structural: Enhancing Automated Short Answer Grading with GraphRAG",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2603.19276",
+      "arxiv_id": "2603.19276",
+      "authors": [
+        "Yucheng Chu",
+        "Haoyu Han",
+        "Shen Dong",
+        "Hang Li",
+        "Kaiqi Yang",
+        "Yasemin Copur-Gencturk",
+        "Joseph Krajcik",
+        "Namsoo Shin",
+        "Hui Liu"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2605-18410",
+      "title": "From Node2Vec to GPT-based GraphRAG: scientific impact prediction across graph and language models",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2605.18410",
+      "arxiv_id": "2605.18410",
+      "authors": [
+        "Adilson Vital Jr.",
+        "Filipi N. Silva",
+        "Diego R. Amancio"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2603-22528",
+      "title": "GraphRAG for Engineering Diagrams: ChatP&ID Enables LLM Interaction with P&IDs",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2603.22528",
+      "arxiv_id": "2603.22528",
+      "authors": [
+        "Achmad Anggawirya Alimin",
+        "Artur M. Schweidtmann"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2605-20815",
+      "title": "GraphRAG on Consumer Hardware: Benchmarking Local LLMs for Healthcare EHR Schema Retrieval",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2605.20815",
+      "arxiv_id": "2605.20815",
+      "authors": [
+        "Peter Fernandes",
+        "Ria Kanjilal"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2604-19128",
+      "title": "GraphRAG-IRL: Personalized Recommendation with Graph-Grounded Inverse Reinforcement Learning and LLM Re-ranking",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2604.19128",
+      "arxiv_id": "2604.19128",
+      "authors": [
+        "Siqi Liang",
+        "Xiawei Wang",
+        "Yudi Zhang",
+        "Jiaying Zhou"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2610-19549",
+      "title": "GraphRAG-LTM: A Layered Threat Modeling Framework for Attacks on Graph Retrieval-Augmented Generation",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2610.19549",
+      "arxiv_id": "2610.19549",
+      "authors": [
+        "Yining Tang",
+        "Junyu Zhang",
+        "Haomiao Qiu",
+        "Yongchao Liu",
+        "Jiajun Zheng",
+        "Zhao Wang",
+        "Ziyue Qiao",
+        "Chao Wu"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2610-37237",
+      "title": "GraphRAGProv: GraphRAG Meets How-Provenance",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2610.37237",
+      "arxiv_id": "2610.37237",
+      "authors": [
+        "Wadie El Amrani",
+        "Luis Galárraga"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2602-20926",
+      "title": "HELP: HyperNode Expansion and Logical Path-Guided Evidence Localization for Accurate and Efficient GraphRAG",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2602.20926",
+      "arxiv_id": "2602.20926",
+      "authors": [
+        "Yuqi Huang",
+        "Ning Liao",
+        "Kai Yang",
+        "Anning Hu",
+        "Shengchao Hu",
+        "Xiaoxing Wang",
+        "Junchi Yan"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2607-24861",
+      "title": "HVM-GraphRAG: Holistic-View Multimodal Graph Retrieval-Augmented Generation on Complex Document",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2607.24861",
+      "arxiv_id": "2607.24861",
+      "authors": [
+        "Xin He",
+        "Yili Wang",
+        "Wenqi Fan",
+        "Qing Li",
+        "Qinggang Zhang",
+        "Yi Chang",
+        "Xin Wang"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2610-02373",
+      "title": "Hop-Decayed Influence: New Vulnerabilities of Structural Auxiliary Indexing in GraphRAG Pipelines with LLM",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2610.02373",
+      "arxiv_id": "2610.02373",
+      "authors": [
+        "Jisung Park",
+        "John Le",
+        "Heath Cooper"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2606-25656",
+      "title": "Is GraphRAG Needed? From Basic RAG to Graph-/Agentic Solutions with Context Optimization",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2606.25656",
+      "arxiv_id": "2606.25656",
+      "authors": [
+        "Long Chen",
+        "Ryan Razkenari",
+        "Yuxuan Zhou",
+        "Yuan Tian",
+        "Rahul Ghosh",
+        "Venkatesh Pappakrishnan",
+        "Disha Ahuja",
+        "Vidya Sagar Ravipati"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2608-16004",
+      "title": "LineageRAG: Harnessing GraphRAG by Constructing Evidence Lineages with Source Grounding",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2608.16004",
+      "arxiv_id": "2608.16004",
+      "authors": [
+        "Linyao Zheng",
+        "Xuhang Shi",
+        "Zhifang Mao",
+        "Sai Zhou",
+        "Shuaixian An",
+        "Xiuquan Hou",
+        "Jinze Li"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2609-11065",
+      "title": "MOSAIC: Query-Aware Exploration Policy Adaptation for GraphRAG",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2609.11065",
+      "arxiv_id": "2609.11065",
+      "authors": [
+        "EunKyeong Lee",
+        "Kyeong-Jin Oh",
+        "Jinwon Kim",
+        "Hye Woo Lee",
+        "Minsang Song",
+        "Hyeongjun Jang",
+        "Junyoung Youn"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2601-00274",
+      "title": "Making Theft Useless: Adulteration-Based Protection of Proprietary Knowledge Graphs in GraphRAG Systems",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2601.00274",
+      "arxiv_id": "2601.00274",
+      "authors": [
+        "Weijie Wang",
+        "Peizhuo Lv",
+        "Yan Wang",
+        "Rujie Dai",
+        "Guokun Xu",
+        "Qiujian Lv",
+        "Hangcheng Liu",
+        "Weiqing Huang",
+        "Wei Dong",
+        "Jiaheng Zhang"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2603-14828",
+      "title": "Mitigating KG Quality Issues: A Robust Multi-Hop GraphRAG Retrieval Framework",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2603.14828",
+      "arxiv_id": "2603.14828",
+      "authors": [
+        "Yizhuo Ma",
+        "Shuang Liang",
+        "Rongzheng Wang",
+        "Jiakai Li",
+        "Qizhi Chen",
+        "Muquan Li",
+        "Ke Qin"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2609-05139",
+      "title": "NS-ST-GraphRAG: Neuro-Symbolic Spatio-Temporal GraphRAG for Literary Knowledge Processing",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2609.05139",
+      "arxiv_id": "2609.05139",
+      "authors": [
+        "Zheng Kui Lin"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2608-13050",
+      "title": "Operationalizing Cyber Threat Intelligence with GraphRAG",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2608.13050",
+      "arxiv_id": "2608.13050",
+      "authors": [
+        "Atul Kabra",
+        "Prakhar Paliwal",
+        "Manjesh K. Hanawal"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2604-06279",
+      "title": "Plasma GraphRAG: Physics-Grounded Parameter Selection for Gyrokinetic Simulations",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2604.06279",
+      "arxiv_id": "2604.06279",
+      "authors": [
+        "Ruichen Zhang",
+        "Feda AlMuhisen",
+        "Wan Chenguang",
+        "Qu Zhisong",
+        "Li Kunpeng",
+        "Youngwoo Cho",
+        "Lim Kyungtak",
+        "Virginie Grandgirard",
+        "Xavier Garbet"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2603-07179",
+      "title": "Retrieving Minimal and Sufficient Reasoning Subgraphs with Graph Foundation Models for Path-aware GraphRAG",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2603.07179",
+      "arxiv_id": "2603.07179",
+      "authors": [
+        "Haonan Yuan",
+        "Qingyun Sun",
+        "Junhua Shi",
+        "Mingjun Liu",
+        "Jiaqi Yuan",
+        "Ziwei Zhang",
+        "Xingcheng Fu",
+        "Jianxin Li"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2608-22062",
+      "title": "Search Broadly, Seek Evidence on Both Sides, Decide Narrowly: Evidence-Admissible GraphRAG for Longitudinal Clinical Event Verification",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2608.22062",
+      "arxiv_id": "2608.22062",
+      "authors": [
+        "Xingtao Lin",
+        "Yubo Feng",
+        "Weixin Liu",
+        "Hangqi Ren",
+        "Junchao Zhou",
+        "Caiwan Sun",
+        "You Chen"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2608-25123",
+      "title": "SelfGraphRAG: Bridging the Supervision Gap in Graph-Based RAG with Synthetic QA Generation",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2608.25123",
+      "arxiv_id": "2608.25123",
+      "authors": [
+        "Ben Lagnese",
+        "Manas Gaur"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2609-35304",
+      "title": "Signal or Noise? Modality Contribution and Cooperation in Multimodal GraphRAG",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2609.35304",
+      "arxiv_id": "2609.35304",
+      "authors": [
+        "Antonios Georgakopoulos",
+        "Paul Groth",
+        "Lise Stork"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2603-13307",
+      "title": "Suppressing Domain-Specific Hallucination in Construction LLMs: A Knowledge Graph Foundation for GraphRAG and QLoRA on River and Sediment Control Technical Standards",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2603.13307",
+      "arxiv_id": "2603.13307",
+      "authors": [
+        "Takato Yasuno"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2610-09360",
+      "title": "TopoGraphRAG-Bench: Evaluating Multimodal GraphRAG on Layout-Grounded Evidence Reasoning",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2610.09360",
+      "arxiv_id": "2610.09360",
+      "authors": [
+        "Ruochi Li",
+        "Jianzhe Lin",
+        "Haoxuan Zhang",
+        "Haihua Chen",
+        "Junhua Ding",
+        "Edward F. Gehringer",
+        "Yang Zhang"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2603-29875",
+      "title": "UnWeaving the knots of GraphRAG - turns out VectorRAG is almost enough",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2603.29875",
+      "arxiv_id": "2603.29875",
+      "authors": [
+        "Ryszard Tuora",
+        "Mateusz Galinski",
+        "Michal Tomasz Godziszewski",
+        "Michal Karpowicz",
+        "Mateusz Czyznikiewicz",
+        "Adam Kozakiewicz",
+        "Tomasz Zietkiewicz"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2603-25152",
+      "title": "UniAI-GraphRAG: Synergizing Ontology-Guided Extraction, Multi-Dimensional Clustering, and Dual-Channel Fusion for Robust Multi-Hop Reasoning",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2603.25152",
+      "arxiv_id": "2603.25152",
+      "authors": [
+        "Jie Wang",
+        "Honghua Huang",
+        "Xi Ge",
+        "Jianhui Su",
+        "Wen Liu",
+        "Shiguo Lian"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2605-15109",
+      "title": "Why Neighborhoods Matter: Traversal Context and Provenance in Agentic GraphRAG",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2605.15109",
+      "arxiv_id": "2605.15109",
+      "authors": [
+        "Riccardo Terrenzi",
+        "Maximilian von Zastrow",
+        "Serkan Ayvaz"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/computers/QuZZL26",
+      "title": "GraphRAG-Vet: A Knowledge Graph-Augmented Large Language Model for Precision Bovine Disease Diagnosis",
+      "year": "2026",
+      "venue": "Comput.",
+      "doi": "https://doi.org/10.3390/COMPUTERS15040203",
+      "authors": [
+        "Licheng Qu",
+        "Xuan Zhao",
+        "Cunjin Zhang",
+        "Guanghui Li"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/gandc/DavarpanahBETS26",
+      "title": "GraphRAG and LLM-driven semantic exploration of critical mineral data",
+      "year": "2026",
+      "venue": "Comput. Geosci.",
+      "doi": "https://doi.org/10.1016/J.CAGEO.2026.106197",
+      "authors": [
+        "Armita Davarpanah",
+        "Hassan A. Babaie",
+        "W. Crawford Elliott",
+        "Yuanzhi Tang",
+        "Paul A. Schroeder"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/data/SimonaeOM26",
+      "title": "Agentic GraphRAG and Deterministic Schema Reconciliation for High-Compliance Domains: An LLMOps and FinOps Approach",
+      "year": "2026",
+      "venue": "DATA (1)",
+      "doi": "https://doi.org/10.5220/0015232500004091",
+      "authors": [
+        "Marcelo Massashi Simonae",
+        "André Roberto Ortoncelli",
+        "Marlon Marcon"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/dai/LiaoYHHY26",
+      "title": "A study on the GraphRAG semantic retrieval algorithm for multimodal data",
+      "year": "2026",
+      "venue": "Discov. Artif. Intell.",
+      "doi": "https://doi.org/10.1007/S44163-026-02023-3",
+      "authors": [
+        "Chujing Liao",
+        "Peishan Ye",
+        "Anni Huang",
+        "Shiping Huang",
+        "Xiaokai Yuan"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/dai/MelonIRMRRSIRS26",
+      "title": "ClinicGraphRAG knowledge graph and LLM retrieval-augmented generation for reliable clinical decision support summaries",
+      "year": "2026",
+      "venue": "Discov. Artif. Intell.",
+      "doi": "https://doi.org/10.1007/S44163-026-01492-W",
+      "authors": [
+        "Md Mehedi Hassan Melon",
+        "Md. Monirul Islam",
+        "Md. Mizanur Rahman",
+        "Nayem Miah",
+        "Md Mahidur Rahman",
+        "Md Fazlay Rabby",
+        "Md Shahiduzzaman",
+        "Md Azharul Islam",
+        "Md Sumon Rana",
+        "Mohammad Shahbazi"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/dai/KokareM26",
+      "title": "LoRA based instruction fine tuning of large language models for agronomic triple extraction and GraphRAG knowledge retrieval",
+      "year": "2026",
+      "venue": "Discov. Artif. Intell.",
+      "doi": "https://doi.org/10.1007/S44163-026-02410-W",
+      "authors": [
+        "Rohini Kokare",
+        "Sunil B. Mane"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/eacl/WuraolaMD26",
+      "title": "SLANG-GraphRAG: Multi-Layered Retrieval with Domain-Specific Knowledge for Low Resource Social Media Conversations",
+      "year": "2026",
+      "venue": "EACL (Findings)",
+      "doi": "https://doi.org/10.18653/V1/2026.FINDINGS-EACL.203",
+      "authors": [
+        "Ifeoluwa Wuraola",
+        "Daniel Marciniak",
+        "Nina Dethlefs"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/eacl/SafariDFV26",
+      "title": "GraphRAG-Rad: Concept-Aware Radiology Report Generation via Latent Visual-Semantic Retrieval",
+      "year": "2026",
+      "venue": "EACL (Student Research Workshop)",
+      "doi": "https://doi.org/10.18653/V1/2026.EACL-SRW.34",
+      "authors": [
+        "Faezeh Safari",
+        "Hang Dong",
+        "Zeyu Fu",
+        "Aline Villavicencio"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/ecai2/CeniK26",
+      "title": "Intent-Driven GraphRAG for LLM-Based Analysis of Online Conversations",
+      "year": "2026",
+      "venue": "ECAI",
+      "doi": "https://doi.org/10.1109/ECAI69016.2026.11613653",
+      "authors": [
+        "Arber Ceni",
+        "Alda Kika"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/emnlp/GuoDZSHWL26",
+      "title": "Beyond Static Retrieval: Opportunities and Pitfalls of Iterative Retrieval in GraphRAG",
+      "year": "2026",
+      "venue": "EMNLP",
+      "authors": [
+        "Kai Guo",
+        "Xinnan Dai",
+        "Shenglai Zeng",
+        "Harry Shomer",
+        "Haoyu Han",
+        "Yu Wang",
+        "Hui Liu"
+      ],
+      "arxiv_id": "2509.25530",
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/emnlp/FanJWCT26",
+      "title": "GraphRAG-Router: Learning Cost-Efficient Routing over GraphRAGs and LLMs with Reinforcement Learning",
+      "year": "2026",
+      "venue": "EMNLP",
+      "authors": [
+        "Dongzhe Fan",
+        "Chuanhao Ji",
+        "Zimu Wang",
+        "Tong Chen",
+        "Qiaoyu Tan"
+      ],
+      "arxiv_id": "2604.16401",
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/emnlp/ChenZ26",
+      "title": "F-GraphRAG: Preserving Fine-Grained Facts in Graph Retrieval-Augmented Generation",
+      "year": "2026",
+      "venue": "EMNLP (Findings)",
+      "authors": [
+        "Shenmeng Chen",
+        "Kang Zhang"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/emnlp/ChenZWDZYZRLS26",
+      "title": "LEGO: Synergizing Expert GraphRAG and Expert Chain-of-Thought for Legal Reasoning",
+      "year": "2026",
+      "venue": "EMNLP (Findings)",
+      "authors": [
+        "Qingjing Chen",
+        "Junkai Zhang",
+        "Shaochun Wang",
+        "Jiahao Ding",
+        "Siyuan Zheng",
+        "Yukun Yan",
+        "Zhi Zheng",
+        "Antonino Rotolo",
+        "Yun Liu",
+        "Weixing Shen"
+      ],
+      "arxiv_id": "2609.27009",
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/emnlp/KomarovBSSSDSN26",
+      "title": "RAGU: A Multi-Step GraphRAG Engine with a Compact Domain-Adapted LLM",
+      "year": "2026",
+      "venue": "EMNLP (System Demonstrations)",
+      "authors": [
+        "Mikhail Komarov",
+        "Ivan Bondarenko",
+        "Stanislav Shtuka",
+        "Oleg Sedukhin",
+        "Roman Shuvalov",
+        "Yana Dementyeva",
+        "Matvey Solovyov",
+        "Nikolay O. Nikitin"
+      ],
+      "arxiv_id": "2607.11683",
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/etfa/JuhlinPBZBG26",
+      "title": "Real-Time Tacit Knowledge Capture and Integration for Industrial Operations Based on User-Centric Design, Semantic Web Standards and GraphRAG",
+      "year": "2026",
+      "venue": "ETFA",
+      "doi": "https://doi.org/10.1109/ETFA68377.2026.11725207",
+      "authors": [
+        "Prerna Juhlin",
+        "Anders Persson",
+        "Reuben Borrison",
+        "Yanqing Zhang",
+        "Nilavra Bhattacharya",
+        "Pawel Gielmuda"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/esi/DavarpanahSLM26",
+      "title": "Hybrid GraphRAG framework for semantic integration and querying of levee infrastructure data",
+      "year": "2026",
+      "venue": "Earth Sci. Informatics",
+      "doi": "https://doi.org/10.1007/S12145-026-02234-3",
+      "authors": [
+        "Armita Davarpanah",
+        "Erik J. Scully",
+        "Monica R. Lipscomb",
+        "Amy L. Morris"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/euromlsys/LayeghPM26",
+      "title": "From Code to Execution: Multi-Agent GraphRAG for Automated Artifact Generation",
+      "year": "2026",
+      "venue": "EuroMLSys@EuroSys",
+      "doi": "https://doi.org/10.1145/3805621.3807637",
+      "authors": [
+        "Amirhossein Layegh",
+        "Amir H. Payberah",
+        "Mihhail Matskin"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/eswa/ZangLYJ26",
+      "title": "Event-state knowledge graph-enhanced GraphRAG for order-driven 3D printing supply chain configuration",
+      "year": "2026",
+      "venue": "Expert Syst. Appl.",
+      "doi": "https://doi.org/10.1016/J.ESWA.2026.131938",
+      "authors": [
+        "Tianshuo Zang",
+        "Yuke Li",
+        "Maolin Yang",
+        "Pingyu Jiang"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/eswa/WangTHLZL26",
+      "title": "GraphRAG-ASCOC: A lightweight framework for adaptive synonym-aware clustering and ontology completion",
+      "year": "2026",
+      "venue": "Expert Syst. Appl.",
+      "doi": "https://doi.org/10.1016/J.ESWA.2025.130635",
+      "authors": [
+        "Duyun Wang",
+        "Shmuel S. Tyszberowicz",
+        "Peilin Han",
+        "Zhiming Liu",
+        "Mingyue Zhang",
+        "Bo Liu"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/fgwm/BanfK25",
+      "title": "Tripartite-GraphRAG via Plugin Ontologies",
+      "year": "2026",
+      "venue": "FGWM@KI",
+      "authors": [
+        "Michael Banf",
+        "Johannes Kuhn"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/fedcsis/Intriago-UscaC26",
+      "title": "A Hybrid GraphRAG Approach to Generating Explainable Recommendations",
+      "year": "2026",
+      "venue": "FedCSIS (Position Papers)",
+      "doi": "https://doi.org/10.15439/2026F3730",
+      "authors": [
+        "Francisco Intriago-Usca",
+        "Janneth Chicaiza"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/hicss/HamLPKH26",
+      "title": "Design and Implementation of a Semiconductor Supply Chain Knowledge Graph for Developing a GraphRAG-Based Question Answering Model",
+      "year": "2026",
+      "venue": "HICSS",
+      "authors": [
+        "Seunghoon Ham",
+        "Kangbae Lee",
+        "Sungho Park",
+        "Jisu Kang",
+        "Hyeonji Hwang"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/icaart/IacobMS26",
+      "title": "KGiRAG: An Iterative GraphRAG Approach for Responding Sensemaking Queries",
+      "year": "2026",
+      "venue": "ICAART (3)",
+      "doi": "https://doi.org/10.5220/0014310100004052",
+      "authors": [
+        "Isabela Iacob",
+        "Melisa Marian",
+        "Gheorghe Cosmin Silaghi"
+      ],
+      "arxiv_id": "2604.20859",
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/iccspa/ManglanoRedondoGLP26",
+      "title": "Edge-Resident GraphRAG Architecture for Conversational Smart-City Traffic Digital Twins",
+      "year": "2026",
+      "venue": "ICCSPA",
+      "doi": "https://doi.org/10.1109/ICCSPA69228.2026.11600862",
+      "authors": [
+        "Pablo Manglano-Redondo",
+        "Alvaro Paricio García",
+        "Miguel A. López-Carmona",
+        "Gustavo Parames-Lasheras"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/icde/LipkaMRS26",
+      "title": "Schema-GraphRAG: Bridging Hybrid Search and Graph Traversal for Complex Retrieval Tasks",
+      "year": "2026",
+      "venue": "ICDE",
+      "doi": "https://doi.org/10.1109/ICDE65706.2026.00317",
+      "authors": [
+        "Bastian Lipka",
+        "Venkata Vamsikrishna Meduri",
+        "Berthold Reinwald",
+        "Nasrullah Sheikh"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/iclr/DongAYZLHYWS26",
+      "title": "Youtu-GraphRAG: Vertically Unified Agents for Graph Retrieval-Augmented Complex Reasoning",
+      "year": "2026",
+      "venue": "ICLR",
+      "authors": [
+        "Junnan Dong",
+        "Siyu An",
+        "Yifei Yu",
+        "Qian-Wen Zhang",
+        "Linhao Luo",
+        "Xiao Huang",
+        "Di Yin",
+        "Yunsheng Wu",
+        "Xing Sun"
+      ],
+      "arxiv_id": "2508.19855",
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/icmcs/XieZYWY26",
+      "title": "Technical Appendix Table-Centric MultiModal GraphRAG: Enhancing Cross-Modal Reasoning via Table-Driven Dynamic Graph Communities",
+      "year": "2026",
+      "venue": "ICME",
+      "doi": "https://doi.org/10.1109/ICME66108.2026.11791598",
+      "authors": [
+        "Zheng Xie",
+        "Yao Zhang",
+        "Xiaoze Yang",
+        "Jun Wang",
+        "Zhenglu Yang"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/icmla/PhamLRGP26",
+      "title": "A GraphRAG Framework for Grounded Reasoning and Safer Mental Health QA",
+      "year": "2026",
+      "venue": "ICMLA",
+      "doi": "https://doi.org/10.1109/ICMLA69890.2026.00210",
+      "authors": [
+        "Khoa Pham",
+        "Jiacheng Li",
+        "Shahram Rahimi",
+        "Noorbakhsh Amiri Golilarz",
+        "Andy Perkins"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/access/IbrahimMK26",
+      "title": "Cyber-Physical GraphRAG: Safe, Real-Time, and Scalable Orchestration of Large-Scale Autonomous Fleets",
+      "year": "2026",
+      "venue": "IEEE Access",
+      "doi": "https://doi.org/10.1109/ACCESS.2026.3706610",
+      "authors": [
+        "Abdalrahman Ibrahim",
+        "Fadi Al Machot",
+        "Kyandoghere Kyamakya"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/access/OspanMIM26",
+      "title": "HydroGraphRAG: An Executable Ontology- Grounded Graph Retrieval-Augmented Generation Framework for Explainable Hydrological Analysis in the Ile-Balkhash Basin",
+      "year": "2026",
+      "venue": "IEEE Access",
+      "doi": "https://doi.org/10.1109/ACCESS.2026.3746882",
+      "authors": [
+        "Assel Ospan",
+        "Madina Mansurova",
+        "Timur Ishmurzin",
+        "Amir Mosavi"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/cm/YuFGZWG26",
+      "title": "Reasoning-Enhanced GraphRAG-Based Large and Small AI Model Collaboration: A Unified 6G Network Management Approach",
+      "year": "2026",
+      "venue": "IEEE Commun. Mag.",
+      "doi": "https://doi.org/10.1109/MCOM.001.2500415",
+      "authors": [
+        "Jiaqi Yu",
+        "Lei Feng",
+        "Shiyi Gu",
+        "Yu Zhou",
+        "Celimuge Wu",
+        "Shao-Yong Guo"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/tkde/QiLGWCCSZC26",
+      "title": "DUAL-Know: A Description-Augmented and Uncertainty-Aware GraphRAG Framework for Anesthesiology Question Answering",
+      "year": "2026",
+      "venue": "IEEE Trans. Knowl. Data Eng.",
+      "doi": "https://doi.org/10.1109/TKDE.2026.3700611",
+      "authors": [
+        "Hongzhi Qi",
+        "Jianqiang Li",
+        "Yanhu Ge",
+        "Huimin Wu",
+        "Yuqi Cai",
+        "Shuyao Che",
+        "Tianqiang Sheng",
+        "Qing Zhao",
+        "Chaojin Chen"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/wc/TianZZTLKLNK26",
+      "title": "Reasoning Techniques Meet GraphRAG: Advancing LLM for Wireless Network Cyber Defense",
+      "year": "2026",
+      "venue": "IEEE Wirel. Commun.",
+      "doi": "https://doi.org/10.1109/MWC.2026.3659831",
+      "authors": [
+        "Shuang Tian",
+        "Tao Zhang",
+        "Ruichen Zhang",
+        "Xiangyun Tang",
+        "Zhi Liu",
+        "Jiawen Kang",
+        "Jiqiang Liu",
+        "Dusit Niyato",
+        "Dong In Kim"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/ijcnn/BaoDWZYSC26",
+      "title": "Hierarchical Code Abstraction via Unified GraphRAG on Multi-Grained Graphs",
+      "year": "2026",
+      "venue": "IJCNN",
+      "doi": "https://doi.org/10.1109/IJCNN69854.2026.11729626",
+      "authors": [
+        "Zhongtian Bao",
+        "Wenjian Ding",
+        "Jun Wang",
+        "Yao Zhang",
+        "Zhenglu Yang",
+        "Zhe Sun",
+        "Andrzej Cichocki"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/iscc/NapoliCVF26",
+      "title": "Typed-Centrality Grounding for Agentic GraphRAG: A Symbolic Approach for Reasoning",
+      "year": "2026",
+      "venue": "ISCC",
+      "doi": "https://doi.org/10.1109/ISCC70364.2026.11739974",
+      "authors": [
+        "Rosario Napoli",
+        "Antonio Celesti",
+        "Massimo Villari",
+        "Maria Fazio"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/ism2/SalviSC25",
+      "title": "Evaluating GraphRAG for industrial safety: a case study on LOTO procedure failures",
+      "year": "2026",
+      "venue": "ISM",
+      "doi": "https://doi.org/10.1016/J.PROCS.2026.02.243",
+      "authors": [
+        "Sara Salvi",
+        "Nicolò Sabetta",
+        "Francesco Costantino"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/information/ZhaoX26",
+      "title": "A GraphRAG-Based Dual-Path Structural Diffusion Retrieval Framework for Requirement-Code Traceability Link Recovery",
+      "year": "2026",
+      "venue": "Inf.",
+      "doi": "https://doi.org/10.3390/INFO17060541",
+      "authors": [
+        "Zhiqi Zhao",
+        "Xiaoliang Xu"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/information/ChenC26",
+      "title": "Co-MedGraphRAG: A Collaborative Large-Small Model Medical Question-Answering Framework Enhanced by Knowledge Graph Reasoning",
+      "year": "2026",
+      "venue": "Inf.",
+      "doi": "https://doi.org/10.3390/INFO17030247",
+      "authors": [
+        "Sizhe Chen",
+        "Tao Chen"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/information/LinSLS26",
+      "title": "FusionGraphRAG: An Adaptive Retrieval-Augmented Generation Framework for Complex Disease Management in the Elderly",
+      "year": "2026",
+      "venue": "Inf.",
+      "doi": "https://doi.org/10.3390/INFO17020138",
+      "authors": [
+        "Shaofu Lin",
+        "Shengze Shao",
+        "Xiliang Liu",
+        "Haoru Su"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/ijdsa/BhartiPD26",
+      "title": "ConsistentPeer: reviewers through GraphRAG-driven counterfactuals to measure consistency in peer review",
+      "year": "2026",
+      "venue": "Int. J. Data Sci. Anal.",
+      "doi": "https://doi.org/10.1007/S41060-026-01047-3",
+      "authors": [
+        "Prabhat Kumar Bharti",
+        "Mihir Panchal",
+        "Viral Dalal"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/jamia/BlakeNMOG26",
+      "title": "CUI-Curate: a GraphRAG-based framework for automated clinical concept curation for NLP applications",
+      "year": "2026",
+      "venue": "J. Am. Medical Informatics Assoc.",
+      "doi": "https://doi.org/10.1093/JAMIA/OCAG110",
+      "authors": [
+        "Victoria Blake",
+        "Jamie Novak",
+        "Mathew Miller",
+        "Sze-Yuan Ooi",
+        "Blanca Gallego"
+      ],
+      "arxiv_id": "2602.17949",
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/kdd/HossainS26",
+      "title": "Core-based Hierarchies for Efficient GraphRAG",
+      "year": "2026",
+      "venue": "KDD (2)",
+      "doi": "https://doi.org/10.1145/3770855.3818007",
+      "authors": [
+        "Jakir Hossain",
+        "Ahmet Erdem Sariyüce"
+      ],
+      "arxiv_id": "2603.05207",
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/kdd/WuXTCZS26",
+      "title": "MemGraphRAG: Memory-based Multi-Agent System for Graph Retrieval-Augmented Generation",
+      "year": "2026",
+      "venue": "KDD (2)",
+      "doi": "https://doi.org/10.1145/3770855.3818074",
+      "authors": [
+        "Chuanjie Wu",
+        "Zhishang Xiang",
+        "Yunbo Tang",
+        "Zerui Chen",
+        "Qinggang Zhang",
+        "Jinsong Su"
+      ],
+      "arxiv_id": "2606.00610",
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/kdd/HanMWSGLQHLLAT26",
+      "title": "RAG vs. GraphRAG: A Systematic Evaluation and Key Insights",
+      "year": "2026",
+      "venue": "KDD (2)",
+      "doi": "https://doi.org/10.1145/3770855.3817575",
+      "authors": [
+        "Haoyu Han",
+        "Li Ma",
+        "Yu Wang",
+        "Harry Shomer",
+        "Kai Guo",
+        "Yongjia Lei",
+        "Zhisheng Qi",
+        "Zhigang Hua",
+        "Bo Long",
+        "Hui Liu",
+        "Charu C. Aggarwal",
+        "Jiliang Tang"
+      ],
+      "arxiv_id": "2502.11371",
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/kdd/LuoGYLGWHWYJ26",
+      "title": "Structure Is All You Need to Reuse: Accelerating GraphRAG via Meta-Structure-Aware KV Caching",
+      "year": "2026",
+      "venue": "KDD (2)",
+      "doi": "https://doi.org/10.1145/3770855.3817942",
+      "authors": [
+        "Ruikun Luo",
+        "Changwei Gu",
+        "Jing Yang",
+        "Hongming Liang",
+        "Yuan Gao",
+        "Xiaofen Wang",
+        "Qiang He",
+        "Song Wu",
+        "Laurence T. Yang",
+        "Hai Jin"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/ksem/WangHTZL25",
+      "title": "GraphRAG-KM: An Automated Framework for Transforming Industrial Documents into Ontology and Conceptual Models",
+      "year": "2026",
+      "venue": "KSEM (2)",
+      "doi": "https://doi.org/10.1007/978-981-95-3052-6_9",
+      "authors": [
+        "Duyun Wang",
+        "Peilin Han",
+        "Shmuel S. Tyszberowicz",
+        "Mingyue Zhang",
+        "Bo Liu"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/itiis/Thuy26",
+      "title": "Ontology-Enhanced Prediction with GraphRAG and Machine Learning",
+      "year": "2026",
+      "venue": "KSII Trans. Internet Inf. Syst.",
+      "doi": "https://doi.org/10.3837/TIIS.2026.04.020",
+      "authors": [
+        "Pham Thi Thu Thuy"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/ml/GolovinZM26",
+      "title": "Improving GraphRAG with Multi-hop Knowledge Graph Completion on the Example of the Telecommunications Domain",
+      "year": "2026",
+      "venue": "Mach. Learn.",
+      "doi": "https://doi.org/10.1007/S10994-026-07141-8",
+      "authors": [
+        "Aleksei Golovin",
+        "Nataly Zhukova",
+        "Tianxing Man"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/nca/GeorgeSV26",
+      "title": "GRAGLLM: GraphRAG-enhanced large language models for explainable multi-aspect sentiment analysis using prompt-based learning",
+      "year": "2026",
+      "venue": "Neural Comput. Appl.",
+      "doi": "https://doi.org/10.1007/S00521-026-12045-8",
+      "authors": [
+        "Lijimol George",
+        "P. Sumathy",
+        "A. Vadivel"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/nca/BenfenatiR26",
+      "title": "Ontology-guided neuro-symbolic GraphRAG for grounded query answering",
+      "year": "2026",
+      "venue": "Neural Comput. Appl.",
+      "doi": "https://doi.org/10.1007/S00521-026-12495-0",
+      "authors": [
+        "Domenico Benfenati",
+        "Antonio Maria Rinaldi"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/ofc/LiuGYSDSHZ26",
+      "title": "First Field-Operational GraphRAG Agent for Information Query in Large-Scale Hierarchical Optical Networks",
+      "year": "2026",
+      "venue": "OFC",
+      "authors": [
+        "Xingyu Liu",
+        "Fan Gao",
+        "Boyuan Yan",
+        "Zhao Sun",
+        "Liang Dou",
+        "Yuanchao Su",
+        "Weisheng Hu",
+        "Qunbi Zhuge"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/premi/SarnaikSH25",
+      "title": "PROPEX-RAG: Enhanced GraphRAG Using Prompt-Driven Prompt Execution",
+      "year": "2026",
+      "venue": "PReMI (2)",
+      "doi": "https://doi.org/10.1007/978-3-032-18477-1_21",
+      "authors": [
+        "Tejas Sarnaik",
+        "Manan Shah",
+        "Ravi S. Hegde"
+      ],
+      "arxiv_id": "2511.01802",
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/peerj-cs/WangL26",
+      "title": "G-Pro bot: a GraphRAG-powered GIS (Geographical information system) chatbot",
+      "year": "2026",
+      "venue": "PeerJ Comput. Sci.",
+      "doi": "https://doi.org/10.7717/PEERJ-CS.3520",
+      "authors": [
+        "Xiaohuan Wang",
+        "Jie Li"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/pvldb/ShengSXLCZC26",
+      "title": "QA-GraphRAG: Query-Adaptive Plug-and-Play Retrieval Integration for Graph-based Retrieval-Augmented Generation",
+      "year": "2026",
+      "venue": "Proc. VLDB Endow.",
+      "authors": [
+        "Zeang Sheng",
+        "Ruihong Sun",
+        "Jiahao Xu",
+        "Hanmei Luo",
+        "Peng Chen",
+        "Wentao Zhang",
+        "Bin Cui"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/icail/ParkP26",
+      "title": "Structure-Aware Counterargument Generation via GraphRAG in DNA Evidence Cases",
+      "year": "2026",
+      "venue": "RELAF@ICAIL",
+      "authors": [
+        "Jee-Won Park",
+        "Sungmi Park"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/i-semantics/LiaoCPGBDB26",
+      "title": "GraphRAG Best Practices: A Modular Evaluation Framework and Regulatory Case Study",
+      "year": "2026",
+      "venue": "SEMANTiCS",
+      "doi": "https://doi.org/10.3233/SSW260013",
+      "authors": [
+        "Yan-Ying Liao",
+        "Diego Collarana",
+        "Christopher Ingo Pack",
+        "Alexander Grass",
+        "Andreas Both",
+        "Stefan Decker",
+        "Christian Beecks"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/sigir/OhL26",
+      "title": "StAR: Adaptive Structure-Aware Reranking for Semantic-Structural Alignment in GraphRAG",
+      "year": "2026",
+      "venue": "SIGIR",
+      "doi": "https://doi.org/10.1145/3805712.3809897",
+      "authors": [
+        "Junghyun Oh",
+        "Sungsu Lim"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/smc/TangPW26",
+      "title": "UniGraphRAG: A Unified Agentic Graph RAG Via Look-Ahead Node Profiles",
+      "year": "2026",
+      "venue": "SMC",
+      "doi": "https://doi.org/10.1109/SMC63593.2026.11788347",
+      "authors": [
+        "RuoFeng Tang",
+        "Tao Peng",
+        "Fengge Wu"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/sp/LiangWLJZGW26",
+      "title": "GraphRAG Under Fire",
+      "year": "2026",
+      "venue": "SP",
+      "doi": "https://doi.org/10.1109/SP63933.2026.00070",
+      "authors": [
+        "Jiacheng Liang",
+        "Yuhui Wang",
+        "Changjiang Li",
+        "Tanqiu Jiang",
+        "Rongyi Zhu",
+        "Neil Gong",
+        "Ting Wang"
+      ],
+      "arxiv_id": "2501.14050",
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/sosym/ChisGB26",
+      "title": "GRAPHxx: DSML engineering for knowledge graph building and streamlining with GraphRAG",
+      "year": "2026",
+      "venue": "Softw. Syst. Model.",
+      "doi": "https://doi.org/10.1007/S10270-025-01297-Y",
+      "authors": [
+        "Andrei Chis",
+        "Ana-Maria Ghiran",
+        "Robert Andrei Buchmann"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/se/HuangFD26",
+      "title": "Addressing Complexity in System of Systems With GraphRAG: An AI-Driven Framework for Dynamic Data Integration",
+      "year": "2026",
+      "venue": "Syst. Eng.",
+      "doi": "https://doi.org/10.1002/SYS.70012",
+      "authors": [
+        "Yinchien Huang",
+        "Tien-Yueh Fung",
+        "Daniel A. DeLaurentis"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/tacl/NishidaMLTYCKM26",
+      "title": "Dissecting GraphRAG: A Modular Analysis of Knowledge Structuring for Factoid Question Answering",
+      "year": "2026",
+      "venue": "Trans. Assoc. Comput. Linguistics",
+      "doi": "https://doi.org/10.1162/TACL.A.615",
+      "authors": [
+        "Noriki Nishida",
+        "Rumana Ferdous Munne",
+        "Shanshan Liu",
+        "Narumi Tokunaga",
+        "Yuki Yamagata",
+        "Fei Cheng",
+        "Kouji Kozaki",
+        "Yuji Matsumoto"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/www/YuZLCFJSLZSLZ26",
+      "title": "GraphRAG-R1: Graph Retrieval-Augmented Generation with Process-Constrained Reinforcement Learning",
+      "year": "2026",
+      "venue": "WWW",
+      "doi": "https://doi.org/10.1145/3774904.3792589",
+      "authors": [
+        "Chuanyue Yu",
+        "Kuo Zhao",
+        "Yuhan Li",
+        "Heng Chang",
+        "Mingjian Feng",
+        "Xiangzhe Jiang",
+        "Yufei Sun",
+        "Jia Li",
+        "Yuzhi Zhang",
+        "Qingyun Sun",
+        "Jianxin Li",
+        "Ziwei Zhang"
+      ],
+      "arxiv_id": "2507.23581",
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/www/LiYWCLM26",
+      "title": "Deep GraphRAG: A Balanced Approach to Hierarchical Retrieval and Adaptive Integration",
+      "year": "2026",
+      "venue": "WWW (Companion Volume)",
+      "doi": "https://doi.org/10.1145/3774905.3795599",
+      "authors": [
+        "Yuejie Li",
+        "Ke Yang",
+        "Tao Wang",
+        "Bolin Chen",
+        "Bowen Li",
+        "Chengjun Mao"
+      ],
+      "arxiv_id": "2601.11144",
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/wimob/KandoloMRMHKN26",
+      "title": "An Explainable Hybrid GraphRAG Framework for Diabetes Risk Stratification",
+      "year": "2026",
+      "venue": "WiMob",
+      "doi": "https://doi.org/10.1109/WIMOB70978.2026.11778003",
+      "authors": [
+        "Herman Kandolo",
+        "Rabbi Kimbangi Menakuntima",
+        "Wenchel Ridore",
+        "Heritier Hamba Mawandu",
+        "Frederic Habonimana",
+        "Alain M. Kuyunsa",
+        "Grevi Nkwimi"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/xaikrkg/SlanyAFLS25",
+      "title": "Towards Explainable Multi-Agent Systems with GraphRAG: A Guide to Explain Explanations in the Audit Domain",
+      "year": "2026",
+      "venue": "XAI-KRKG/UCEC-XAI@ECAI",
+      "authors": [
+        "Emanuel Slany",
+        "Jonas Amling",
+        "Alexander Frummet",
+        "Moritz Lang",
+        "Stephan Scheele"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/acl/WangKYOD25",
+      "title": "ROGRAG: A Robustly Optimized GraphRAG Framework",
+      "year": "2025",
+      "venue": "ACL (3)",
+      "doi": "https://doi.org/10.18653/V1/2025.ACL-DEMO.58",
+      "authors": [
+        "Zhefan Wang",
+        "Huanjun Kong",
+        "Jie Ying",
+        "Wanli Ouyang",
+        "Nanqing Dong"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/acl/BuCCDW0025",
+      "title": "Query-Driven Multimodal GraphRAG: Dynamic Local Knowledge Graph Construction for Online Reasoning",
+      "year": "2025",
+      "venue": "ACL (Findings)",
+      "doi": "https://doi.org/10.18653/V1/2025.FINDINGS-ACL.1100",
+      "authors": [
+        "Chenyang Bu",
+        "Guojie Chang",
+        "Zihao Chen",
+        "CunYuan Dang",
+        "Zhize Wu",
+        "Yi He",
+        "Xindong Wu"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/mm/LiNAZQL25",
+      "title": "T-GRAG: A Dynamic GraphRAG Framework for Resolving Temporal Conflicts and Redundancy in Knowledge Retrieval",
+      "year": "2025",
+      "venue": "ACM Multimedia",
+      "doi": "https://doi.org/10.1145/3746027.3755628",
+      "authors": [
+        "Dong Li",
+        "Yichen Niu",
+        "Ying Ai",
+        "Xiang Zou",
+        "Biqing Qi",
+        "Jianxing Liu"
+      ],
+      "arxiv_id": "2508.01680",
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/ansya/GiarelisMK25",
+      "title": "VectorGraphRAG: Automatic Knowledge Graph Construction and Memory Efficient Triplet Ranking for Medical Question Answering",
+      "year": "2025",
+      "venue": "ANSyA@ECAI",
+      "authors": [
+        "Nikolaos Giarelis",
+        "Charalampos Mastrokostas",
+        "Nikos I. Karacapilidis"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/aei/JeonL25",
+      "title": "Hybrid large language model approach for prompt and sensitive defect management: A comparative analysis of hybrid, non-hybrid, and GraphRAG approaches",
+      "year": "2025",
+      "venue": "Adv. Eng. Informatics",
+      "doi": "https://doi.org/10.1016/J.AEI.2024.103076",
+      "authors": [
+        "Kahyun Jeon",
+        "Ghang Lee"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/ieeecai/NgangmeniR25",
+      "title": "GraphRAG Makes it Possible to Digest Convoluted Legal Jargon",
+      "year": "2025",
+      "venue": "CAI",
+      "doi": "https://doi.org/10.1109/CAI64502.2025.00268",
+      "authors": [
+        "Joëd Ngangmeni",
+        "Danda B. Rawat"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/camlis/LilleyMM25",
+      "title": "RIG-RAG: A GraphRAG Inspired Approach to Agentic Cloud Infrastructure",
+      "year": "2025",
+      "venue": "CAMLIS",
+      "authors": [
+        "Benji Lilley",
+        "Brian S. Mitchell",
+        "Spiros Mancoridis"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/caise/NemtocG25",
+      "title": "Natural Language Querying of Invoice Data Using RAG and GraphRAG: Leveraging LLMs for Financial Document Insights",
+      "year": "2025",
+      "venue": "CAiSE Workshops",
+      "doi": "https://doi.org/10.1007/978-3-031-94931-9_6",
+      "authors": [
+        "Teodora Cristiana Nemtoc",
+        "Ana-Maria Ghiran"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/coling/ShuklaPTSSVK25",
+      "title": "GraphRAG Analysis for Financial Narrative Summarization and A Framework for Optimizing Domain Adaptation",
+      "year": "2025",
+      "venue": "COLING Workshops",
+      "authors": [
+        "Neelesh Kumar Shukla",
+        "Prabhat Prabhakar",
+        "Sakthivel Thangaraj",
+        "Sandeep Singh",
+        "Weiyi Sun",
+        "C. Prasanna Venkatesan",
+        "Viji Krishnamurthy"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/coling/BarryCHQMDCG25",
+      "title": "GraphRAG: Leveraging Graph-Based Efficiency to Minimize Hallucinations in LLM-Driven RAG for Finance Data",
+      "year": "2025",
+      "venue": "COLING Workshops",
+      "authors": [
+        "Mariam Barry",
+        "Gaëtan Caillaut",
+        "Pierre Halftermeyer",
+        "Raheel Qader",
+        "Mehdi Mouayad",
+        "Fabrice Le Deit",
+        "Dimitri Cariolaro",
+        "Joseph Gesnouin"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2504-19667",
+      "title": "A Tripartite Perspective on GraphRAG",
+      "year": "2025",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2504.19667",
+      "arxiv_id": "2504.19667",
+      "authors": [
+        "Michael Banf",
+        "Johannes Kuhn"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2509-16780",
+      "title": "Comparing RAG and GraphRAG for Page-Level Retrieval Question Answering on Math Textbook",
+      "year": "2025",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2509.16780",
+      "arxiv_id": "2509.16780",
+      "authors": [
+        "Eason Chen",
+        "Chuangji Li",
+        "Shizhuo Li",
+        "Zimo Xiao",
+        "Jionghao Lin",
+        "Kenneth R. Koedinger"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2512-13725",
+      "title": "Compressed Causal Reasoning: Quantization and GraphRAG Effects on Interventional and Counterfactual Accuracy",
+      "year": "2025",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2512.13725",
+      "arxiv_id": "2512.13725",
+      "authors": [
+        "Steve Nwaiwu",
+        "Nipat Jongsawat",
+        "Anucha Tungkasthan"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2506-19385",
+      "title": "Conversational Intent-Driven GraphRAG: Enhancing Multi-Turn Dialogue Systems through Adaptive Dual-Retrieval of Flow Patterns and Context Semantics",
+      "year": "2025",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2506.19385",
+      "arxiv_id": "2506.19385",
+      "authors": [
+        "Ziqi Zhu",
+        "Tao Hu",
+        "Honglong Zhang",
+        "Dan Yang",
+        "HanGeng Chen",
+        "Mengran Zhang",
+        "Xilun Chen"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2505-24226",
+      "title": "E2GraphRAG: Streamlining Graph-based RAG for High Efficiency and Effectiveness",
+      "year": "2025",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2505.24226",
+      "arxiv_id": "2505.24226",
+      "authors": [
+        "Yibo Zhao",
+        "Jiapeng Zhu",
+        "Ye Guo",
+        "Kangkang He",
+        "Xiang Li"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2507-21892",
+      "title": "Graph-R1: Towards Agentic GraphRAG Framework via End-to-end Reinforcement Learning",
+      "year": "2025",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2507.21892",
+      "arxiv_id": "2507.21892",
+      "authors": [
+        "Haoran Luo",
+        "Haihong E",
+        "Guanting Chen",
+        "Qika Lin",
+        "Yikai Guo",
+        "Fangzhi Xu",
+        "Zemin Kuang",
+        "Meina Song",
+        "Xiaobao Wu",
+        "Yifan Zhu",
+        "Luu Anh Tuan"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2506-02404",
+      "title": "GraphRAG-Bench: Challenging Domain-Specific Reasoning for Evaluating Graph Retrieval-Augmented Generation",
+      "year": "2025",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2506.02404",
+      "arxiv_id": "2506.02404",
+      "authors": [
+        "Yilin Xiao",
+        "Junnan Dong",
+        "Chuang Zhou",
+        "Su Dong",
+        "Qian-Wen Zhang",
+        "Di Yin",
+        "Xing Sun",
+        "Xiao Huang"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2506-11600",
+      "title": "GraphRAG-Causal: A novel graph-augmented framework for causal reasoning and annotation in news",
+      "year": "2025",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2506.11600",
+      "arxiv_id": "2506.11600",
+      "authors": [
+        "Abdul Haque",
+        "Umm e Hani",
+        "Ahmad Din",
+        "Muhammad Babar",
+        "Ali Abbas",
+        "Insaf Ullah"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2506-06331",
+      "title": "How Significant Are the Real Performance Gains? An Unbiased Evaluation Framework for GraphRAG",
+      "year": "2025",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2506.06331",
+      "arxiv_id": "2506.06331",
+      "authors": [
+        "Qiming Zeng",
+        "Xiao Yan",
+        "Hao Luo",
+        "Yuhao Lin",
+        "Yuxiang Wang",
+        "Fangcheng Fu",
+        "Bo Du",
+        "Quanqing Xu",
+        "Jiawei Jiang"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2503-06474",
+      "title": "HuixiangDou2: A Robustly Optimized GraphRAG Approach",
+      "year": "2025",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2503.06474",
+      "arxiv_id": "2503.06474",
+      "authors": [
+        "Huanjun Kong",
+        "Zhefan Wang",
+        "Chenyang Wang",
+        "Zhe Ma",
+        "Nanqing Dong"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2503-21322",
+      "title": "HyperGraphRAG: Retrieval-Augmented Generation with Hypergraph-Structured Knowledge Representation",
+      "year": "2025",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2503.21322",
+      "arxiv_id": "2503.21322",
+      "authors": [
+        "Haoran Luo",
+        "Haihong E",
+        "Guanting Chen",
+        "Yandan Zheng",
+        "Xiaobao Wu",
+        "Yikai Guo",
+        "Qika Lin",
+        "Yu Feng",
+        "Zemin Kuang",
+        "Meina Song",
+        "Yifan Zhu",
+        "Luu Anh Tuan"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2506-19967",
+      "title": "Inference Scaled GraphRAG: Improving Multi Hop Question Answering on Knowledge Graphs",
+      "year": "2025",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2506.19967",
+      "arxiv_id": "2506.19967",
+      "authors": [
+        "Travis Thompson",
+        "Seung-Hwan Lim",
+        "Paul Liu",
+        "Ruoying He",
+        "Dongkuan Xu"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2507-20804",
+      "title": "MMGraphRAG: Bridging Vision and Language with Interpretable Multimodal Knowledge Graphs",
+      "year": "2025",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2507.20804",
+      "arxiv_id": "2507.20804",
+      "authors": [
+        "Xueyao Wan",
+        "Hang Yu"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2507-17399",
+      "title": "Millions of GeAR-s: Extending GraphRAG to Millions of Documents",
+      "year": "2025",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2507.17399",
+      "arxiv_id": "2507.17399",
+      "authors": [
+        "Zhili Shen",
+        "Chenxin Diao",
+        "Pascual Merita",
+        "Pavlos Vougiouklis",
+        "Jeff Z. Pan"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2511-08274",
+      "title": "Multi-Agent GraphRAG: A Text-to-Cypher Framework for Labeled Property Graphs",
+      "year": "2025",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2511.08274",
+      "arxiv_id": "2511.08274",
+      "authors": [
+        "Anton Gusarov",
+        "Anastasia Volkova",
+        "Valentin Khrulkov",
+        "Andrey Kuznetsov",
+        "Evgenii Maslov",
+        "Ivan V. Oseledets"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2504-20118",
+      "title": "OpenTCM: A GraphRAG-Empowered LLM-based System for Traditional Chinese Medicine Knowledge Retrieval and Diagnosis",
+      "year": "2025",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2504.20118",
+      "arxiv_id": "2504.20118",
+      "authors": [
+        "Jinglin He",
+        "Yunqi Guo",
+        "Lai Kwan Lam",
+        "Waikei Leung",
+        "Lixing He",
+        "Yuanan Jiang",
+        "Chi Chiu Wang",
+        "Guoliang Xing",
+        "Hongkai Chen"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2511-17467",
+      "title": "PersonaAgent with GraphRAG: Community-Aware Knowledge Graphs for Personalized LLM",
+      "year": "2025",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2511.17467",
+      "arxiv_id": "2511.17467",
+      "authors": [
+        "Siqi Liang",
+        "Yudi Zhang",
+        "Yue Guo"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2504-02112",
+      "title": "PolyG: Effective and Efficient GraphRAG with Adaptive Graph Traversal",
+      "year": "2025",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2504.02112",
+      "arxiv_id": "2504.02112",
+      "authors": [
+        "Renjie Liu",
+        "Haitian Jiang",
+        "Xiao Yan",
+        "Bo Tang",
+        "Jinyang Li"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2501-00309",
+      "title": "Retrieval-Augmented Generation with Graphs (GraphRAG)",
+      "year": "2025",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2501.00309",
+      "arxiv_id": "2501.00309",
+      "authors": [
+        "Haoyu Han",
+        "Yu Wang",
+        "Harry Shomer",
+        "Kai Guo",
+        "Jiayuan Ding",
+        "Yongjia Lei",
+        "Mahantesh Halappanavar",
+        "Ryan A. Rossi",
+        "Subhabrata Mukherjee",
+        "Xianfeng Tang",
+        "Qi He",
+        "Zhigang Hua",
+        "Bo Long",
+        "Tong Zhao",
+        "Neil Shah",
+        "Amin Javari",
+        "Yinglong Xia",
+        "Jiliang Tang"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2510-02827",
+      "title": "StepChain GraphRAG: Reasoning Over Knowledge Graphs for Multi-Hop Question Answering",
+      "year": "2025",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2510.02827",
+      "arxiv_id": "2510.02827",
+      "authors": [
+        "Tengjun Ni",
+        "Xin Yuan",
+        "Shenghong Li",
+        "Kai Wu",
+        "Ren Ping Liu",
+        "Wei Ni",
+        "Wenjie Zhang"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2506-22518",
+      "title": "Weak-to-Strong GraphRAG: Aligning Weak Retrievers with Large Language Models for Graph-based Retrieval Augmented Generation",
+      "year": "2025",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2506.22518",
+      "arxiv_id": "2506.22518",
+      "authors": [
+        "Deyu Zou",
+        "Yongqiang Chen",
+        "Mufei Li",
+        "Siqi Miao",
+        "Chenxi Liu",
+        "Bo Han",
+        "James Cheng",
+        "Pan Li"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/emnlp/GuoSZHWT25",
+      "title": "Empowering GraphRAG with Knowledge Filtering and Integration",
+      "year": "2025",
+      "venue": "EMNLP",
+      "doi": "https://doi.org/10.18653/V1/2025.EMNLP-MAIN.1293",
+      "authors": [
+        "Kai Guo",
+        "Harry Shomer",
+        "Shenglai Zeng",
+        "Haoyu Han",
+        "Yu Wang",
+        "Jiliang Tang"
+      ],
+      "arxiv_id": "2503.13804",
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/emnlp/KimHKPC25",
+      "title": "ReGraphRAG: Reorganizing Fragmented Knowledge Graphs for Multi-Perspective Retrieval-Augmented Generation",
+      "year": "2025",
+      "venue": "EMNLP (Findings)",
+      "doi": "https://doi.org/10.18653/V1/2025.FINDINGS-EMNLP.290",
+      "authors": [
+        "Soohyeong Kim",
+        "Seok Jun Hwang",
+        "JungHyoun Kim",
+        "Jeonghyeon Park",
+        "Yong Suk Choi"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/flairs/0001NM25",
+      "title": "Towards the Application of GraphRAG to Network Security",
+      "year": "2025",
+      "venue": "FLAIRS",
+      "doi": "https://doi.org/10.32473/FLAIRS.38.1.138895",
+      "authors": [
+        "Marco Carvalho",
+        "Fitzroy Nembhard",
+        "Dhanish Mehta"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/fi/YuLKYL25",
+      "title": "GraphRAG-Enhanced Dialogue Engine for Domain-Specific Question Answering: A Case Study on the Civil IoT Taiwan Platform",
+      "year": "2025",
+      "venue": "Future Internet",
+      "doi": "https://doi.org/10.3390/FI17090414",
+      "authors": [
+        "Hui-Hung Yu",
+        "Wei-Tsun Lin",
+        "Chih-Wei Kuan",
+        "Chao-Chi Yang",
+        "Kuan-Min Liao"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/icai4/SunZLLLC24",
+      "title": "The GraphRAG-Driven Automated Analysis Method for Coal Mine Dispatch Room Calls",
+      "year": "2025",
+      "venue": "ICAI (1)",
+      "doi": "https://doi.org/10.1007/978-981-96-1907-8_33",
+      "authors": [
+        "Quan Sun",
+        "Ronghua Zhang",
+        "Yingchun Liu",
+        "Zemeng Liu",
+        "Jueting Liu",
+        "Wei Chen"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/icdm/DasC25",
+      "title": "GraphRAG-Augmented Mastery Modeling for Student Programming Learning Trajectory Prediction and Explanation Via Fuzzy Clustering",
+      "year": "2025",
+      "venue": "ICDM (Workshops)",
+      "doi": "https://doi.org/10.1109/ICDMW69685.2025.00441",
+      "authors": [
+        "Rahul Das",
+        "Qiong Cheng"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/icbk/FluhKSG25",
+      "title": "FAIR GraphRAG: A Retrieval-Augmented Generation Approach for Semantic Data Analysis",
+      "year": "2025",
+      "venue": "ICKG",
+      "doi": "https://doi.org/10.1109/ICKG66886.2025.00019",
+      "authors": [
+        "Marlena Flüh",
+        "Soo-Yon Kim",
+        "Carolin Victoria Schneider",
+        "Sandra Geisler"
+      ],
+      "arxiv_id": "2607.11464",
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/ictai/MaJZW25",
+      "title": "Enhancing GraphRAG with Syntactic Knowledge and Mixture-of-Experts for Knowledge-Intensive QA",
+      "year": "2025",
+      "venue": "ICTAI",
+      "doi": "https://doi.org/10.1109/ICTAI66417.2025.00093",
+      "authors": [
+        "Zhengyu Ma",
+        "Xiaojia Jin",
+        "Dongming Zhao",
+        "Bo Wang"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/ictc/LeeJDL25",
+      "title": "GraphRAG-Based Question Answering for Battlefield Situation Analysis from Simulation Logs",
+      "year": "2025",
+      "venue": "ICTC",
+      "doi": "https://doi.org/10.1109/ICTC66702.2025.11388524",
+      "authors": [
+        "Ji Sung Lee",
+        "Sungwoo Jun",
+        "Sungwon Do",
+        "Changeun Lee"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/icvisp/LiuWWXGH25",
+      "title": "SSFGraphRAG: Semantic-Structure Fusion Graph Retrieval-Augmented Generation",
+      "year": "2025",
+      "venue": "ICVISP",
+      "doi": "https://doi.org/10.1109/ICVISP68610.2025.11451238",
+      "authors": [
+        "Bingbing Liu",
+        "Mingjie Wang",
+        "Jun Wang",
+        "Bo Xu",
+        "Jianhou Gan",
+        "Xiaoyu Han"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/bigdataconf/HouimliGS25",
+      "title": "Evaluation of GraphRAG Strategies for Efficient Information Retrieval",
+      "year": "2025",
+      "venue": "IEEE Big Data",
+      "doi": "https://doi.org/10.1109/BIGDATA66926.2025.11400992",
+      "authors": [
+        "Asma Houimli",
+        "Zaineb Gabsi",
+        "Sabri Skhiri"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/bigdataconf/Hosseini0M025",
+      "title": "Improving LLM Retrieval with GraphRAG-SF: Semantic Filtering for Graph-Based RAG Systems",
+      "year": "2025",
+      "venue": "IEEE Big Data",
+      "doi": "https://doi.org/10.1109/BIGDATA66926.2025.11401790",
+      "authors": [
+        "Mohammad-Parsa Hosseini",
+        "Ankit Shah",
+        "Connie Miao",
+        "Wei Wei"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/ijcai/HuangB0025",
+      "title": "How to Mitigate Information Loss in Knowledge Graphs for GraphRAG: Leveraging Triple Context Restoration and Query-Driven Feedback",
+      "year": "2025",
+      "venue": "IJCAI",
+      "doi": "https://doi.org/10.24963/IJCAI.2025/901",
+      "authors": [
+        "Manzong Huang",
+        "Chenyang Bu",
+        "Yi He",
+        "Xindong Wu"
+      ],
+      "arxiv_id": "2501.15378",
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/irongraphs/SepasdarGMRH24",
+      "title": "Soccer-GraphRAG: Applications of GraphRAG in Soccer",
+      "year": "2025",
+      "venue": "IRonGraphs",
+      "doi": "https://doi.org/10.1007/978-3-031-71382-8_1",
+      "authors": [
+        "Zahra Sepasdar",
+        "Sushant Gautam",
+        "Cise Midoglu",
+        "Michael A. Riegler",
+        "Pål Halvorsen"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/semweb/UshioTK25",
+      "title": "GraphRAG with Knowledge Graphs for Question Answering on Administrative Meeting Records",
+      "year": "2025",
+      "venue": "ISWC (Industry/Doctoral Consortium/Posters/Demos)",
+      "authors": [
+        "Kumi Ushio",
+        "Daichi Tsuji",
+        "Yohei Kobashi"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/information/ChenL25",
+      "title": "Enhancing Ancient Ceramic Knowledge Services: A Question Answering System Using Fine-Tuned Models and GraphRAG",
+      "year": "2025",
+      "venue": "Inf.",
+      "doi": "https://doi.org/10.3390/INFO16090792",
+      "authors": [
+        "Zhi Chen",
+        "Bingxiang Liu"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/aeog/LiangHJQZSXW25",
+      "title": "GeoGraphRAG: A graph-based retrieval-augmented generation approach for empowering large language models in automated geospatial modeling",
+      "year": "2025",
+      "venue": "Int. J. Appl. Earth Obs. Geoinformation",
+      "doi": "https://doi.org/10.1016/J.JAG.2025.104712",
+      "authors": [
+        "Jianyuan Liang",
+        "Shuyang Hou",
+        "Haoyue Jiao",
+        "Yaxian Qing",
+        "Anqi Zhao",
+        "Zhangxiao Shen",
+        "Longgang Xiang",
+        "Huayi Wu"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/jurix/LiuC25",
+      "title": "A GraphRAG Approach to Enhancing the Ability of Causal Reasoning in Autonomous Driving Cases",
+      "year": "2025",
+      "venue": "JURIX",
+      "doi": "https://doi.org/10.3233/FAIA251625",
+      "authors": [
+        "Jia Liu",
+        "Xingtong Chen"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/jurix/LiuT25",
+      "title": "LeAK-GraphRAG: A Legal Academic Knowledge GraphRAG Framework with Hybrid Retrieval for Mitigating Hallucinations",
+      "year": "2025",
+      "venue": "JURIX",
+      "doi": "https://doi.org/10.3233/FAIA251624",
+      "authors": [
+        "Jia Liu",
+        "Jianhao Tang"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/kg4s/StadeSF25",
+      "title": "From Evidence to Insights: GraphRAG as a Dynamic Knowledge Layer for the Collaboration for Environmental Evidence's Database of Evidence Reviews",
+      "year": "2025",
+      "venue": "KG4S@ESWC",
+      "authors": [
+        "Christoph Stade",
+        "Jodi Schneider",
+        "Yuanxi Fu"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/medinfo/HuiLGF25",
+      "title": "Leveraging GraphRAG with Large Language Models to Identify Help-Seeking Information Among Domestic Violence Survivors from Qualitative Interviews",
+      "year": "2025",
+      "venue": "MedInfo",
+      "doi": "https://doi.org/10.3233/SHTI251218",
+      "authors": [
+        "Vivian Hui",
+        "John Law",
+        "Shaowei Guan",
+        "Xinyu Feng"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/naacl/LiCJ25",
+      "title": "GraPPI: A Retrieve-Divide-Solve GraphRAG Framework for Large-scale Protein-protein Interaction Exploration",
+      "year": "2025",
+      "venue": "NAACL (Findings)",
+      "doi": "https://doi.org/10.18653/V1/2025.FINDINGS-NAACL.201",
+      "authors": [
+        "Ziwen Li",
+        "Xiang Chen",
+        "Youngseung Jeon"
+      ],
+      "arxiv_id": "2501.16382",
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/nips/LuoECZWGLFKSZL25",
+      "title": "HyperGraphRAG: Retrieval-Augmented Generation via Hypergraph-Structured Knowledge Representation",
+      "year": "2025",
+      "venue": "NeurIPS",
+      "authors": [
+        "Haoran Luo",
+        "Haihong E",
+        "Guanting Chen",
+        "Yandan Zheng",
+        "Xiaobao Wu",
+        "Yikai Guo",
+        "Qika Lin",
+        "Yu Feng",
+        "Zemin Kuang",
+        "Meina Song",
+        "Yifan Zhu",
+        "Anh Tuan Luu"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/paclic/NguyenLN25",
+      "title": "HisGraphRAG: GraphRAG for Vietnamese Historical question answering",
+      "year": "2025",
+      "venue": "PACLIC",
+      "authors": [
+        "Hoang Thanh Nguyen",
+        "Tung Le",
+        "Huy Tien Nguyen"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/pacificvis/WangPFWC0025",
+      "title": "XGraphRAG: Interactive Visual Analysis for Graph-based Retrieval-Augmented Generation",
+      "year": "2025",
+      "venue": "PacificVis",
+      "doi": "https://doi.org/10.1109/PACIFICVIS64226.2025.00005",
+      "authors": [
+        "Ke Wang",
+        "Bo Pan",
+        "Yingchaojie Feng",
+        "Yuwei Wu",
+        "Jieyi Chen",
+        "Minfeng Zhu",
+        "Wei Chen"
+      ],
+      "arxiv_id": "2506.13782",
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/pacmmod/YuanAWLYCYZFWY25",
+      "title": "DepCache: A KV Cache Management Framework for GraphRAG with Dependency Attention",
+      "year": "2025",
+      "venue": "Proc. ACM Manag. Data",
+      "doi": "https://doi.org/10.1145/3769778",
+      "authors": [
+        "Hao Yuan",
+        "Xin Ai",
+        "Qiange Wang",
+        "Peizheng Li",
+        "Jiayang Yu",
+        "Chaoyi Chen",
+        "Xinbo Yang",
+        "Yanfeng Zhang",
+        "Zhenbo Fu",
+        "Yingyou Wen",
+        "Ge Yu"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/pvldb/CaoGLXZX25",
+      "title": "LEGO-GraphRAG: Modularizing Graph-based Retrieval-Augmented Generation for Design Space Exploration",
+      "year": "2025",
+      "venue": "Proc. VLDB Endow.",
+      "doi": "https://doi.org/10.14778/3748191.3748194",
+      "authors": [
+        "Yukun Cao",
+        "Zengyi Gao",
+        "Zhiyang Li",
+        "Xike Xie",
+        "S. Kevin Zhou",
+        "Jianliang Xu"
+      ],
+      "arxiv_id": "2411.05844",
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/rivf/TrinhNNL25",
+      "title": "DoraReviewer: Vietnamese Virtual Reviewer with GraphRAG and LLM",
+      "year": "2025",
+      "venue": "RIVF",
+      "doi": "https://doi.org/10.1109/RIVF68649.2025.11365128",
+      "authors": [
+        "Tin T. Trinh",
+        "Anh H. L. Ngo",
+        "Trinh H. T. Nguyen",
+        "Khanh D. D. Ly"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/i-semantics/UbaqueRO25",
+      "title": "Injecting Knowledge Graph Embeddings into GraphRAG Architectures: Scalable Fact-Checking for Combating Disinformation with LLMs",
+      "year": "2025",
+      "venue": "SEMANTiCS (Posters, Demos, Workshops & Tutorials)",
+      "authors": [
+        "Orlando Abaunza Ubaque",
+        "Diego Rincon-Yanez",
+        "Declan O'Sullivan"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/smc/YangCLZH25",
+      "title": "Efficient GraphRAG via Community Embedding for Global and Reasoning-Intensive Question Answering *",
+      "year": "2025",
+      "venue": "SMC",
+      "doi": "https://doi.org/10.1109/SMC58881.2025.11342988",
+      "authors": [
+        "Qianjing Yang",
+        "Kangkun Chen",
+        "Xiyao Liu",
+        "Tiandu Zhang",
+        "Da Huang"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/text2kg/OngrisTDE25",
+      "title": "FrOG: Framework of Open GraphRAG",
+      "year": "2025",
+      "venue": "TEXT2KG/BiKE@ESWC",
+      "authors": [
+        "Jaycent Gunawan Ongris",
+        "Eduardus Tjitrahardja",
+        "Fariz Darari",
+        "Fajar J. Ekaputra"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/tgdk/ScaffidiHWR25",
+      "title": "GraphRAG on Technical Documents - Impact of Knowledge Graph Schema",
+      "year": "2025",
+      "venue": "Trans. Graph Data Knowl.",
+      "doi": "https://doi.org/10.4230/TGDK.3.2.3",
+      "authors": [
+        "Henri Scaffidi",
+        "Melinda Hodkiewicz",
+        "Caitlin Woods",
+        "Nicole Roocke"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/ucc/GermainA25",
+      "title": "A Hybrid GraphRAG Framework for Geospatial Contextualization in Decision Support Systems",
+      "year": "2025",
+      "venue": "UCC",
+      "doi": "https://doi.org/10.1145/3773274.3774662",
+      "authors": [
+        "Mickaël Germain",
+        "Manel Alayet"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/whiceb/YinS25",
+      "title": "Automated Engineering Change Report Generation for Ships Based on GraphRAG",
+      "year": "2025",
+      "venue": "WHICEB (3)",
+      "doi": "https://doi.org/10.1007/978-3-031-94190-0_3",
+      "authors": [
+        "Jun Yin",
+        "Jingyu Sun"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/aaaifs/ZhuGCLG24",
+      "title": "StructuGraphRAG: Structured Document-Informed Knowledge Graphs for Retrieval-Augmented Generation",
+      "year": "2024",
+      "venue": "AAAI Fall Symposia",
+      "doi": "https://doi.org/10.1609/AAAISS.V4I1.31798",
+      "authors": [
+        "Xishi Zhu",
+        "Xiaoming Guo",
+        "Shengting Cao",
+        "Shenglin Li",
+        "Jiaqi Gong"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2408-09420",
+      "title": "Enhancing Startup Success Predictions in Venture Capital: A GraphRAG Augmented Multivariate Time Series Method",
+      "year": "2024",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2408.09420",
+      "arxiv_id": "2408.09420",
+      "authors": [
+        "Zitian Gao",
+        "Yihao Xiao"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2409-17580",
+      "title": "Enhancing Structured-Data Retrieval with GraphRAG: Soccer Data Case Study",
+      "year": "2024",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2409.17580",
+      "arxiv_id": "2409.17580",
+      "authors": [
+        "Zahra Sepasdar",
+        "Sushant Gautam",
+        "Cise Midoglu",
+        "Michael A. Riegler",
+        "Pål Halvorsen"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/corr/abs-2412-06078",
+      "title": "Mixture-of-PageRanks: Replacing Long-Context with Real-Time, Sparse GraphRAG",
+      "year": "2024",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2412.06078",
+      "arxiv_id": "2412.06078",
+      "authors": [
+        "Nicholas Alonso",
+        "Beren Millidge"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/bigdataconf/PhyuJUK24",
+      "title": "Myanmar Law Cases and Proceedings Retrieval with GraphRAG",
+      "year": "2024",
+      "venue": "IEEE Big Data",
+      "doi": "https://doi.org/10.1109/BIGDATA62323.2024.10825155",
+      "authors": [
+        "Shoon Lei Phyu",
+        "Shuhayel Jaman",
+        "Murataly Uchkempirov",
+        "Parag Kulkarni"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/smc/Li24a",
+      "title": "Equipping Large Language Models with Memories: A GraphRAG Based Approach",
+      "year": "2024",
+      "venue": "SMC",
+      "doi": "https://doi.org/10.1109/SMC54092.2024.10831551",
+      "authors": [
+        "Tie Li"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/lrec/KlilaSBSB26",
+      "title": "Injecting Structured Biomedical Knowledge into Language Models: Continual Pretraining vs. GraphRAG",
+      "year": "2016",
+      "venue": "LREC",
+      "doi": "https://doi.org/10.63317/35DDM5I6BJYD",
+      "authors": [
+        "Jaafer Klila",
+        "Sondes Bannour Souihi",
+        "Rahma Boujelbane",
+        "Nasredine Semmar",
+        "Lamia Hadrich Belguith"
+      ],
+      "arxiv_id": "2604.16422",
+      "first_seen": "2026-12-21"
+    }
+  ]
+}

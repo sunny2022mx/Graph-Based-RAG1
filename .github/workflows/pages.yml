@@ -3,6 +3,9 @@ name: Deploy GraphRAG digest
 on:
   push:
     branches: [main]
+  schedule:
+    # 09:00 Asia/Shanghai
+    - cron: '0 1 * * *'
   workflow_dispatch:
 
 permissions:
@@ -10,18 +13,35 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
-      - name: Checkout site
-        uses: actions/checkout@v4
-      - name: Publish static site to gh-pages
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test digest pipeline
+        run: python -m unittest discover -s tests
+      - name: Fetch DBLP and arXiv, save the daily issue
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python scripts/publish_graphrag_site.py --push
+      - name: Build and check the saved issue
+        if: github.event_name == 'push'
+        run: python scripts/publish_graphrag_site.py --skip-fetch
+      - name: Publish validated files to gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
-          publish_dir: .
+          publish_dir: ./_site
           force_orphan: true

@@ -1,45 +1,35 @@
 # GraphRAG 研究速递
 
-在线阅读：[https://sunny2022mx.github.io/Graph-Based-RAG1/](https://sunny2022mx.github.io/Graph-Based-RAG1/)
+**[直接进入研究速递](https://sunny2022mx.github.io/Graph-Based-RAG1/)** · [检索 DBLP 论文库](https://sunny2022mx.github.io/Graph-Based-RAG1/pages/dblp.html) · [历期精读卡](https://sunny2022mx.github.io/Graph-Based-RAG1/pages/catalog.html) · [往期速递](https://sunny2022mx.github.io/Graph-Based-RAG1/pages/timeline.html)
 
-这是一个面向 Graph-Based Retrieval-Augmented Generation 的静态论文研究站。首页包含当期主线、快速摘要、我的进度、论文列表和会议投稿截止提醒。每篇论文提供快速摘要以及问题、方法、贡献、实验和阅读边界等信息。
+跟踪 Graph-Based Retrieval-Augmented Generation、知识图谱、多跳检索与长期记忆。首页提供主文导读、快速摘要、我的进度和会议截止时间。已读、关注、略过和签到记录保存在当前浏览器中，不上传到 GitHub。可在论文目录按阅读状态筛选和取消略过。
 
-## 本地更新并发布
+## 每天更新
 
-在仓库目录运行以下命令。它会查询 arXiv、生成报告和网页、提交改动，并在指定 `-Push` 时推送到 GitHub。
+GitHub Actions 每天北京时间 **09:00**（UTC 01:00）启动一次检索，不用打开电脑。GitHub 排队和 Pages 发布可能延迟。点击 [查看运行状态](https://github.com/sunny2022mx/Graph-Based-RAG1/actions/workflows/pages.yml) 可以查看日志，或在 main 分支选择 **Run workflow** 立即更新。
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\update_graphrag.ps1 -Push
-```
+- [DBLP 的 GraphRAG 检索](https://dblp.org/search?q=GraphRAG) 使用 [DBLP 知识图谱](https://sparql.dblp.org/) 按题名匹配 GraphRAG，不区分大小写。只保留会议、期刊和预印本题录。同名版本合并后优先展示正式出版信息，并尽量保留 arXiv 链接。数据源与网页检索的索引时间和匹配规则可能不同。
+- 每期最多选编 12 篇，通常选 6 篇有对应摘要的 DBLP 论文、3 篇 arXiv 补充论文和 3 篇基础论文。优先选往期未收录的论文，候选不足时可回顾往期。无对应 arXiv 摘要的题录仍可在 DBLP 论文库查找。
+- 速递日期是选编日期。论文卡中标注 arXiv 首次提交日期，会议与期刊年份取自 DBLP。未配中文解读的新论文展示作者英文摘要节选和完整摘要。精读卡按 arXiv 编号去重，往期速递保留各期的选编内容。
+- DBLP 暂不可用时沿用上次成功同步的题录并保留原日期。若仅 DBLP 同步成功，更新论文库并保留上期速递。两个来源都不可用时停止发布，网站保留上次成功部署的内容。
 
-如果只想重建本地网页，可以去掉 `-Push`。如果只想用配置里的三篇基础论文检查样式，可以加 `-Offline`。
+## 调整来源和时间
 
-## 每三天自动更新
+在 [主题配置](config/graphrag_topic.json) 中调整 DBLP 关键词 `dblp_query`、选读篇数 `dblp_picks`、arXiv 查询 `queries`、相关性权重与排除词。`editorial_overrides` 按 arXiv 编号保存中文解读。`conference_deadlines` 管理会议和截止时间，提交前请核对会议官方页面。
 
-可用 Windows 任务计划程序每三天运行一次。将路径替换为仓库实际位置，并确保电脑届时开机且 GitHub 凭据可用于推送。
+[工作流](.github/workflows/pages.yml) 中的 `schedule` 决定实际触发时间。需要修改频率时同步更新页面显示和配置中的 `update_every_days`。普通代码推送只会重建并发布已有报告。定时运行和手动触发还会检索数据，提交更新到 main 并在同一次运行中发布。
 
-```powershell
-$repo = (Resolve-Path "D:\keyan\graphrag-master\visual-ssl-digest-master").Path
-$taskAction = "powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$repo\scripts\update_graphrag.ps1`" -Push"
-schtasks /Create /SC DAILY /MO 3 /TN "GraphRAG paper digest" /TR $taskAction /ST 09:00 /F
-```
+## 本地预览
 
-查看或删除任务：
+使用 Python 3.10 或更高版本，无需额外 Python 依赖。在仓库目录同步云端更新并从已有报告构建预览。
 
 ```powershell
-schtasks /Query /TN "GraphRAG paper digest"
-schtasks /Delete /TN "GraphRAG paper digest" /F
+git pull --ff-only
+python -m unittest discover -s tests
+python scripts/publish_graphrag_site.py --skip-fetch
+python -m http.server 8000 --bind 127.0.0.1 --directory _site
 ```
 
-## 调整主题和投稿提醒
+访问 [本地预览](http://127.0.0.1:8000/)。去掉 `--skip-fetch` 可重新查询两个来源。若需要把本地生成的报告提交并推送到 main，运行 `python scripts/publish_graphrag_site.py --push`。代码和配置改动需单独提交。
 
-编辑 `config/graphrag_topic.json` 中的查询词、关键词权重、排除词、每期数量和更新间隔。`conference_deadlines` 控制首页上的会议名称、投稿日期、时区、等级和官方链接。日期会显示倒计时，未知日期会标为待公布。会议信息可能变化，投稿前请再次查看官方页面。
-
-论文阅读状态、签到日期和偏好保存在访问者当前浏览器的本地存储中，不会上传到 GitHub。
-
-## 页面生成
-
-- `scripts/fetch_graphrag_report.py` 查询 arXiv 并构建结构化摘要字段。
-- `scripts/build_graphrag_site.py` 生成首页、当期速递、目录、时间线和论文阅读卡。
-- `scripts/publish_graphrag_site.py` 串联抓取、构建和 Git 发布。
-- `data/papers.json` 保存当期结构化论文数据。
+`reports/dblp.json` 保存题录索引，`reports/YYYY-MM-DD.json` 保存各期选编，`data/papers.json` 保存本期数据。构建脚本只从这些日期报告选取速递与论文页，校验站内链接后把页面、样式和必要数据复制到 `_site/` 供 Pages 发布。
