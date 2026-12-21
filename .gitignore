@@ -21,8 +21,6 @@ assets/styles.css
 assets/visual-ssl.css
 data/2026-05-22.md
 data/2026-05-24.md
-issues/
-papers/
 scripts/cleanup_visual_ssl_reports.py
 scripts/build_visual_ssl_site.py
 scripts/publish_visual_ssl_site.py
