@@ -1,6 +1,6 @@
-# GraphRAG 研究速递 - 2026-12-20
+# GraphRAG 研究速递 - 2026-12-21
 
-> 检索日期：2026-12-20。主题：Graph-Based Retrieval-Augmented Generation。
+> 检索日期：2026-12-21。主题：Graph-Based Retrieval-Augmented Generation。
 > 检索范围：arXiv cs.AI、cs.IR、cs.CL、cs.LG，按配置中的 GraphRAG 关键词去重和排序。
 
 ## 论文索引
