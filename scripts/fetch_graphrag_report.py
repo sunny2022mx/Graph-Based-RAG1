@@ -189,6 +189,7 @@ def seed_rows(config: dict) -> list[dict]:
         paper.setdefault("categories", [])
         paper.setdefault("score", 100)
         paper.setdefault("hits", ["seed paper"])
+        paper["is_seed"] = True
         fields = editorial_fields(paper, seed.get("category", "GraphRAG / RAG"), seed.get("priority", "P1"), ["seed paper"])
         paper.update(fields)
         paper["reason"] = paper["summary"]
@@ -216,20 +217,30 @@ def collect(config: dict) -> list[dict]:
 
     ranked = sorted(by_id.values(), key=lambda item: (item["score"], item.get("date", "")), reverse=True)
     limit = int(config.get("max_papers_per_report", 12))
-    selected = ranked[:limit]
     seeds = seed_rows(config)
-    existing = {item["id"] for item in selected}
-    for seed in seeds:
-        if seed["id"] not in existing:
-            selected.append(seed)
+    seed_by_id = {item["id"]: item for item in seeds}
+    # Keep a stable foundations shelf while giving the current issue's new
+    # work the lead positions. A seed that also appears in arXiv results uses
+    # its curated local entry so it is not duplicated.
+    fresh = [paper for paper in ranked if paper["id"] not in seed_by_id]
+    selected = fresh[: max(0, limit - len(seeds))] + seeds
     for paper in selected:
         if "summary" not in paper or not paper.get("summary"):
             paper["summary"] = paper.get("abstract", "")
         category = paper.get("category") or infer_category(paper.get("title", ""), paper.get("abstract", ""))
         priority = paper.get("priority") or priority_for(int(paper.get("score", 0)))
         paper.update(editorial_fields(paper, category, priority, paper.get("hits", [])))
+        paper.update(config.get("editorial_overrides", {}).get(paper["id"], {}))
         paper["reason"] = paper["summary"]
-    selected.sort(key=lambda item: (0 if item.get("priority") == "P0" else 1, -int(item.get("score", 0)), item.get("date", "")), reverse=False)
+    priority_order = {"P0": 0, "P1": 1, "P2": 2, "P3": 3}
+    selected.sort(
+        key=lambda item: (
+            bool(item.get("is_seed")),
+            priority_order.get(item.get("priority", "P2"), 2),
+            -int(item.get("score", 0)),
+            item.get("date", ""),
+        )
+    )
     if errors:
         print("arXiv query warnings:", file=sys.stderr)
         for error in errors:

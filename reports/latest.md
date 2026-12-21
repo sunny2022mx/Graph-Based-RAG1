@@ -7,18 +7,18 @@
 
 | 优先级 | 论文 | 来源/类别 | 相关性 | 快速摘要 |
 |---|---|---|---|---|
+| P1 | [Structure Over Scale: Schema-Constrained Causal Graphs for RAG](https://arxiv.org/abs/2607.22592) | GraphRAG / schema-constrained causal graphs | 22 | 用受约束的层级因果图代替穷举实体抽取，降低建图成本并保留可审计性。 |
+| P1 | [EvLink: Source-Grounded Evidence Linking for Graph RAG](https://arxiv.org/abs/2609.29695) | GraphRAG / evidence-grounded retrieval | 22 | 把图上的可达路径改成有来源依据的证据链接，减少语义相关却无法支撑推理的段落。 |
+| P1 | [post-graph-rag: A PostgreSQL-Native Bi-Temporal Graph RAG Engine with Temporal Grounding at Synthesis](https://arxiv.org/abs/2608.24921) | GraphRAG / temporal knowledge and systems | 20 | 把向量、实体图和摘要放进 PostgreSQL，并用双时态记录处理知识更新与过期事实。 |
+| P1 | [MuR2: Mutually Guided Retrieval and Reasoning in GraphRAG for Knowledge Graph Question Answering](https://arxiv.org/abs/2612.10481) | GraphRAG / KGQA retrieval and reasoning | 20 | 让图神经网络检索和语言模型问题分解互相提供信号，减少证据与推理目标错位。 |
+| P1 | [Corpus-Guided Dual-Path Propagation for Graph Retrieval-Augmented Generation](https://arxiv.org/abs/2609.37661) | GraphRAG / graph propagation and multi-hop retrieval | 18 | 先沿句子识别相关实体前沿，再在实体邻域扩展结构相关节点，补回低相似度的桥接证据。 |
+| P1 | [Read the Route: Attention-Steered Hypergraph Retrieval for Multi-hop RAG](https://arxiv.org/abs/2610.35412) | Graph indexing / efficient RAG | 18 | 围绕多跳问题设计图上的路径检索，让证据链比单段相似度更完整。 |
+| P1 | [ArcRAG: Agentic Compositional Retrieval over Knowledge Graphs](https://arxiv.org/abs/2611.06481) | GraphRAG / RAG | 18 | 围绕多跳问题设计图上的路径检索，让证据链比单段相似度更完整。 |
+| P1 | [Conversation-as-Data RAG: Comparing Graph-Based Retrieval Architectures for Cross-Meeting Question Answering](https://arxiv.org/abs/2611.41208) | Graph memory / multi-hop retrieval | 18 | 把图结构当作可更新的长期记忆，重点解决多跳关联的保存与检索。 |
+| P2 | [Advancing the Physical Internet with GraphRAG: A New Way to Review and Integrate Existing Research](https://arxiv.org/abs/2609.29083) | GraphRAG application / literature synthesis | 23 | 把 GraphRAG 用于 Physical Internet 领域的文献整合，属于领域应用案例。 |
 | P0 | [From Local to Global: A Graph RAG Approach to Query-Focused Summarization](https://arxiv.org/abs/2404.16130) | GraphRAG / global summarization | 100 | 用图上的社区层级摘要回答跨文档的全局问题。 |
 | P0 | [HippoRAG: Neurobiologically Inspired Long-Term Memory for Large Language Models](https://arxiv.org/abs/2405.14831) | Graph memory / multi-hop retrieval | 100 | 把图结构当作可更新的长期记忆，重点解决多跳关联的保存与检索。 |
 | P0 | [LightRAG: Simple and Fast Retrieval-Augmented Generation](https://arxiv.org/abs/2410.05779) | Graph indexing / efficient RAG | 100 | 用更轻量的图索引降低 GraphRAG 的构建或查询成本。 |
-| P1 | [Advancing the Physical Internet with GraphRAG: A New Way to Review and Integrate Existing Research](https://arxiv.org/abs/2609.29083) | GraphRAG / RAG | 23 | 用更轻量的图索引降低 GraphRAG 的构建或查询成本。 |
-| P1 | [Structure Over Scale: Schema-Constrained Causal Graphs for RAG](https://arxiv.org/abs/2607.22592) | GraphRAG / RAG | 22 | 把图上的可达性和可验证证据分开，关注答案是否真的有来源支撑。 |
-| P1 | [EvLink: Source-Grounded Evidence Linking for Graph RAG](https://arxiv.org/abs/2609.29695) | GraphRAG / RAG | 22 | 围绕多跳问题设计图上的路径检索，让证据链比单段相似度更完整。 |
-| P1 | [post-graph-rag: A PostgreSQL-Native Bi-Temporal Graph RAG Engine with Temporal Grounding at Synthesis](https://arxiv.org/abs/2608.24921) | GraphRAG / RAG | 20 | 把图上的可达性和可验证证据分开，关注答案是否真的有来源支撑。 |
-| P1 | [MuR2: Mutually Guided Retrieval and Reasoning in GraphRAG for Knowledge Graph Question Answering](https://arxiv.org/abs/2612.10481) | GraphRAG / RAG | 20 | 把图上的可达性和可验证证据分开，关注答案是否真的有来源支撑。 |
-| P1 | [FAIR GraphRAG: A Retrieval-Augmented Generation Approach for Semantic Data Analysis](https://arxiv.org/abs/2607.11464) | GraphRAG / RAG | 18 | 从图结构、知识组织或检索路径切入改进 RAG。 |
-| P1 | [LivingRAG: Augmenting Graph RAG with Experience](https://arxiv.org/abs/2608.25960) | GraphRAG / RAG | 18 | 围绕多跳问题设计图上的路径检索，让证据链比单段相似度更完整。 |
-| P1 | [LiteRAG: Cost-Efficient Graph-Based Retrieval-Augmented Generation](https://arxiv.org/abs/2609.10239) | GraphRAG / global summarization | 18 | 围绕多跳问题设计图上的路径检索，让证据链比单段相似度更完整。 |
-| P1 | [Corpus-Guided Dual-Path Propagation for Graph Retrieval-Augmented Generation](https://arxiv.org/abs/2609.37661) | GraphRAG / RAG | 18 | 围绕多跳问题设计图上的路径检索，让证据链比单段相似度更完整。 |
 
 ## 主题说明
 
