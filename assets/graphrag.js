@@ -5,11 +5,17 @@
   const dateKey = 'graphrag:dates:v1';
   const get = (key) => { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (_) { return []; } };
   const put = (key, value) => { try { localStorage.setItem(key, JSON.stringify([...new Set(value)])); } catch (_) {} };
-  const today = new Date().toISOString().slice(0, 10);
+  const dateKey = (value) => `${value.getFullYear()}-${String(value.getMonth() + 1).padStart(2, '0')}-${String(value.getDate()).padStart(2, '0')}`;
+  const today = dateKey(new Date());
   function updateProgress() {
     const reads = get(readKey), dates = get(dateKey), likes = get(likeKey), dismissed = get(dismissKey);
     document.querySelectorAll('[data-readcount]').forEach((el) => { el.textContent = reads.length; });
-    document.querySelectorAll('[data-streak]').forEach((el) => { el.textContent = dates.includes(today) ? '1' : '0'; });
+    document.querySelectorAll('[data-streak]').forEach((el) => {
+      let streak = 0;
+      const cursor = new Date(); cursor.setHours(0, 0, 0, 0);
+      while (dates.includes(dateKey(cursor))) { streak += 1; cursor.setDate(cursor.getDate() - 1); }
+      el.textContent = streak;
+    });
     document.querySelectorAll('[data-ring]').forEach((ring) => {
       const ids = (ring.dataset.ids || '').split(',').filter(Boolean);
       const done = ids.filter((id) => reads.includes(id)).length;
@@ -34,8 +40,8 @@
       heat.innerHTML = '';
       const days = new Set(dates);
       for (let i = 111; i >= 0; i -= 1) {
-        const d = new Date(); d.setDate(d.getDate() - i);
-        const key = d.toISOString().slice(0, 10);
+        const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - i);
+        const key = dateKey(d);
         const cell = document.createElement('i');
         cell.title = key;
         if (days.has(key)) cell.className = 'on2';

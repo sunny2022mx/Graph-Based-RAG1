@@ -149,7 +149,20 @@ def paper_card(paper: dict, depth: int = 0, compact: bool = False, number: int =
 
 def deadline_items(config: dict, current_date: str) -> str:
     rows: list[str] = []
-    for item in config.get("conference_deadlines", []):
+    current = datetime.strptime(current_date, "%Y-%m-%d").date()
+    def order(item: dict) -> tuple[int, str]:
+        value = item.get("date")
+        if not value:
+            return (1, "")
+        try:
+            parsed = datetime.strptime(value, "%Y-%m-%d").date()
+        except ValueError:
+            return (1, "")
+        if parsed >= current:
+            return (0, parsed.isoformat())
+        return (2, parsed.isoformat())
+
+    for item in sorted(config.get("conference_deadlines", []), key=order):
         deadline = item.get("date")
         days = ""
         if deadline:
@@ -174,7 +187,7 @@ def quick_summary(papers: list[dict], config: dict) -> str:
     categories = Counter(p.get("category", "GraphRAG / RAG") for p in papers)
     main_line = lead.get("quick_summary", "本期暂无主线判断。")
     judgment = "、".join(name for name, _ in categories.most_common(3))
-    return f'''<section class="quick-summary"><h2>快速摘要</h2><ul><li><b>今日最值得看</b><span>{esc(main_line)}</span></li><li><b>建议精读顺序</b><span>{esc(order)}。先看方法总图，再看图构建与检索消融，最后核对端到端生成指标。</span></li><li><b>新增 / 更新 / 过滤数量</b><span>本期收录 {len(papers)} 篇，核心与重点 {sum(1 for p in papers if p.get("priority") in {"P0", "P1"})} 篇，按 {esc(config.get("update_every_days", 3))} 天的节奏更新。</span></li><li><b>主要判断</b><span>本期主要集中在 {esc(judgment)}，值得比较图结构带来的真实收益，以及图构建误差和检索成本。</span></li></ul></section>'''
+    return f'''<section class="quick-summary"><h2>快速摘要</h2><ul><li><b>今日最值得看</b><span>{esc(main_line)}</span></li><li><b>建议精读顺序</b><span>{esc(order)}。先看方法总图，再看图构建与检索消融，最后核对端到端生成指标。</span></li><li><b>本期收录 / 核心</b><span>本期收录 {len(papers)} 篇，其中核心与重点 {sum(1 for p in papers if p.get("priority") in {"P0", "P1"})} 篇，按 {esc(config.get("update_every_days", 3))} 天的节奏更新。</span></li><li><b>主要判断</b><span>本期主要集中在 {esc(judgment)}，值得比较图结构带来的真实收益，以及图构建误差和检索成本。</span></li></ul></section>'''
 
 
 def write_css() -> None:
@@ -195,11 +208,17 @@ def write_js() -> None:
   const dateKey = 'graphrag:dates:v1';
   const get = (key) => { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (_) { return []; } };
   const put = (key, value) => { try { localStorage.setItem(key, JSON.stringify([...new Set(value)])); } catch (_) {} };
-  const today = new Date().toISOString().slice(0, 10);
+  const dateKey = (value) => `${value.getFullYear()}-${String(value.getMonth() + 1).padStart(2, '0')}-${String(value.getDate()).padStart(2, '0')}`;
+  const today = dateKey(new Date());
   function updateProgress() {
     const reads = get(readKey), dates = get(dateKey), likes = get(likeKey), dismissed = get(dismissKey);
     document.querySelectorAll('[data-readcount]').forEach((el) => { el.textContent = reads.length; });
-    document.querySelectorAll('[data-streak]').forEach((el) => { el.textContent = dates.includes(today) ? '1' : '0'; });
+    document.querySelectorAll('[data-streak]').forEach((el) => {
+      let streak = 0;
+      const cursor = new Date(); cursor.setHours(0, 0, 0, 0);
+      while (dates.includes(dateKey(cursor))) { streak += 1; cursor.setDate(cursor.getDate() - 1); }
+      el.textContent = streak;
+    });
     document.querySelectorAll('[data-ring]').forEach((ring) => {
       const ids = (ring.dataset.ids || '').split(',').filter(Boolean);
       const done = ids.filter((id) => reads.includes(id)).length;
@@ -224,8 +243,8 @@ def write_js() -> None:
       heat.innerHTML = '';
       const days = new Set(dates);
       for (let i = 111; i >= 0; i -= 1) {
-        const d = new Date(); d.setDate(d.getDate() - i);
-        const key = d.toISOString().slice(0, 10);
+        const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - i);
+        const key = dateKey(d);
         const cell = document.createElement('i');
         cell.title = key;
         if (days.has(key)) cell.className = 'on2';
