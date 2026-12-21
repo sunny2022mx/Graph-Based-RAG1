@@ -4,9 +4,9 @@ import argparse
 import json
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
-import urllib.error
 import xml.etree.ElementTree as ET
 from datetime import date
 from pathlib import Path
@@ -19,13 +19,13 @@ def load_config(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def clean_text(value: str) -> str:
+    return re.sub(r"\s+", " ", value or "").strip()
+
+
 def arxiv_id(value: str) -> str:
     match = re.search(r"arxiv\.org/(?:abs|pdf)/([0-9]{4}\.\d{4,5})(?:v\d+)?", value)
     return match.group(1) if match else value.strip()
-
-
-def clean_text(value: str) -> str:
-    return re.sub(r"\s+", " ", value or "").strip()
 
 
 def query_arxiv(query: str, max_results: int) -> list[dict]:
@@ -38,16 +38,11 @@ def query_arxiv(query: str, max_results: int) -> list[dict]:
             "sortOrder": "descending",
         }
     )
-    urls = [
-        f"https://export.arxiv.org/api/query?{params}",
-        # Fallback for Windows Python installations whose certificate store
-        # is incomplete. The public arXiv API also accepts this endpoint.
-        f"http://export.arxiv.org/api/query?{params}",
-    ]
     payload = b""
     last_error: Exception | None = None
-    for url in urls:
-        request = urllib.request.Request(url, headers={"User-Agent": "graphrag-digest/1.0"})
+    for scheme in ("https", "http"):
+        url = f"{scheme}://export.arxiv.org/api/query?{params}"
+        request = urllib.request.Request(url, headers={"User-Agent": "graphrag-digest/2.0"})
         try:
             with urllib.request.urlopen(request, timeout=45) as response:
                 payload = response.read()
@@ -56,31 +51,43 @@ def query_arxiv(query: str, max_results: int) -> list[dict]:
             last_error = exc
     if not payload:
         raise last_error or RuntimeError("arXiv API returned no data")
+
     root = ET.fromstring(payload)
     papers: list[dict] = []
     for entry in root.findall(f"{{{ATOM}}}entry"):
         ident = arxiv_id(entry.findtext(f"{{{ATOM}}}id", ""))
         title = clean_text(entry.findtext(f"{{{ATOM}}}title", ""))
-        summary = clean_text(entry.findtext(f"{{{ATOM}}}summary", ""))
+        abstract = clean_text(entry.findtext(f"{{{ATOM}}}summary", ""))
         published = entry.findtext(f"{{{ATOM}}}published", "")[:10]
-        categories = [node.attrib.get("term", "") for node in entry.findall("{http://arxiv.org/schemas/atom}category")]
-        if not ident or not title:
-            continue
-        papers.append(
-            {
-                "id": ident,
-                "title": title,
-                "summary": summary,
-                "date": published,
-                "categories": categories,
-                "url": f"https://arxiv.org/abs/{ident}",
-            }
-        )
+        updated = entry.findtext(f"{{{ATOM}}}updated", "")[:10]
+        authors = [
+            clean_text(node.findtext(f"{{{ATOM}}}name", ""))
+            for node in entry.findall(f"{{{ATOM}}}author")
+        ]
+        categories = [
+            node.attrib.get("term", "")
+            for node in entry.findall("{http://arxiv.org/schemas/atom}category")
+        ]
+        if ident and title:
+            papers.append(
+                {
+                    "id": ident,
+                    "title": title,
+                    "abstract": abstract,
+                    "summary": abstract,
+                    "date": published,
+                    "published": published,
+                    "updated": updated,
+                    "authors": authors,
+                    "categories": categories,
+                    "url": f"https://arxiv.org/abs/{ident}",
+                }
+            )
     return papers
 
 
 def score_paper(paper: dict, config: dict) -> tuple[int, list[str]]:
-    blob = f"{paper['title']} {paper['summary']}".lower()
+    blob = f"{paper['title']} {paper.get('abstract', paper.get('summary', ''))}".lower()
     score = 0
     hits: list[str] = []
     for keyword, weight in config.get("include_keywords", {}).items():
@@ -90,30 +97,100 @@ def score_paper(paper: dict, config: dict) -> tuple[int, list[str]]:
     for keyword in config.get("exclude_keywords", []):
         if keyword.lower() in blob:
             score -= 8
-    category_set = set(paper.get("categories", []))
-    if category_set.intersection(config.get("arxiv_categories", [])):
+    if set(paper.get("categories", [])).intersection(config.get("arxiv_categories", [])):
         score += 1
     return score, hits
+
+
+def split_sentences(text: str) -> list[str]:
+    text = clean_text(text)
+    if not text:
+        return []
+    pieces = re.split(r"(?<=[.!?。！？])\s+", text)
+    return [piece.strip() for piece in pieces if piece.strip()]
+
+
+def infer_category(title: str, abstract: str) -> str:
+    blob = f"{title} {abstract}".lower()
+    if "long-term memory" in blob or "long term memory" in blob or "hipporag" in blob:
+        return "Graph memory / multi-hop retrieval"
+    if "global" in blob and ("summarization" in blob or "graphrag" in blob):
+        return "GraphRAG / global summarization"
+    if "efficient" in blob or "lightweight" in blob or "index" in blob:
+        return "Graph indexing / efficient RAG"
+    if "knowledge graph" in blob or "graph rag" in blob or "graphrag" in blob:
+        return "GraphRAG / RAG"
+    return "Graph retrieval / RAG"
+
+
+def editorial_fields(paper: dict, category: str, priority: str, hits: list[str]) -> dict:
+    title = paper.get("title", "这篇论文")
+    abstract = clean_text(paper.get("abstract", paper.get("summary", "")))
+    sentences = split_sentences(abstract)
+    first = sentences[0] if sentences else "摘要没有提供可直接拆分的研究问题描述。"
+    second = sentences[1] if len(sentences) > 1 else "摘要没有展开方法细节，需结合原文方法图和算法段落核对。"
+    third = sentences[2] if len(sentences) > 2 else "摘要没有给出足够的实验细节，建议直接查看原文表格。"
+    fourth = sentences[3] if len(sentences) > 3 else ""
+    blob = f"{title} {abstract}".lower()
+
+    if "global" in blob and "summar" in blob:
+        quick = "用图上的社区层级摘要回答跨文档的全局问题。"
+    elif "memory" in blob or "hipporag" in blob:
+        quick = "把图结构当作可更新的长期记忆，重点解决多跳关联的保存与检索。"
+    elif "hypergraph" in blob or "multi-hop" in blob or "multi hop" in blob:
+        quick = "围绕多跳问题设计图上的路径检索，让证据链比单段相似度更完整。"
+    elif "evidence" in blob or "ground" in blob:
+        quick = "把图上的可达性和可验证证据分开，关注答案是否真的有来源支撑。"
+    elif "index" in blob or "efficient" in blob or "light" in blob:
+        quick = "用更轻量的图索引降低 GraphRAG 的构建或查询成本。"
+    else:
+        quick = "从图结构、知识组织或检索路径切入改进 RAG。"
+
+    method_hint = "摘要中的方法描述需要结合原文核对。"
+    if any(word in blob for word in ("community", "cluster", "hierarch")):
+        method_hint = "重点看社区发现、层级摘要和查询路由如何串起来。"
+    elif any(word in blob for word in ("pagerank", "diffusion", "propagation", "gnn")):
+        method_hint = "重点看图传播或图神经网络如何把问题扩展到相关节点。"
+    elif any(word in blob for word in ("agent", "planner", "decompose")):
+        method_hint = "重点看问题分解、检索动作和最终证据合并是否形成闭环。"
+    elif any(word in blob for word in ("temporal", "time", "bi-temporal")):
+        method_hint = "重点看时间约束如何进入图检索和最终答案合成。"
+
+    evidence = fourth or "摘要未列出具体指标，需在原文中核对数据集、基线、消融和成本。"
+    limitation = "建议核对图构建误差、检索预算、数据集覆盖范围，以及收益是否来自额外的模型或更长上下文。"
+    summary = (
+        f"{quick} {first} {second} {third} "
+        f"从 GraphRAG 视角，{method_hint} 阅读时优先检查证据链、图构建成本和对比基线。"
+    )
+    return {
+        "category": category,
+        "priority": priority,
+        "quick_summary": quick,
+        "summary": summary,
+        "problem": first,
+        "method": f"{second} {method_hint}",
+        "contribution": third,
+        "evidence": evidence,
+        "limitations": limitation,
+        "reading_order": "先看问题定义和方法总图，再看检索/图构建消融，最后核对端到端生成指标。",
+        "keywords": hits[:8],
+    }
 
 
 def seed_rows(config: dict) -> list[dict]:
     rows: list[dict] = []
     for seed in config.get("seed_papers", []):
-        rows.append(
-            {
-                "id": seed["id"],
-                "title": seed["title"],
-                "summary": seed.get("reason", ""),
-                "date": seed.get("date", ""),
-                "categories": [],
-                "url": seed["url"],
-                "score": 100,
-                "hits": ["seed paper"],
-                "category": seed.get("category", "GraphRAG"),
-                "priority": seed.get("priority", "P1"),
-                "reason": seed.get("reason", ""),
-            }
-        )
+        paper = dict(seed)
+        paper.setdefault("abstract", seed.get("reason", ""))
+        paper.setdefault("summary", seed.get("reason", ""))
+        paper.setdefault("authors", [])
+        paper.setdefault("categories", [])
+        paper.setdefault("score", 100)
+        paper.setdefault("hits", ["seed paper"])
+        fields = editorial_fields(paper, seed.get("category", "GraphRAG / RAG"), seed.get("priority", "P1"), ["seed paper"])
+        paper.update(fields)
+        paper["reason"] = paper["summary"]
+        rows.append(paper)
     return rows
 
 
@@ -135,7 +212,7 @@ def collect(config: dict) -> list[dict]:
                 paper.update(score=score, hits=hits)
                 by_id[paper["id"]] = paper
 
-    ranked = sorted(by_id.values(), key=lambda item: (item["score"], item["date"]), reverse=True)
+    ranked = sorted(by_id.values(), key=lambda item: (item["score"], item.get("date", "")), reverse=True)
     limit = int(config.get("max_papers_per_report", 12))
     selected = ranked[:limit]
     seeds = seed_rows(config)
@@ -143,7 +220,14 @@ def collect(config: dict) -> list[dict]:
     for seed in seeds:
         if seed["id"] not in existing:
             selected.append(seed)
-    selected.sort(key=lambda item: (item.get("score", 0), item.get("date", "")), reverse=True)
+    for paper in selected:
+        if "summary" not in paper or not paper.get("summary"):
+            paper["summary"] = paper.get("abstract", "")
+        category = paper.get("category") or infer_category(paper.get("title", ""), paper.get("abstract", ""))
+        priority = paper.get("priority") or priority_for(int(paper.get("score", 0)))
+        paper.update(editorial_fields(paper, category, priority, paper.get("hits", [])))
+        paper["reason"] = paper["summary"]
+    selected.sort(key=lambda item: (0 if item.get("priority") == "P0" else 1, -int(item.get("score", 0)), item.get("date", "")), reverse=False)
     if errors:
         print("arXiv query warnings:", file=sys.stderr)
         for error in errors:
@@ -162,33 +246,29 @@ def priority_for(score: int) -> str:
 
 
 def report_markdown(papers: list[dict], config: dict, run_date: str) -> str:
-    title = config.get("site_title", "GraphRAG 研究速递")
     lines = [
-        f"# {title} - {run_date}",
+        f"# {config.get('site_title', 'GraphRAG 研究速递')} - {run_date}",
         "",
         f"> 检索日期：{run_date}。主题：{config.get('site_subtitle', 'Graph-Based Retrieval-Augmented Generation')}。",
         "> 检索范围：arXiv cs.AI、cs.IR、cs.CL、cs.LG，按配置中的 GraphRAG 关键词去重和排序。",
         "",
         "## 论文索引",
         "",
-        "| 优先级 | 论文 | 来源/类别 | 相关性 | 一句话判断 |",
+        "| 优先级 | 论文 | 来源/类别 | 相关性 | 快速摘要 |",
         "|---|---|---|---|---|",
     ]
     for paper in papers:
         score = int(paper.get("score", 0))
         priority = paper.get("priority") or priority_for(score)
-        category = paper.get("category") or ", ".join(paper.get("categories", [])) or "GraphRAG / RAG"
-        reason = paper.get("reason") or paper.get("summary", "")
-        reason = clean_text(reason).replace("|", " ")[:260]
-        lines.append(
-            f"| {priority} | [{paper['title']}]({paper['url']}) | {category} | {score} | {reason} |"
-        )
+        category = paper.get("category") or infer_category(paper.get("title", ""), paper.get("abstract", ""))
+        quick = clean_text(paper.get("quick_summary", paper.get("summary", ""))).replace("|", " ")[:240]
+        lines.append(f"| {priority} | [{paper['title']}]({paper['url']}) | {category} | {score} | {quick} |")
     lines.extend(
         [
             "",
             "## 主题说明",
             "",
-            f"本期重点覆盖 {', '.join(config.get('include_keywords', {}).keys())}。可以直接编辑 `config/graphrag_topic.json` 的查询词、权重和排除词来调整相关性。",
+            f"本期重点覆盖 {', '.join(config.get('include_keywords', {}).keys())}。每篇论文的详细卡片由摘要自动拆成问题、方法、贡献、证据和边界五个部分，精读结论请以原文为准。",
             "",
         ]
     )
@@ -212,6 +292,9 @@ def main() -> None:
     latest = args.output_dir / "latest.md"
     dated.write_text(report, encoding="utf-8")
     latest.write_text(report, encoding="utf-8")
+    payload = json.dumps(papers, ensure_ascii=False, indent=2) + "\n"
+    (args.output_dir / f"{args.date}.json").write_text(payload, encoding="utf-8")
+    (args.output_dir / "latest.json").write_text(payload, encoding="utf-8")
     print(f"wrote {dated} with {len(papers)} papers")
 
 

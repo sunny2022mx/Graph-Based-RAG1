@@ -1,7 +1,7 @@
 {
   "site_title": "GraphRAG 研究速递",
   "site_subtitle": "Graph-Based Retrieval-Augmented Generation",
-  "site_description": "跟踪图结构检索、知识图谱增强生成、图上的多跳检索与长期记忆。",
+  "site_description": "跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。",
   "language": "zh-CN",
   "timezone": "Asia/Shanghai",
   "update_every_days": 3,
@@ -38,6 +38,44 @@
     "molecular property prediction",
     "social network link prediction"
   ],
+  "conference_deadlines": [
+    {
+      "name": "IJCAI 2027",
+      "rank": "CCF B · AI",
+      "date": "2027-01-11",
+      "phase": "Full paper",
+      "timezone": "AoE",
+      "url": "https://2027.ijcai.org/",
+      "source": "CCF DDL"
+    },
+    {
+      "name": "AAAI 2027",
+      "rank": "CCF A · AI",
+      "date": "2026-07-28",
+      "phase": "Full paper",
+      "timezone": "UTC-12",
+      "url": "https://aaai.org/conference/aaai/aaai-27/",
+      "source": "CCF DDL"
+    },
+    {
+      "name": "ACL 2027",
+      "rank": "CCF A · NLP",
+      "date": null,
+      "phase": "日期待官方公布",
+      "timezone": "",
+      "url": "https://2027.aclweb.org/",
+      "source": "官方页面"
+    },
+    {
+      "name": "SIGIR 2027",
+      "rank": "CCF A · IR",
+      "date": null,
+      "phase": "日期待官方公布",
+      "timezone": "",
+      "url": "https://sigir.org/",
+      "source": "官方页面"
+    }
+  ],
   "seed_papers": [
     {
       "id": "2404.16130",
@@ -46,7 +84,7 @@
       "date": "2024-04-24",
       "category": "GraphRAG / global summarization",
       "priority": "P0",
-      "reason": "GraphRAG 的基础工作，使用社区层级摘要支持跨文档的全局问题。"
+      "reason": "这篇基础工作把文档集合转成实体关系图，并在社区层级上生成摘要，解决单段检索难以回答的全局问题。它适合用来理解 GraphRAG 的索引、社区发现与分层摘要设计。阅读时应重点核对全局问题上的收益是否来自图结构本身，还是来自额外的摘要上下文。"
     },
     {
       "id": "2405.14831",
@@ -55,7 +93,7 @@
       "date": "2024-05-23",
       "category": "Graph memory / multi-hop retrieval",
       "priority": "P0",
-      "reason": "把知识图谱和检索结合成长期记忆，适合跟踪多跳关联与增量知识。"
+      "reason": "HippoRAG 将知识图谱、个性化 PageRank 和语言模型结合成可增量更新的长期记忆。它关注的是跨文档、多跳关联如何被保留下来，而不是只寻找与问题最相似的段落。精读时要看图构建成本、记忆更新策略和多跳问题上的消融实验。"
     },
     {
       "id": "2410.05779",
@@ -64,7 +102,7 @@
       "date": "2024-10-08",
       "category": "Graph indexing / efficient RAG",
       "priority": "P0",
-      "reason": "代表轻量图索引路线，兼顾低层实体检索与高层关系检索。"
+      "reason": "LightRAG 设计了低层实体检索与高层关系检索两条路径，并用轻量图索引降低 GraphRAG 的构建和查询成本。它是工程化路线的重要基线，适合对照复杂图推理系统的收益。阅读时要区分索引效率、召回质量和最终生成质量这三类指标。"
     }
   ]
 }
