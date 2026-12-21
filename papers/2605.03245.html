@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TC-JEPA · 通用视觉自监督研究报</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/visual-ssl.css?v=20260615ssl6">
+</head>
+<body data-paper-data-url="../data/papers.json">
+  <header class="masthead">
+    <a class="masthead-title" href="../index.html">通用视觉自监督研究报</a>
+    <div class="masthead-kicker">A Daily Digest of Visual Self-Supervised Learning</div>
+    <div class="masthead-meta">
+      <span>2026-05-24</span>
+      <span>图像表征 · VFM · JEPA · 视频预训练</span>
+    </div>
+  </header>
+  <nav class="site-nav" aria-label="主导航">
+    <a class="nav-link" href="../index.html">头版</a>
+<a class="nav-link" href="../issues/2026-07-21.html">今日速递</a>
+<a class="nav-link" href="../pages/catalog.html">论文目录</a>
+<a class="nav-link" href="../pages/timeline.html">时间线</a>
+<span class="nav-streak" title="连续追踪天数"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c.7 2.5-1.2 3.7-2 5-1 1.6-1 4 .8 4.8C6.4 8.5 7.4 7.8 8 7c.3 1.3-.4 2 .9 3 .9.7 1.3 1.6 1.1 2.6C9.7 14.6 8.9 16 6.8 16 4.6 16 3 14.3 3 12c0-3.3 2.6-4.8 2.4-8C6.9 4.6 8.4 5 8 0z"/></svg> 连续 <b data-streak>0</b> 天</span>
+  </nav>
+  <main><article class="paper-detail deep-read">
+  <div class="paper-main">
+    <div class="kicker">JEPA / VLM pretraining · P1 · 2026-05-24</div>
+    <h1 class="paper-headline">TC-JEPA：把 masked feature prediction 的不确定性，交给 caption 来收束</h1>
+    <p class="dek">这篇的重点不是“又做了一个图文预训练模型”，而是把 JEPA 的预测目标从纯视觉上下文变成 text-conditional feature prediction：测试时仍只用视觉 encoder，训练时用 caption 帮 predictor 学到更语义化的 patch 表征。</p>
+    <p class="byline"><strong>Text-Conditional JEPA for Learning Semantically Rich Visual Representations</strong>　ICML 2026 · CCF A　<a href="https://arxiv.org/abs/2605.03245">原文链接</a></p>
+    <div class="paper-facts">
+      <span><b>编号</b>2605.03245</span>
+      <span><b>优先级</b>P1</span>
+      <span><b>类别</b>JEPA / vision-language SSL</span>
+      <span><b>训练信号</b>synthetic captions, feature prediction only</span>
+      <span><b>测试开销</b>丢弃 predictor 与 text conditioner</span>
+      <span><b>图表</b>方法、预测误差、消融与效率图</span>
+    </div>
+    <div class="feature-body">
+      <p class="lead dropcap">先读这篇要从“为什么 I-JEPA 会不确定”开始，而不是从分数开始。I-JEPA 只拿可见 context patch 去预测 target patch feature，遮挡区域可能对应很多合理语义；TC-JEPA 的假设是 caption 能提供场景组成、属性和空间关系，把 target feature 的可行解空间变窄。</p>
+
+      <section class="reading-note">
+        <h2>读前定位</h2>
+        <p><b>先抓训练信号。</b>TC-JEPA 的核心不是给 I-JEPA 加一个语言标签头，而是把“预测被遮挡 patch feature”改成“在文字条件下预测被遮挡 patch feature”。测试时文字分支和 predictor 都会丢弃，留下的仍是纯视觉 encoder。</p>
+        <p><b>再抓边界。</b>它不是 CLIP 替代品，也不是像素重建路线；它更像一条条件化 JEPA 路线：借 caption 降低目标 feature 的歧义，同时保留 JEPA 对 dense representation 的偏好。</p>
+      </section>
+
+      <figure class="full-fig"><img src="../assets/mineru/2605.03245/images/5ceb4d7d2d5e3cfe2efe79262205e252fccb946d687ad798ab297b8ea5cb9f10.jpg" alt="Figure 2 · Text-conditioned JEPA predictor"><figcaption><b>Figure 2 · Text-conditioned JEPA predictor</b><span class="fig-en">TC-JEPA conditions the I-JEPA predictor g_phi on multiple captions. Patch features cross-attend to T5 word embeddings at several predictor layers, then max-pool across captions; L_sparse and L_consistency regularize patch-word similarities.</span><span class="fig-zh">TC-JEPA 不是把 caption 当作额外分类头，而是在 JEPA predictor 的多层里用词级 cross-attention 条件化 patch feature。多句 caption 分别提供条件信号，再通过 max-pooling 选择最有帮助的语义线索；稀疏和跨层一致性约束让 patch-word 对应更集中、更稳定。</span></figcaption></figure>
+<figure class="full-fig"><img src="../assets/mineru/2605.03245/images/c9b47047932aa0244c559e3879c73d6022428de5da424f7ef18574525a5b16c2.jpg" alt="Figure 5 · Patch-word grounding and prediction error"><figcaption><b>Figure 5 · Patch-word grounding and prediction error</b><span class="fig-en">The visualization links sparse patch-word similarities with feature prediction quality. TC-JEPA&#x27;s conditioned predictor produces lower target-patch error than plain I-JEPA on the shown masked regions.</span><span class="fig-zh">这张图要看两件事：上半部分说明模型学到了稀疏的 patch-word 对应，下半部分比较 I-JEPA 与 TC-JEPA 的目标 patch 预测误差。作者想证明文字条件确实在降低被遮挡区域的预测不确定性，而不是只让 attention 图更好看。</span></figcaption></figure>
+<figure class="full-fig"><img src="../assets/mineru/2605.03245/images/55e6f85c111fad78e8ffa61ac7a84d454305342c30593477581123a1d1989765.jpg" alt="Figure 4 · Ablation of text-conditioning components"><figcaption><b>Figure 4 · Ablation of text-conditioning components</b><span class="fig-en">The ablation separates the gains from text conditioning, sparsity regularization, consistency regularization, and multi-layer conditioning.</span><span class="fig-zh">消融图用来判断收益来自哪里：只有 caption 不够，词级对应的稀疏约束、多层一致性以及多层 predictor 条件化都在贡献最终的分类和分割性能。</span></figcaption></figure>
+<figure class="full-fig"><img src="../assets/mineru/2605.03245/images/fcf8537d0e34e6af6edd81b78378884df9a6b9d7dffb402f7fbdaf25532f6e24.jpg" alt="Figure 8 · Efficiency and scaling behavior"><figcaption><b>Figure 8 · Efficiency and scaling behavior</b><span class="fig-en">The efficiency plot compares downstream gains against pretraining compute. Because text conditioning is attached to the lightweight predictor, the added cost is smaller than modifying the visual encoder.</span><span class="fig-zh">效率图的重点是成本位置：TC-JEPA 把文字条件加在较轻的 predictor 上，测试时还会丢弃 predictor 和 text conditioner，因此额外训练成本相对可控，主要收益体现在分割和细粒度任务。</span></figcaption></figure>
+
+      <h2>方法拆解：它到底在哪里用文字</h2>
+      <ol class="method-steps">
+        <li><b>视觉骨架仍是 JEPA。</b>context encoder 处理可见 patch，target encoder 给出目标 patch feature，predictor 负责从 context 与 mask token 预测 target feature。</li>
+        <li><b>caption 不进最终 encoder。</b>每张图先用 ShareGPT4V 生成多句 caption，训练时随机采样默认 8 句；这些句子只服务于 predictor 的条件化。</li>
+        <li><b>T5 word embedding 替代 CLIP text encoder。</b>作者强调这里要保留自然语言组合与顺序信息，目标是 patch-word 细粒度对应，而不是全局图文 embedding 对齐。</li>
+        <li><b>多层 sparse cross-attention。</b>在 predictor 的多个层里，patch query 对 caption word sequence 做 cross-attention；每个 caption 分开条件化，再用 max-pooling 选出最有用的条件信号。</li>
+        <li><b>两个正则约束。</b>sparsity 让 patch-word 对应更集中，cross-layer consistency 让不同层的对应关系更稳定；Figure 4 的消融说明这两项不是装饰。</li>
+      </ol>
+
+      <h2>图表导读：先看哪几张</h2>
+      <ul class="method-steps">
+        <li><b>Figure 2</b> 定义模型接口：caption 只进 predictor，多层 cross-attention 负责把词级语义写入 masked feature prediction。</li>
+        <li><b>Figure 5</b> 是最关键证据：它把 patch-word grounding 和 prediction error 放在一起，避免只展示漂亮 attention。</li>
+        <li><b>Figure 4</b> 用来判断收益来源：文字条件、稀疏约束、一致性约束、多层注入都要分开看。</li>
+        <li><b>Figure 8</b> 负责回答成本问题：收益是否值得额外 caption 与 text conditioner 训练成本。</li>
+      </ul>
+
+      <h2>关键结果：更像“细粒度视觉表征”而不是 CLIP 替代品</h2>
+      <div class="stat-grid">
+        <div><b>IN-1k linear</b><span>TC-JEPA ViT-B/L/H: 75.8 / 79.6 / 80.4</span><em>I-JEPA 同尺度为 72.9 / 77.5 / 79.3。</em></div>
+        <div><b>ADE20k linear seg</b><span>CC27M ViT-L/16: 42.1 mIoU</span><em>超过 DINOv2-L/14 distilled on LVD-142M 的 41.8。</em></div>
+        <div><b>Dense transfer</b><span>COCO APb 55.2, ADE20k FT 55.7</span><em>在检测、分割上比 MIM baseline 更稳。</em></div>
+        <div><b>VLM downstream</b><span>COCO CIDEr 111.6, GQA 46.3, VQAv2 57.8</span><em>冻结视觉 encoder 后接 LiT-Decoder，优于 CLIP/SPARC baseline。</em></div>
+      </div>
+
+      <h2>为什么这对通用视觉自监督重要</h2>
+      <p>它给 JEPA 开了一条很实用的路：训练阶段可以借弱文本监督降低 feature prediction 的歧义，但最终部署仍保留纯视觉 encoder。这比“把所有东西都塞进图文对比学习”更接近自监督表征学习的核心问题，也更适合关注 dense prediction、patch-level semantics 和 video/image foundation model 的读者。</p>
+      <p>Figure 5 最值得细看：它不是只展示 attention 好看，而是把 patch-word similarity 和 prediction error 放在一起。若这个现象在更大数据和视频上成立，后续很可能出现 text-conditioned JEPA、motion-conditioned JEPA、depth/pose-conditioned JEPA 等一系列“条件化预测表征”路线。</p>
+
+      <h2>我会保留的疑问</h2>
+      <p>第一，caption 是 ShareGPT4V 合成的，强 captioner 本身带来的先验有多大还需要更干净的 ablation。第二，多 caption 的默认 N=8 已经接近饱和，但这会让预处理和数据资产成本上升。第三，它在 classification 上仍未完全替代强 augmentation/invariance SSL；真正的优势更集中在 segmentation、fine-grained grounding 和 VLM downstream。</p>
+
+      <h2>精读顺序</h2>
+      <p>建议先读 Figure 2 和方法 3.2/3.3，理解 word-level conditioner；再读 Table 1/3 与 Figure 4/5，判断收益来自哪里；最后扫 Appendix 的 compute、caption robustness 和 N sensitivity，确认它是不是能放进自己的预训练 pipeline。</p>
+    </div>
+  </div>
+  <aside class="paper-side">
+    <div class="side-box"><h4>图表导读</h4><p>先看 Figure 2/5，再看 Figure 4/8；分别对应方法接口、预测证据、组件消融和训练成本。</p></div>
+    <div class="side-box"><h4>核心判断</h4><dl><dt>相关性</dt><dd>P1，通用视觉自监督强相关</dd><dt>会议等级</dt><dd>ICML 2026，CCF A</dd><dt>读法</dt><dd>方法图优先，表格次之</dd></dl></div>
+    <div class="side-box"><h4>原文</h4><p><a href="https://arxiv.org/abs/2605.03245">https://arxiv.org/abs/2605.03245</a></p></div>
+  </aside>
+</article></main>
+  <aside class="conf-float" data-conf-reminder="2026-07-21-main-ddl" aria-label="CCF A/B 主投稿提醒">
+  <button class="conf-close" type="button" aria-label="关闭会议提醒">×</button>
+  <details open>
+    <summary>CCF A/B 主投稿提醒</summary>
+    <div class="conf-list"><a class="conf-item urgent" href="https://github.com/ccfddl/ccf-deadlines/blob/main/conference/AI/aaai.yml">
+  <span><b>AAAI 2027</b><em>CCF A · Main paper submission</em></span>
+  <strong>6 天内</strong>
+  <small>2026-07-27 · CCF DDL: abstract 2026-07-20；进入 1 个月窗口后重点提醒。</small>
+</a></div>
+  </details>
+</aside>
+  <footer class="footer">
+    <div>面向通用视觉自监督、视觉基础模型与多模态表征学习的每日研究报。</div>
+    <div class="muted">Issue 2026-05-24 · Curated readings and figure notes</div>
+  </footer>
+  <script>
+  (() => {
+    const box = document.querySelector('[data-conf-reminder]');
+    if (!box) return;
+    const key = `visualSslConfReminderClosed:${box.dataset.confReminder || '2026-07-21-main-ddl'}`;
+    try {
+      if (localStorage.getItem(key) === '1') box.hidden = true;
+    } catch (err) {}
+    const close = box.querySelector('.conf-close');
+    if (close) {
+      close.addEventListener('click', () => {
+        box.hidden = true;
+        try { localStorage.setItem(key, '1'); } catch (err) {}
+      });
+    }
+  })();
+  </script>
+  <script src="../assets/ssl-game.js"></script>
+</body>
+</html>

@@ -207,13 +207,13 @@ def write_js() -> None:
   const readKey = 'graphrag:read:v1';
   const likeKey = 'graphrag:like:v1';
   const dismissKey = 'graphrag:dismiss:v1';
-  const dateKey = 'graphrag:dates:v1';
+  const datesStorageKey = 'graphrag:dates:v1';
   const get = (key) => { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (_) { return []; } };
   const put = (key, value) => { try { localStorage.setItem(key, JSON.stringify([...new Set(value)])); } catch (_) {} };
   const dateKey = (value) => `${value.getFullYear()}-${String(value.getMonth() + 1).padStart(2, '0')}-${String(value.getDate()).padStart(2, '0')}`;
   const today = dateKey(new Date());
   function updateProgress() {
-    const reads = get(readKey), dates = get(dateKey), likes = get(likeKey), dismissed = get(dismissKey);
+    const reads = get(readKey), dates = get(datesStorageKey), likes = get(likeKey), dismissed = get(dismissKey);
     document.querySelectorAll('[data-readcount]').forEach((el) => { el.textContent = reads.length; });
     document.querySelectorAll('[data-streak]').forEach((el) => {
       let streak = 0;
@@ -270,7 +270,7 @@ def write_js() -> None:
       const id = read.dataset.readToggle, values = get(readKey);
       const next = values.includes(id) ? values.filter((x) => x !== id) : [...values, id];
       put(readKey, next);
-      const dates = get(dateKey); if (!dates.includes(today)) dates.push(today); put(dateKey, dates);
+      const dates = get(datesStorageKey); if (!dates.includes(today)) dates.push(today); put(datesStorageKey, dates);
       updateProgress(); return;
     }
     const pref = event.target.closest('[data-pref-toggle]');
