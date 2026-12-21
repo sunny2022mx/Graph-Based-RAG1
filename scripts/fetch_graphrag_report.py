@@ -159,7 +159,9 @@ def editorial_fields(paper: dict, category: str, priority: str, hits: list[str])
     evidence = fourth or "摘要未列出具体指标，需在原文中核对数据集、基线、消融和成本。"
     limitation = "建议核对图构建误差、检索预算、数据集覆盖范围，以及收益是否来自额外的模型或更长上下文。"
     summary = (
-        f"{quick} {first} {second} {third} "
+        f"{quick} 论文要解决的问题是：{first} "
+        f"方法上，摘要描述：{second} "
+        f"实验或分析结果包括：{third} "
         f"从 GraphRAG 视角，{method_hint} 阅读时优先检查证据链、图构建成本和对比基线。"
     )
     return {
@@ -167,10 +169,10 @@ def editorial_fields(paper: dict, category: str, priority: str, hits: list[str])
         "priority": priority,
         "quick_summary": quick,
         "summary": summary,
-        "problem": first,
-        "method": f"{second} {method_hint}",
-        "contribution": third,
-        "evidence": evidence,
+        "problem": f"论文要解决的问题是：{first}",
+        "method": f"方法摘要：{second} {method_hint}",
+        "contribution": f"摘要给出的贡献或结果：{third}",
+        "evidence": f"证据摘要：{evidence}",
         "limitations": limitation,
         "reading_order": "先看问题定义和方法总图，再看检索/图构建消融，最后核对端到端生成指标。",
         "keywords": hits[:8],

@@ -35,6 +35,7 @@ def git_publish(message: str) -> None:
         ".nojekyll",
         "README.md",
         "assets/graphrag.css",
+        "assets/graphrag.js",
         "config",
         "data/papers.json",
         "index.html",
