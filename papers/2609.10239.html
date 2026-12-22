@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LiteRAG: Cost-Efficient Graph-Based Retrieval-Augmented Generation · GraphRAG 研究速递</title>
+<meta name="description" content="跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/graphrag.css"></head>
+<body><header class="masthead">
+<div class="masthead-kicker">A research digest for Graph-Based Retrieval-Augmented Generation</div>
+<div class="masthead-row"><a class="brand" href="../index.html">GraphRAG 研究速递</a>
+<div class="masthead-meta"><span>第 2026-12-22 期</span><span>每日更新 · 北京时间 09:00 启动检索</span></div></div>
+</header><nav class="site-nav" aria-label="主导航"><a class="nav-link" href="../index.html">头版</a><a class="nav-link" href="../issues/2026-12-22.html">本期速递</a><a class="nav-link" href="../pages/catalog.html">论文目录</a><a class="nav-link" href="../pages/dblp.html">DBLP 论文库</a><a class="nav-link" href="../pages/timeline.html">时间线</a><span class="nav-streak">◆ 连续追踪 <b data-streak>0</b> 天</span></nav>
+<main><article class="detail-wrap" data-pid="2609.10239"><div class="detail">
+<div class="kicker">GraphRAG / cost-efficient multi-hop retrieval · P1 · arXiv 2026-09-09</div>
+<h1>LiteRAG: Cost-Efficient Graph-Based Retrieval-Augmented Generation</h1><p class="meta">Daniel Alejandro Coll Tejeda, Pedro García López, Daniel Barcelona-Pons</p>
+<div class="paper-actions"><a href="https://arxiv.org/abs/2609.10239">arXiv 原文</a></div>
+<h2>快速摘要</h2><p>LiteRAG 针对图检索在查询阶段成本高、上下文过大且内容分散的问题，改用查询条件驱动的算法探索来组织推理链证据。它还结合自适应阈值与社区感知的 hub 惩罚，控制检索范围和 token 数。论文在 DistComp 上报告 0.798 的总体质量，相对 GraphRAG Global 与 DRIFT 将延迟降低超过 100 倍、成本降低超过 99%；在 UltraDomain 上则以约 14 倍更少 token 达到相近质量。</p><h2>核心问题</h2><p>多跳图检索可能需要高昂的查询时控制成本，并向生成模型提供过大、冗余的上下文。</p><h2>方法怎么做</h2><p>使用查询条件化的算法探索代替昂贵的 LLM 检索控制，并将证据组织成推理链上下文。</p><h2>主要贡献</h2><p>通过自适应阈值和社区感知 hub 惩罚降低检索成本与上下文 token 数。</p><h2>证据和实验</h2><p>DistComp 总体质量为 0.798，延迟降低超过 100 倍、成本降低超过 99%；UltraDomain 使用约 14 倍更少 token 达到相近总体质量。</p><h2>边界与风险</h2><p>需核对基准规模、硬件与缓存设置、质量指标定义，以及对比方法的调用和成本统计是否一致。</p><h2>建议阅读顺序</h2><p>先看查询条件化探索和上下文构造，再核对两个基准的质量、延迟、成本与消融。</p><details><summary>查看作者摘要原文</summary><p lang="en">Graph-based retrieval can improve multi-hop question answering, but existing approaches often incur high query-time costs and produce diffuse, oversized contexts that reduce generation efficiency. We present LiteRAG, a graph-based retrieval method that replaces expensive retrieval-time LLM control with query-conditioned algorithmic exploration and reasoning-chain context construction. On DistComp, a benchmark for multi-hop retrieval over distributed-systems papers, LiteRAG attains the highest overall quality among the evaluated methods (0.798) while reducing per-query latency by over 100$\times$ and cost by over 99% relative to GraphRAG Global and DRIFT. On UltraDomain, it matches LinearRAG on overall quality while using about 14$\times$ fewer tokens. An ablation study indicates that LiteRAG&#x27;s query-adaptive thresholding and community-aware hub penalization are the main drivers of its token-efficiency gains.</p></details><div class="paper-actions"><a href="../issues/2026-12-22.html">返回 2026-12-22 速递</a><a href="../pages/catalog.html">论文目录 →</a></div>
+</div><aside class="detail-side"><button class="readbtn" type="button" data-read-toggle="2609.10239" title="标记已读" aria-label="标记已读">✓</button> 标记已读<dl>
+<dt>一句话导读</dt><dd>用查询条件驱动的算法探索构造推理链上下文，减少检索时调用 LLM 的成本和冗余 token。</dd>
+<dt>选编日期</dt><dd>2026-12-22</dd><dt>关键词</dt><dd>graphrag, graph-based retrieval, multi-hop retrieval</dd></dl>
+<a href="../pages/dblp.html">浏览 DBLP 论文库 →</a></aside></article></main><footer class="footer"><div>跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。</div><div>阅读进度保存在当前浏览器</div></footer>
+<script src="../assets/graphrag.js"></script></body></html>
