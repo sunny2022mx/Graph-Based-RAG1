@@ -6,7 +6,7 @@
 
 ## 每天更新
 
-GitHub Actions 每天北京时间 **09:00**（UTC 01:00）启动一次检索，不用打开电脑。GitHub 排队和 Pages 发布可能延迟。点击 [查看运行状态](https://github.com/sunny2022mx/Graph-Based-RAG1/actions/workflows/pages.yml) 可以查看日志，或在 main 分支选择 **Run workflow** 立即更新。
+GitHub Actions 计划每天北京时间 **09:00**（UTC 01:00）检索，**11:17** 再检查一次。当天速递已上线就跳过，缺少报告时补跑检索，已有报告但尚未上线时只重新发布。两次定时运行共用同一检查，避免延迟触发时重复选编。无需打开电脑，GitHub 排队和 Pages 发布可能延迟。点击 [查看运行状态](https://github.com/sunny2022mx/Graph-Based-RAG1/actions/workflows/pages.yml) 可以查看日志，或在 main 分支选择 **Run workflow** 立即更新。
 
 - [DBLP 的 GraphRAG 检索](https://dblp.org/search?q=GraphRAG) 使用 [DBLP 知识图谱](https://sparql.dblp.org/) 按题名匹配 GraphRAG，不区分大小写。只保留会议、期刊和预印本题录。同名版本合并后优先展示正式出版信息，并尽量保留 arXiv 链接。数据源与网页检索的索引时间和匹配规则可能不同。
 - 每期最多选编 12 篇，通常选 6 篇有对应摘要的 DBLP 论文、3 篇 arXiv 补充论文和 3 篇基础论文。优先选往期未收录的论文，候选不足时可回顾往期。无对应 arXiv 摘要的题录仍可在 DBLP 论文库查找。
