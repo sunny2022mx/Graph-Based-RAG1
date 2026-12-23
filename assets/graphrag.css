@@ -156,6 +156,7 @@ main{display:block}
 
 
 .seed-mark{color:var(--gold);font-size:10px;border:1px solid #e7d3ad;border-radius:3px;padding:1px 5px}
+.venue-note{color:var(--accent-deep);font-size:10px;border:1px solid #b9cbd9;background:var(--accent-soft);border-radius:3px;padding:1px 5px}
 [hidden]{display:none!important}
 .lead-story,.detail,.bib-row>div,.issue-brief{min-width:0;overflow-wrap:anywhere}
 .lead-story h1 a{color:var(--ink)}

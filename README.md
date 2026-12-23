@@ -15,7 +15,7 @@ GitHub Actions 计划每天北京时间 **09:00**（UTC 01:00）检索，**11:17
 
 ## 调整来源和时间
 
-在 [主题配置](config/graphrag_topic.json) 中调整 DBLP 关键词 `dblp_query`、选读篇数 `dblp_picks`、arXiv 查询 `queries`、相关性权重与排除词。`editorial_overrides` 按 arXiv 编号保存中文解读。`conference_deadlines` 管理会议和截止时间，提交前请核对会议官方页面。
+在 [主题配置](config/graphrag_topic.json) 中调整 DBLP 关键词 `dblp_query`、选读篇数 `dblp_picks`、arXiv 查询 `queries`、相关性权重与排除词。`editorial_overrides` 按 arXiv 编号保存中文解读。`daily_focus` 可按日期列出需要优先选入的 arXiv 编号，用于会议专题或重点论文；这些论文通过 arXiv 编号直接取回元数据，不依赖检索词命中。`venue_note` 是可选字段，用于显示会议录用或在审状态。`conference_deadlines` 管理会议和截止时间，提交前请核对会议官方页面。
 
 [工作流](.github/workflows/pages.yml) 中的 `schedule` 决定实际触发时间。需要修改频率时同步更新页面显示和配置中的 `update_every_days`。普通代码推送只会重建并发布已有报告。定时运行和手动触发还会检索数据，提交更新到 main 并在同一次运行中发布。
 

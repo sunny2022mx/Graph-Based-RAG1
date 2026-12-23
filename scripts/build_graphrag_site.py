@@ -90,12 +90,14 @@ def paper_card(paper: dict, prefix: str, number: int) -> str:
     record = paper.get("dblp", {})
     priority = paper["priority"]
     keywords = " ".join([paper["title"], summary, record.get("venue", ""), paper["category"],
+                         *([paper["venue_note"]] if paper.get("venue_note") else []),
                          *paper.get("authors", []), *paper.get("keywords", [])]).lower()
     foundation = '<span class="seed-mark">基础论文</span>' if paper.get("is_seed") else ""
+    venue = f'<span class="venue-note">{esc(paper["venue_note"])}</span>' if paper.get("venue_note") else ""
     hint = f'<p class="card-tech"><b>阅读提示</b> {esc(paper["reading_order"])}</p>' if paper.get("reading_order") else ""
     return f'''<article class="paper-card" data-pid="{ident}" data-catalog-card data-category="{esc(paper["category"])}" data-priority="{esc(priority)}" data-keywords="{esc(keywords)}">
 <div class="paper-card-index">{number:02d}</div><div class="paper-card-main">
-<div class="paper-meta"><span class="priority priority-{esc(priority)}">{esc(priority)} · {priority_label(priority)}</span>{foundation}<span>{esc(paper["category"])}</span>
+<div class="paper-meta"><span class="priority priority-{esc(priority)}">{esc(priority)} · {priority_label(priority)}</span>{foundation}{venue}<span>{esc(paper["category"])}</span>
 <time>arXiv · {esc(paper["published"])}</time></div>
 <h3><a href="{prefix}papers/{ident}.html">{esc(paper["title"])}</a></h3>
 <p class="quick"><b>{label}</b> {esc(summary)}</p>{hint}
@@ -198,6 +200,7 @@ def dblp_page(index: dict, catalog: list[dict]) -> str:
 
 def detail_page(paper: dict, day: str) -> str:
     ident = paper["id"]
+    venue = f' · {esc(paper["venue_note"])}' if paper.get("venue_note") else ""
     if paper.get("excerpt"):
         notes = f'<h2>作者摘要原文</h2><p lang="en">{esc(paper["abstract"])}</p>'
     else:
@@ -208,7 +211,7 @@ def detail_page(paper: dict, day: str) -> str:
         if paper.get("abstract") and not paper.get("is_seed"):
             notes += f'<details><summary>查看作者摘要原文</summary><p lang="en">{esc(paper["abstract"])}</p></details>'
     return f'''<article class="detail-wrap" data-pid="{ident}"><div class="detail">
-<div class="kicker">{esc(paper["category"])} · {esc(paper["priority"])} · arXiv {esc(paper["published"])}</div>
+<div class="kicker">{esc(paper["category"])}{venue} · {esc(paper["priority"])} · arXiv {esc(paper["published"])}</div>
 <h1>{esc(paper["title"])}</h1><p class="meta">{esc(", ".join(paper["authors"]))}</p>
 <div class="paper-actions"><a href="{esc(paper["url"])}">arXiv 原文</a>{record_links(paper.get("dblp", {}))}</div>
 {notes}<div class="paper-actions"><a href="../issues/{day}.html">返回 {day} 速递</a><a href="../pages/catalog.html">论文目录 →</a></div>

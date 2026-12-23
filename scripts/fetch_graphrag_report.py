@@ -144,6 +144,11 @@ def read_json(path: Path, default):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
 
 
+def focus_ids(config: dict, day: str) -> list[str]:
+    """Curated arXiv ids that should be guaranteed a slot on a specific day."""
+    return list(config.get("daily_focus", {}).get(day, []))
+
+
 def history(folder: Path, day: str) -> tuple[set[str], set[str]]:
     ids, titles = set(), set()
     for path in folder.glob("20??-??-??.json"):
@@ -171,11 +176,21 @@ def dblp_candidates(index: dict, config: dict, seen: set[str], day: str) -> list
 
 
 def choose(papers: list[dict], seeds: list[dict], limit: int, quota: int,
-           seen: set[str], past_titles: set[str]) -> list[dict]:
+           seen: set[str], past_titles: set[str], focus: list[str] = ()) -> list[dict]:
     result = []
     titles = {title_key(x["title"]) for x in seeds}
     ids = {x["id"] for x in seeds}
     slots = max(0, limit - len(seeds))
+    by_id = {paper["id"]: paper for paper in papers}
+    for ident in focus:
+        if len(result) >= slots:
+            break
+        paper = by_id.get(ident)
+        if not paper or ident in ids or title_key(paper["title"]) in titles:
+            continue
+        result.append(paper)
+        titles.add(title_key(paper["title"]))
+        ids.add(ident)
     def select(items, n):
         for paper in items:
             if n <= 0 or len(result) >= slots:
@@ -212,13 +227,15 @@ def collect(config: dict, folder: Path, day: str) -> tuple[list[dict], dict]:
     seen, past_titles = history(folder, day)
     limit = int(config["max_papers_per_report"])
     quota = min(limit, int(config["dblp_picks"]))
+    focus = focus_ids(config, day)
     candidates = dblp_candidates(index, config, seen, day)
     by_id = {row["arxiv_id"]: row for row in candidates}
     by_title = {title_key(row["title"]): row for row in index["papers"] if row["year"] <= day[:4]}
     selected_ids = list(by_id)[:max(quota * 2, 12)]
     requests = []
-    if selected_ids:
-        requests.append({"id_list": ",".join(selected_ids), "max_results": len(selected_ids)})
+    fetch_ids = list(dict.fromkeys([*selected_ids, *focus]))
+    if fetch_ids:
+        requests.append({"id_list": ",".join(fetch_ids), "max_results": len(fetch_ids)})
     for query in config["queries"]:
         requests.append({"search_query": f"({query})", "start": 0,
                          "max_results": int(config["max_results_per_query"]),
@@ -241,7 +258,7 @@ def collect(config: dict, folder: Path, day: str) -> tuple[list[dict], dict]:
             if record:
                 paper["dblp"] = record
             paper = annotate(paper, config)
-            if paper["score"] >= int(config["relevance_threshold"]):
+            if ident in focus or paper["score"] >= int(config["relevance_threshold"]):
                 pool[ident] = paper
 
     seeds = seed_rows(config)
@@ -252,7 +269,7 @@ def collect(config: dict, folder: Path, day: str) -> tuple[list[dict], dict]:
         rank.get(x["id"], len(rank)), x.get("excerpt", False),
         -date.fromisoformat(x["published"]).toordinal(), -x["score"], x["id"]
     ))
-    papers = choose(ranked, seeds, limit, quota, seen, past_titles)
+    papers = choose(ranked, seeds, limit, quota, seen, past_titles, focus)
     if not any("dblp" in x for x in papers):
         print("Warning: no DBLP abstracts available. Full bibliographic index retained.", file=sys.stderr)
     return papers, index
@@ -284,6 +301,8 @@ def report_markdown(papers: list[dict], config: dict, run_date: str) -> str:
         score = int(paper.get("score", 0))
         priority = paper.get("priority") or priority_for(score)
         category = paper.get("category") or infer_category(paper.get("title", ""), paper.get("abstract", ""))
+        if paper.get("venue_note"):
+            category = f"{paper['venue_note']} · {category}"
         quick = clean_text(paper["summary"]).replace("|", " ")
         if record := paper.get("dblp"):
             category = f"[{record['venue']} {record['year']}]({record['url']}) · {category}"

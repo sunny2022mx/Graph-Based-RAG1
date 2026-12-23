@@ -58,6 +58,24 @@ class DigestTests(unittest.TestCase):
         chosen = fetch.choose([older, current, duplicate, recent], [seed], 3, 1, {"1"}, set())
         self.assertEqual(chosen, [current, recent, seed])
 
+    def test_daily_focus_prefills_slots_and_keeps_seeds(self):
+        def paper(ident, title):
+            return dict(id=ident, title=title)
+        focused = paper("1", "Focused AAAI paper")
+        other = paper("2", "Other paper")
+        seed = paper("3", "Foundation")
+        chosen = fetch.choose([other, focused], [seed], 3, 1, set(), set(), ["1"])
+        self.assertEqual(chosen, [focused, other, seed])
+        self.assertEqual(fetch.focus_ids({"daily_focus": {DAY: ["1"]}}, DAY), ["1"])
+        self.assertEqual(fetch.focus_ids({}, DAY), [])
+
+    def test_venue_note_is_rendered(self):
+        row = dict(id="2601.12345", title="GraphRAG Example", published=OLD, authors=[],
+                   url="https://arxiv.org/abs/2601.12345", abstract="First. Second.",
+                   category="多跳证据检索", priority="P1", summary="Short", quick_summary="Short",
+                   venue_note="AAAI 2027 已录用")
+        self.assertIn("AAAI 2027 已录用", detail_page(row, DAY))
+
     def test_dblp_cache_and_author_abstract(self):
         row = dict(id="2601.12345", title="GraphRAG Example", published=OLD, authors=[],
                    url="https://arxiv.org/abs/2601.12345", abstract="First. Second. Third. Fourth. Fifth.")
