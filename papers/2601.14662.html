@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Query-Efficient Agentic Graph Extraction Attacks on GraphRAG Systems · GraphRAG 研究速递</title>
+<meta name="description" content="跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/graphrag.css"></head>
+<body><header class="masthead">
+<div class="masthead-kicker">A research digest for Graph-Based Retrieval-Augmented Generation</div>
+<div class="masthead-row"><a class="brand" href="../index.html">GraphRAG 研究速递</a>
+<div class="masthead-meta"><span>第 2026-12-25 期</span><span>每日更新 · 北京时间 09:00 启动检索</span></div></div>
+</header><nav class="site-nav" aria-label="主导航"><a class="nav-link" href="../index.html">头版</a><a class="nav-link" href="../issues/2026-12-25.html">本期速递</a><a class="nav-link" href="../pages/catalog.html">论文目录</a><a class="nav-link" href="../pages/dblp.html">DBLP 论文库</a><a class="nav-link" href="../pages/timeline.html">时间线</a><span class="nav-streak">◆ 连续追踪 <b data-streak>0</b> 天</span></nav>
+<main><article class="detail-wrap" data-pid="2601.14662"><div class="detail">
+<div class="kicker">图检索安全 · P1 · arXiv 2026-01-21</div>
+<h1>Query-Efficient Agentic Graph Extraction Attacks on GraphRAG Systems</h1><p class="meta">Shuhua Yang, Jiahao Zhang, Yilong Wang, Dongwon Lee, Suhang Wang</p>
+<div class="paper-actions"><a href="https://arxiv.org/abs/2601.14662">arXiv 原文</a><a href="https://dblp.org/rec/conf/acl/YangZWLW26">DBLP · ACL (1) 2026</a> <a href="https://doi.org/10.18653/V1/2026.ACL-LONG.727">DOI ↗</a></div>
+<h2>快速摘要</h2><p>已有工作表明 GraphRAG 的回答会泄露检索到的子图，但在现实查询预算下能否高效重建整张隐藏图仍不清楚。论文研究预算受限的黑盒设置，提出 AGEA：用新颖性引导的探索—利用策略、外部图记忆模块，以及两阶段图抽取（轻量发现加 LLM 过滤）来窃取潜在实体关系图。作者在医疗、农业、文学三类数据、Microsoft-GraphRAG 与 LightRAG 上评测，在相同查询预算下显著优于先前的攻击基线，最多恢复约 90% 的实体和关系，同时保持高精度。</p><h2>核心问题</h2><p>现有研究只知道 GraphRAG 响应会泄露子图，尚不清楚在真实查询预算下能否以较少查询重建其隐藏的实体关系图。</p><h2>方法怎么做</h2><p>提出 AGEA：新颖性引导的探索—利用策略、外部图记忆，以及轻量发现加 LLM 过滤的两阶段图抽取流程，在预算受限的黑盒设置中不断查询。</p><h2>主要贡献</h2><p>把 GraphRAG 图抽取从一次性观察推进到预算受限的智能体攻击，并量化其在两个系统和三个领域的有效性。</p><h2>证据和实验</h2><p>医疗、农业、文学数据上，针对 Microsoft-GraphRAG 与 LightRAG，相同查询预算下显著优于先前攻击基线，最多恢复约 90% 的实体与关系且保持高精度。</p><h2>边界与风险</h2><p>不同 GraphRAG 实现、查询限额和检索过滤会改变攻击效果；需要与 BadCarrier 这类提示注入攻击区分，也要看防御方如何检测。</p><h2>建议阅读顺序</h2><p>先看预算受限的黑盒威胁模型，再看探索—利用策略与两阶段抽取，最后对照不同系统与领域的恢复率。</p><details><summary>查看作者摘要原文</summary><p lang="en">Graph-based retrieval-augmented generation (GraphRAG) systems construct knowledge graphs over document collections to support multi-hop reasoning. While prior work shows that GraphRAG responses may leak retrieved subgraphs, the feasibility of query-efficient reconstruction of the hidden graph structure remains unexplored under realistic query budgets. We study a budget-constrained black-box setting where an adversary adaptively queries the system to steal its latent entity-relation graph. We propose AGEA (Agentic Graph Extraction Attack), a framework that leverages a novelty-guided exploration-exploitation strategy, external graph memory modules, and a two-stage graph extraction pipeline combining lightweight discovery with LLM-based filtering. We evaluate AGEA on medical, agriculture, and literary datasets across Microsoft-GraphRAG and LightRAG systems. Under identical query budgets, AGEA significantly outperforms prior attack baselines, recovering up to 90% of entities and relationships while maintaining high precision. These results demonstrate that modern GraphRAG systems are highly vulnerable to structured, agentic extraction attacks, even under strict query limits. The code is available at https://github.com/shuashua0608/AGEA.</p></details><div class="paper-actions"><a href="../issues/2026-12-25.html">返回 2026-12-25 速递</a><a href="../pages/catalog.html">论文目录 →</a></div>
+</div><aside class="detail-side"><button class="readbtn" type="button" data-read-toggle="2601.14662" title="标记已读" aria-label="标记已读">✓</button> 标记已读<dl>
+<dt>一句话导读</dt><dd>在有限查询预算下，用新颖性引导的探索—利用和外部图记忆，从 GraphRAG 的回答里重建其隐藏的实体关系图。</dd>
+<dt>选编日期</dt><dd>2026-12-25</dd><dt>关键词</dt><dd>graphrag, graph-based retrieval</dd></dl>
+<a href="../pages/dblp.html">浏览 DBLP 论文库 →</a></aside></article></main><footer class="footer"><div>跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。</div><div>阅读进度保存在当前浏览器</div></footer>
+<script src="../assets/graphrag.js"></script></body></html>
