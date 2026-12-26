@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Empowering GraphRAG with Knowledge Filtering and Integration · GraphRAG 研究速递</title>
+<meta name="description" content="跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/graphrag.css"></head>
+<body><header class="masthead">
+<div class="masthead-kicker">A research digest for Graph-Based Retrieval-Augmented Generation</div>
+<div class="masthead-row"><a class="brand" href="../index.html">GraphRAG 研究速递</a>
+<div class="masthead-meta"><span>第 2026-12-26 期</span><span>每日更新 · 北京时间 09:00 启动检索</span></div></div>
+</header><nav class="site-nav" aria-label="主导航"><a class="nav-link" href="../index.html">头版</a><a class="nav-link" href="../issues/2026-12-26.html">本期速递</a><a class="nav-link" href="../pages/catalog.html">论文目录</a><a class="nav-link" href="../pages/dblp.html">DBLP 论文库</a><a class="nav-link" href="../pages/timeline.html">时间线</a><span class="nav-streak">◆ 连续追踪 <b data-streak>0</b> 天</span></nav>
+<main><article class="detail-wrap" data-pid="2503.13804"><div class="detail">
+<div class="kicker">知识过滤与整合 · P1 · arXiv 2025-03-18</div>
+<h1>Empowering GraphRAG with Knowledge Filtering and Integration</h1><p class="meta">Kai Guo, Harry Shomer, Shenglai Zeng, Haoyu Han, Yu Wang, Jiliang Tang</p>
+<div class="paper-actions"><a href="https://arxiv.org/abs/2503.13804">arXiv 原文</a><a href="https://dblp.org/rec/conf/emnlp/GuoSZHWT25">DBLP · EMNLP 2025</a> <a href="https://doi.org/10.18653/V1/2025.EMNLP-MAIN.1293">DOI ↗</a></div>
+<h2>快速摘要</h2><p>GraphRAG 通过外部图的结构化知识增强 LLM 推理，但有两个挑战：检索到噪声和无关信息会拉低性能；对外部知识的过度依赖又会压制模型的固有推理能力。论文提出 GraphRAG-FI，包含 GraphRAG-Filtering 和 GraphRAG-Integration：Filtering 用两阶段过滤机制提纯检索信息；Integration 用基于 logits 的选择策略，在 GraphRAG 外部知识与 LLM 自身推理之间做平衡，减少对检索的过度依赖。作者在知识图谱问答任务上报告多个骨干模型均有显著推理提升。</p><h2>核心问题</h2><p>GraphRAG 会检索到噪声和无关信息，而过度依赖外部知识又会压制 LLM 的固有推理能力。</p><h2>方法怎么做</h2><p>GraphRAG-Filtering 用两阶段机制过滤检索内容；GraphRAG-Integration 用基于 logits 的选择策略平衡外部图谱知识与模型自身推理。</p><h2>主要贡献</h2><p>同时从“少拿噪声”和“别全信检索”两侧改进 GraphRAG，并给出可插到不同 LLM 骨干的过滤-整合框架。</p><h2>证据和实验</h2><p>知识图谱问答任务上，多个骨干模型的推理表现显著提升。</p><h2>边界与风险</h2><p>摘要未给具体数据集、骨干和增益数值；两阶段过滤的阈值与代价、logits 选择在不同解码策略下的稳定性需要核对。</p><h2>建议阅读顺序</h2><p>先看检索过滤的两阶段设计，再看 logits 整合如何控制对检索的依赖；最后检查多骨干结果和消融。</p><details><summary>查看作者摘要原文</summary><p lang="en">In recent years, large language models (LLMs) have revolutionized the field of natural language processing. However, they often suffer from knowledge gaps and hallucinations. Graph retrieval-augmented generation (GraphRAG) enhances LLM reasoning by integrating structured knowledge from external graphs. However, we identify two key challenges that plague GraphRAG:(1) Retrieving noisy and irrelevant information can degrade performance and (2)Excessive reliance on external knowledge suppresses the model&#x27;s intrinsic reasoning. To address these issues, we propose GraphRAG-FI (Filtering and Integration), consisting of GraphRAG-Filtering and GraphRAG-Integration. GraphRAG-Filtering employs a two-stage filtering mechanism to refine retrieved information. GraphRAG-Integration employs a logits-based selection strategy to balance external knowledge from GraphRAG with the LLM&#x27;s intrinsic reasoning,reducing over-reliance on retrievals. Experiments on knowledge graph QA tasks demonstrate that GraphRAG-FI significantly improves reasoning performance across multiple backbone models, establishing a more reliable and effective GraphRAG framework.</p></details><div class="paper-actions"><a href="../issues/2026-12-26.html">返回 2026-12-26 速递</a><a href="../pages/catalog.html">论文目录 →</a></div>
+</div><aside class="detail-side"><button class="readbtn" type="button" data-read-toggle="2503.13804" title="标记已读" aria-label="标记已读">✓</button> 标记已读<dl>
+<dt>一句话导读</dt><dd>针对检索噪声与过度依赖外部知识两个问题，两阶段过滤检索信息，再用基于 logits 的选择来平衡图谱知识和模型自身推理。</dd>
+<dt>选编日期</dt><dd>2026-12-26</dd><dt>关键词</dt><dd>graphrag, knowledge graph</dd></dl>
+<a href="../pages/dblp.html">浏览 DBLP 论文库 →</a></aside></article></main><footer class="footer"><div>跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。</div><div>阅读进度保存在当前浏览器</div></footer>
+<script src="../assets/graphrag.js"></script></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Mitigate Information Loss in Knowledge Graphs for GraphRAG: Leveraging Triple Context Restoration and Query-Driven Feedback · GraphRAG 研究速递</title>
+<meta name="description" content="跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/graphrag.css"></head>
+<body><header class="masthead">
+<div class="masthead-kicker">A research digest for Graph-Based Retrieval-Augmented Generation</div>
+<div class="masthead-row"><a class="brand" href="../index.html">GraphRAG 研究速递</a>
+<div class="masthead-meta"><span>第 2026-12-26 期</span><span>每日更新 · 北京时间 09:00 启动检索</span></div></div>
+</header><nav class="site-nav" aria-label="主导航"><a class="nav-link" href="../index.html">头版</a><a class="nav-link" href="../issues/2026-12-26.html">本期速递</a><a class="nav-link" href="../pages/catalog.html">论文目录</a><a class="nav-link" href="../pages/dblp.html">DBLP 论文库</a><a class="nav-link" href="../pages/timeline.html">时间线</a><span class="nav-streak">◆ 连续追踪 <b data-streak>0</b> 天</span></nav>
+<main><article class="detail-wrap" data-pid="2501.15378"><div class="detail">
+<div class="kicker">三元组上下文恢复 · P1 · arXiv 2025-01-26</div>
+<h1>How to Mitigate Information Loss in Knowledge Graphs for GraphRAG: Leveraging Triple Context Restoration and Query-Driven Feedback</h1><p class="meta">Manzong Huang, Chenyang Bu, Yi He, Xindong Wu</p>
+<div class="paper-actions"><a href="https://arxiv.org/abs/2501.15378">arXiv 原文</a><a href="https://dblp.org/rec/conf/ijcai/HuangB0025">DBLP · IJCAI 2025</a> <a href="https://doi.org/10.24963/IJCAI.2025/901">DOI ↗</a></div>
+<h2>快速摘要</h2><p>知识图谱增强的 LLM 在复杂推理上进展显著，但现有方法常假设 KG 是完整的；实际构图有局限，非结构化文本转成实体—关系三元组时也可能丢失上下文线索。论文提出 Triple Context Restoration and Query-driven Feedback (TCR-QF) 框架：重建每条三元组背后的文本语境以缓解信息损失，同时通过迭代纳入与查询相关的缺失知识，动态精炼 KG 结构。作者在五个问答基准上报告，相比 SOTA GraphRAG 竞品，精确匹配提高 29.1%，F1 提高 15.5%。</p><h2>核心问题</h2><p>现有 GraphRAG 方法常假设知识图谱完整，但构图本身不完整，且把非结构化文本转成三元组会丢失语境信息。</p><h2>方法怎么做</h2><p>TCR-QF 恢复每条三元组背后的文本上下文，并用查询驱动反馈迭代引入与查询相关的缺失知识来动态修正 KG 结构。</p><h2>主要贡献</h2><p>同时处理“三元组丢语境”和“图谱不完整”两个信息损失来源，让 KG 与 LLM 的整合更可靠。</p><h2>证据和实验</h2><p>五个问答基准上，相对 SOTA GraphRAG 竞品，Exact Match 提高 29.1%、F1 提高 15.5%。</p><h2>边界与风险</h2><p>查询驱动的补边会增加构图与更新开销；五个基准之外、不同构图器和长文本语境下的效果与可迁移性需要核对。</p><h2>建议阅读顺序</h2><p>先看三元组语境如何恢复，再看查询驱动反馈怎样补缺失知识；最后核对五个基准上 EM/F1 的提升。</p><details><summary>查看作者摘要原文</summary><p lang="en">Knowledge Graph (KG)-augmented Large Language Models (LLMs) have recently propelled significant advances in complex reasoning tasks, thanks to their broad domain knowledge and contextual awareness. Unfortunately, current methods often assume KGs to be complete, which is impractical given the inherent limitations of KG construction and the potential loss of contextual cues when converting unstructured text into entity-relation triples. In response, this paper proposes the Triple Context Restoration and Query-driven Feedback (TCR-QF) framework, which reconstructs the textual context underlying each triple to mitigate information loss, while dynamically refining the KG structure by iteratively incorporating query-relevant missing knowledge. Experiments on five benchmark question-answering datasets substantiate the effectiveness of TCR-QF in KG and LLM integration, where itachieves a 29.1% improvement in Exact Match and a 15.5% improvement in F1 over its state-of-the-art GraphRAG competitors.</p></details><div class="paper-actions"><a href="../issues/2026-12-26.html">返回 2026-12-26 速递</a><a href="../pages/catalog.html">论文目录 →</a></div>
+</div><aside class="detail-side"><button class="readbtn" type="button" data-read-toggle="2501.15378" title="标记已读" aria-label="标记已读">✓</button> 标记已读<dl>
+<dt>一句话导读</dt><dd>把非结构化文本转成三元组会丢上下文、假设 KG 完整也不现实；TCR-QF 恢复每条三元组背后的文本语境，并用查询驱动反馈迭代补上相关缺失知识。</dd>
+<dt>选编日期</dt><dd>2026-12-26</dd><dt>关键词</dt><dd>graphrag, knowledge graph</dd></dl>
+<a href="../pages/dblp.html">浏览 DBLP 论文库 →</a></aside></article></main><footer class="footer"><div>跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。</div><div>阅读进度保存在当前浏览器</div></footer>
+<script src="../assets/graphrag.js"></script></body></html>

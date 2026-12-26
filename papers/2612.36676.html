@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GubRAG: Graph-Unified Bridge for Retrieval-Augmented Generation in Process Industry Settings · GraphRAG 研究速递</title>
+<meta name="description" content="跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/graphrag.css"></head>
+<body><header class="masthead">
+<div class="masthead-kicker">A research digest for Graph-Based Retrieval-Augmented Generation</div>
+<div class="masthead-row"><a class="brand" href="../index.html">GraphRAG 研究速递</a>
+<div class="masthead-meta"><span>第 2026-12-26 期</span><span>每日更新 · 北京时间 09:00 启动检索</span></div></div>
+</header><nav class="site-nav" aria-label="主导航"><a class="nav-link" href="../index.html">头版</a><a class="nav-link" href="../issues/2026-12-26.html">本期速递</a><a class="nav-link" href="../pages/catalog.html">论文目录</a><a class="nav-link" href="../pages/dblp.html">DBLP 论文库</a><a class="nav-link" href="../pages/timeline.html">时间线</a><span class="nav-streak">◆ 连续追踪 <b data-streak>0</b> 天</span></nav>
+<main><article class="detail-wrap" data-pid="2612.36676"><div class="detail">
+<div class="kicker">流程工业应用 · P2 · arXiv 2026-12-22</div>
+<h1>GubRAG: Graph-Unified Bridge for Retrieval-Augmented Generation in Process Industry Settings</h1><p class="meta">Zahra Bayramli, Elvin Mammadov, Ilhama Novruzova, Kamila Aliyeva, Mirakram Aghalarov</p>
+<div class="paper-actions"><a href="https://arxiv.org/abs/2612.36676">arXiv 原文</a></div>
+<h2>快速摘要</h2><p>标准 RAG 难以回答需要结构化知识检索的问题，比如遍历设备层级、识别资产连接或跨流程流聚合规格。GubRAG 是层次检索架构，把领域知识图谱同时当作结构化检索源和搜索过滤器；作者在四个开源权重 LLM 上比较静态与动态智能体工作流。在专家验证、覆盖五类查询的 GuBench 上，GubRAG 达到 91.7% 总体准确率，其中层次混合检索在知识图谱集成 RAG 之上贡献 23.4 个百分点；论文还给出轻量文档处理管线和定制表格抽取，计算开销显著更低。</p><h2>核心问题</h2><p>标准 RAG 难以处理流程工业中需要遍历设备层级、识别资产连接、跨流程聚合规格的结构化知识查询。</p><h2>方法怎么做</h2><p>GubRAG 是层次检索架构：将领域知识图谱同时作为结构化检索源与搜索过滤器，并用层次混合检索；另提供轻量文档管线与定制表格抽取。</p><h2>主要贡献</h2><p>在流程工业设置中把领域 KG 同时用于检索源和过滤器，并系统比较四个开源 LLM 上的静态与动态智能体工作流。</p><h2>证据和实验</h2><p>专家验证的 GuBench（五类查询）上 91.7% 总体准确率；层次混合检索在 KG 集成 RAG 之上贡献 23.4 个百分点；文档处理与表格抽取开销显著更低。</p><h2>边界与风险</h2><p>GuBench 是作者构建的专家验证集，泛化到其他工厂与设备体系仍需验证；知识图谱维护和抽取错误的影响需核对。</p><h2>建议阅读顺序</h2><p>先看领域 KG 如何同时做检索源和过滤器，再看层次混合检索与智能体工作流比较；最后看 GuBench 与表格抽取开销。</p><details><summary>查看作者摘要原文</summary><p lang="en">Domain-specific chatbot applications have gained popularity since Retrieval-Augmented Generation (RAG) has enabled effective question answering over proprietary corpora. However, standard RAG struggles with queries requiring structured knowledge retrieval, such as traversing equipment hierarchies, identifying asset connections, or aggregating specifications across process streams. We present GubRAG, a hierarchical retrieval architecture that integrates a domain-specific knowledge graph as both a structured retrieval source and a search filter. We compare static and dynamic agentic workflows across four open-weight large language models. On GuBench, a benchmark of expert-validated question-answer pairs spanning five query categories, GubRAG achieves 91.7% overall accuracy with hierarchical hybrid retrieval contributing 23.4 percentage points on top of knowledge graph-integrated RAG. We additionally contribute a lightweight document processing pipeline with customized table extraction at significantly lower computational overhead. Our findings highlight that bridging structured knowledge graphs with RAG is highly beneficial for engineer-facing question answering in process industry settings.</p></details><div class="paper-actions"><a href="../issues/2026-12-26.html">返回 2026-12-26 速递</a><a href="../pages/catalog.html">论文目录 →</a></div>
+</div><aside class="detail-side"><button class="readbtn" type="button" data-read-toggle="2612.36676" title="标记已读" aria-label="标记已读">✓</button> 标记已读<dl>
+<dt>一句话导读</dt><dd>流程工业的问题需要遍历设备层级、识别资产连接和跨流程聚合规格；GubRAG 把领域知识图谱同时用作结构化检索源和搜索过滤器，构建层次混合检索。</dd>
+<dt>选编日期</dt><dd>2026-12-26</dd><dt>关键词</dt><dd>knowledge graph, rag</dd></dl>
+<a href="../pages/dblp.html">浏览 DBLP 论文库 →</a></aside></article></main><footer class="footer"><div>跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。</div><div>阅读进度保存在当前浏览器</div></footer>
+<script src="../assets/graphrag.js"></script></body></html>

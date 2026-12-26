@@ -1,489 +1,481 @@
 [
   {
-    "id": "2602.17949",
-    "title": "CUICurate: A GraphRAG-based Framework for Automated Clinical Concept Curation for NLP applications",
-    "abstract": "Background: Clinical named entity recognition tools commonly map free text to Unified Medical Language System (UMLS) Concept Unique Identifiers (CUIs). For many downstream tasks, however, the clinically meaningful unit is not a single CUI but a concept set comprising related synonyms, subtypes, and associated concepts. Constructing these sets is labour-intensive, inconsistently performed, and poorly supported by existing tools. Methods We present CUICurate, a graph-based retrieval-augmented generation (GraphRAG) framework for automated UMLS concept set curation. A UMLS knowledge graph (KG) was constructed and embedded for semantic retrieval. Candidate CUIs were retrieved using graph-based expansion and then filtered and classified using large language models (GPT-5 and Qwen3-32B). The framework was evaluated on five lexically heterogeneous clinical concepts against a manually curated concept sets and gold-standard concept sets. Results CUICurate produced substantially larger and more complete concept sets than the manual benchmarks. A single retrieval configuration across concepts achieved high recall of definitive concepts with manageable candidate sets. GPT-5 outperformed manual curation for all concepts and retained at least 95% of definitive gold-standard CUIs, while Qwen3-32B achieved comparable but slightly lower performance. Many missed concepts were not observed in 10,000 MIMIC-III notes. CUICurate infrastructure and end-to-end processing was inexpensive and stable across runs. Conclusions CUICurate offers a scalable, reproducible and cost-efficient approach for generating clinician-reviewable UMLS concept sets tailored to clinical natural language processing and phenotyping applications.",
-    "summary": "临床 NER 常把自由文本映射到 UMLS 的 CUI，但许多下游任务需要的是由同义词、亚型和相关概念组成的“概念集”；手工构建费时且不稳定。CUICurate 是图检索增强生成框架：先构建并嵌入 UMLS 知识图谱做语义检索，用图扩展召回候选 CUI，再用 GPT-5 或 Qwen3-32B 过滤和分类。作者在五个词形异质的临床概念上评测，系统产出的集合比人工基准更大、更完整，一套检索配置就能高召回确定概念且候选集可控；GPT-5 超过人工策划并保留至少 95% 的金标准确定 CUI，Qwen3-32B 略低。很多漏掉的 CUI 并未出现在 1 万条 MIMIC-III 记录中。作者报告流程便宜且跨次运行稳定。",
-    "date": "2026-02-20",
-    "published": "2026-02-20",
-    "updated": "2026-05-14",
+    "id": "2501.14050",
+    "title": "GraphRAG under Fire",
+    "abstract": "GraphRAG advances retrieval-augmented generation (RAG) by structuring external knowledge as multi-scale knowledge graphs, enabling language models to integrate both broad context and granular details in their generation. While GraphRAG has demonstrated success across domains, its security implications remain largely unexplored. To bridge this gap, this work examines GraphRAG's vulnerability to poisoning attacks, uncovering an intriguing security paradox: existing RAG poisoning attacks are less effective under GraphRAG than conventional RAG, due to GraphRAG's graph-based indexing and retrieval; yet, the same features also create new attack surfaces. We present GragPoison, a novel attack that exploits shared relations in the underlying knowledge graph to craft poisoning text capable of compromising multiple queries simultaneously. GragPoison employs three key strategies: (i) relation injection to introduce false knowledge, (ii) relation enhancement to amplify poisoning influence, and (iii) narrative generation to embed malicious content within coherent text. Empirical evaluation across diverse datasets and models shows that GragPoison substantially outperforms existing attacks in terms of effectiveness (up to 98% success rate) and scalability (using less than 68% poisoning text) on multiple variations of GraphRAG. We also explore potential defensive measures and their limitations, identifying promising directions for future research.",
+    "summary": "GraphRAG 用多尺度知识图组织外部知识，能兼顾宏观上下文和细粒度细节，但其安全性仍鲜有人研究。论文发现一个安全悖论：由于图式索引与检索，现有 RAG 投毒攻击对 GraphRAG 反而没那么有效；不过同样的图特性也带来新的攻击面。作者提出 GragPoison，利用底层知识图的共享关系，用关系注入引入虚假知识、关系增强放大投毒影响、叙事生成把恶意内容嵌进连贯文本，使一段投毒文本能同时影响多个查询。多数据集、多模型评测中，GragPoison 在多个 GraphRAG 变体上最高 98% 成功率，并用少于 68% 的投毒文本取得更好扩展性；作者也讨论了潜在防御及其局限。",
+    "date": "2025-01-23",
+    "published": "2025-01-23",
+    "updated": "2025-10-14",
     "authors": [
-      "Victoria Blake",
-      "Jamie Novak",
-      "Mathew Miller",
-      "Sze-yuan Ooi",
-      "Blanca Gallego"
+      "Jiacheng Liang",
+      "Yuhui Wang",
+      "Changjiang Li",
+      "Rongyi Zhu",
+      "Tanqiu Jiang",
+      "Neil Gong",
+      "Ting Wang"
     ],
     "categories": [
-      "cs.CL",
-      "cs.AI"
-    ],
-    "url": "https://arxiv.org/abs/2602.17949",
-    "dblp": {
-      "url": "https://dblp.org/rec/journals/jamia/BlakeNMOG26",
-      "title": "CUI-Curate: a GraphRAG-based framework for automated clinical concept curation for NLP applications",
-      "year": "2026",
-      "venue": "J. Am. Medical Informatics Assoc.",
-      "doi": "https://doi.org/10.1093/JAMIA/OCAG110",
-      "authors": [
-        "Victoria Blake",
-        "Jamie Novak",
-        "Mathew Miller",
-        "Sze-Yuan Ooi",
-        "Blanca Gallego"
-      ],
-      "arxiv_id": "2602.17949",
-      "first_seen": "2026-12-21"
-    },
-    "score": 18,
-    "hits": [
-      "graphrag",
-      "knowledge graph",
-      "graph-based retrieval"
-    ],
-    "category": "临床概念集策划",
-    "priority": "P1",
-    "keywords": [
-      "graphrag",
-      "knowledge graph",
-      "graph-based retrieval"
-    ],
-    "quick_summary": "用 UMLS 知识图谱做图扩展检索，再由 LLM 筛选分类，自动为临床概念构建由同义词、亚型等组成的完整概念集。",
-    "short": "CUICurate",
-    "problem": "临床 NER 只映射单个 CUI，而下游任务往往需要同义词、亚型和相关概念组成的概念集；人工策划费时、不稳定且缺工具支持。",
-    "method": "构建并嵌入 UMLS 知识图谱做语义检索，用图扩展召回候选 CUI，再由 GPT-5 或 Qwen3-32B 过滤和分类。",
-    "contribution": "把概念集策划做成可复用、可审阅的 GraphRAG 流程，并报告其在五个异质概念上的召回、完整性与成本。",
-    "evidence": "五个临床概念上，生成集合比人工基准更大更完整；一套检索配置即可高召回且候选集可控；GPT-5 超过人工策划并保留至少 95% 金标准确定 CUI；许多漏项不在 1 万条 MIMIC-III 记录中。",
-    "limitations": "只评测五个概念；提示、模型和 UMLS 版本变化可能影响结果，未覆盖的临床词形和真实照护工作流仍需验证。",
-    "reading_order": "先看概念集任务与图扩展流程，再看两个 LLM 的筛选效果，最后检查与人工基准的差别及漏项分析。",
-    "reason": "临床 NER 常把自由文本映射到 UMLS 的 CUI，但许多下游任务需要的是由同义词、亚型和相关概念组成的“概念集”；手工构建费时且不稳定。CUICurate 是图检索增强生成框架：先构建并嵌入 UMLS 知识图谱做语义检索，用图扩展召回候选 CUI，再用 GPT-5 或 Qwen3-32B 过滤和分类。作者在五个词形异质的临床概念上评测，系统产出的集合比人工基准更大、更完整，一套检索配置就能高召回确定概念且候选集可控；GPT-5 超过人工策划并保留至少 95% 的金标准确定 CUI，Qwen3-32B 略低。很多漏掉的 CUI 并未出现在 1 万条 MIMIC-III 记录中。作者报告流程便宜且跨次运行稳定。"
-  },
-  {
-    "id": "2601.14662",
-    "title": "Query-Efficient Agentic Graph Extraction Attacks on GraphRAG Systems",
-    "abstract": "Graph-based retrieval-augmented generation (GraphRAG) systems construct knowledge graphs over document collections to support multi-hop reasoning. While prior work shows that GraphRAG responses may leak retrieved subgraphs, the feasibility of query-efficient reconstruction of the hidden graph structure remains unexplored under realistic query budgets. We study a budget-constrained black-box setting where an adversary adaptively queries the system to steal its latent entity-relation graph. We propose AGEA (Agentic Graph Extraction Attack), a framework that leverages a novelty-guided exploration-exploitation strategy, external graph memory modules, and a two-stage graph extraction pipeline combining lightweight discovery with LLM-based filtering. We evaluate AGEA on medical, agriculture, and literary datasets across Microsoft-GraphRAG and LightRAG systems. Under identical query budgets, AGEA significantly outperforms prior attack baselines, recovering up to 90% of entities and relationships while maintaining high precision. These results demonstrate that modern GraphRAG systems are highly vulnerable to structured, agentic extraction attacks, even under strict query limits. The code is available at https://github.com/shuashua0608/AGEA.",
-    "summary": "已有工作表明 GraphRAG 的回答会泄露检索到的子图，但在现实查询预算下能否高效重建整张隐藏图仍不清楚。论文研究预算受限的黑盒设置，提出 AGEA：用新颖性引导的探索—利用策略、外部图记忆模块，以及两阶段图抽取（轻量发现加 LLM 过滤）来窃取潜在实体关系图。作者在医疗、农业、文学三类数据、Microsoft-GraphRAG 与 LightRAG 上评测，在相同查询预算下显著优于先前的攻击基线，最多恢复约 90% 的实体和关系，同时保持高精度。",
-    "date": "2026-01-21",
-    "published": "2026-01-21",
-    "updated": "2026-04-20",
-    "authors": [
-      "Shuhua Yang",
-      "Jiahao Zhang",
-      "Yilong Wang",
-      "Dongwon Lee",
-      "Suhang Wang"
-    ],
-    "categories": [
+      "cs.LG",
       "cs.AI",
-      "cs.MA"
+      "cs.CR"
     ],
-    "url": "https://arxiv.org/abs/2601.14662",
+    "url": "https://arxiv.org/abs/2501.14050",
     "dblp": {
-      "url": "https://dblp.org/rec/conf/acl/YangZWLW26",
-      "title": "Query-Efficient Agentic Graph Extraction Attacks on GraphRAG Systems",
+      "url": "https://dblp.org/rec/conf/sp/LiangWLJZGW26",
+      "title": "GraphRAG Under Fire",
       "year": "2026",
-      "venue": "ACL (1)",
-      "doi": "https://doi.org/10.18653/V1/2026.ACL-LONG.727",
+      "venue": "SP",
+      "doi": "https://doi.org/10.1109/SP63933.2026.00070",
       "authors": [
-        "Shuhua Yang",
-        "Jiahao Zhang",
-        "Yilong Wang",
-        "Dongwon Lee",
-        "Suhang Wang"
+        "Jiacheng Liang",
+        "Yuhui Wang",
+        "Changjiang Li",
+        "Tanqiu Jiang",
+        "Rongyi Zhu",
+        "Neil Gong",
+        "Ting Wang"
       ],
-      "arxiv_id": "2601.14662",
+      "arxiv_id": "2501.14050",
       "first_seen": "2026-12-21"
     },
     "score": 14,
     "hits": [
       "graphrag",
-      "graph-based retrieval"
+      "knowledge graph",
+      "rag"
     ],
-    "category": "图检索安全",
+    "category": "图检索安全攻击",
     "priority": "P1",
     "keywords": [
       "graphrag",
-      "graph-based retrieval"
+      "knowledge graph",
+      "rag"
     ],
-    "quick_summary": "在有限查询预算下，用新颖性引导的探索—利用和外部图记忆，从 GraphRAG 的回答里重建其隐藏的实体关系图。",
-    "short": "AGEA",
-    "problem": "现有研究只知道 GraphRAG 响应会泄露子图，尚不清楚在真实查询预算下能否以较少查询重建其隐藏的实体关系图。",
-    "method": "提出 AGEA：新颖性引导的探索—利用策略、外部图记忆，以及轻量发现加 LLM 过滤的两阶段图抽取流程，在预算受限的黑盒设置中不断查询。",
-    "contribution": "把 GraphRAG 图抽取从一次性观察推进到预算受限的智能体攻击，并量化其在两个系统和三个领域的有效性。",
-    "evidence": "医疗、农业、文学数据上，针对 Microsoft-GraphRAG 与 LightRAG，相同查询预算下显著优于先前攻击基线，最多恢复约 90% 的实体与关系且保持高精度。",
-    "limitations": "不同 GraphRAG 实现、查询限额和检索过滤会改变攻击效果；需要与 BadCarrier 这类提示注入攻击区分，也要看防御方如何检测。",
-    "reading_order": "先看预算受限的黑盒威胁模型，再看探索—利用策略与两阶段抽取，最后对照不同系统与领域的恢复率。",
-    "reason": "已有工作表明 GraphRAG 的回答会泄露检索到的子图，但在现实查询预算下能否高效重建整张隐藏图仍不清楚。论文研究预算受限的黑盒设置，提出 AGEA：用新颖性引导的探索—利用策略、外部图记忆模块，以及两阶段图抽取（轻量发现加 LLM 过滤）来窃取潜在实体关系图。作者在医疗、农业、文学三类数据、Microsoft-GraphRAG 与 LightRAG 上评测，在相同查询预算下显著优于先前的攻击基线，最多恢复约 90% 的实体和关系，同时保持高精度。"
+    "quick_summary": "GraphRAG 反而让传统 RAG 投毒变弱，但共享关系也成了新的攻击面：GragPoison 用关系注入、增强和叙事生成，让一段投毒文本同时影响多个查询。",
+    "short": "GraphRAG under Fire",
+    "problem": "现有 RAG 投毒攻击在 GraphRAG 上效果反而更弱，但 GraphRAG 的图式索引与检索也制造了新的攻击面，其安全性尚未系统研究。",
+    "method": "GragPoison 利用知识图里的共享关系构造可同时影响多个查询的投毒文本：关系注入、关系增强、叙事生成三种策略。",
+    "contribution": "揭示 GraphRAG 的“安全悖论”并给出利用共享关系的多查询投毒攻击，同时初步讨论防御与局限。",
+    "evidence": "多数据集多模型评测中，在多个 GraphRAG 变体上最高 98% 成功率，投毒文本少于 68% 且优于现有攻击。",
+    "limitations": "摘要未列防御细节与适用条件；真实系统可能加过滤或来源校验，攻击在动态图、知识更新下的持久性和可检测性仍需核对。",
+    "reading_order": "先看为何传统 RAG 投毒对 GraphRAG 变弱，再看三种攻击策略；最后检查成功率、投毒文本量与防御讨论。",
+    "reason": "GraphRAG 用多尺度知识图组织外部知识，能兼顾宏观上下文和细粒度细节，但其安全性仍鲜有人研究。论文发现一个安全悖论：由于图式索引与检索，现有 RAG 投毒攻击对 GraphRAG 反而没那么有效；不过同样的图特性也带来新的攻击面。作者提出 GragPoison，利用底层知识图的共享关系，用关系注入引入虚假知识、关系增强放大投毒影响、叙事生成把恶意内容嵌进连贯文本，使一段投毒文本能同时影响多个查询。多数据集、多模型评测中，GragPoison 在多个 GraphRAG 变体上最高 98% 成功率，并用少于 68% 的投毒文本取得更好扩展性；作者也讨论了潜在防御及其局限。"
   },
   {
-    "id": "2601.11144",
-    "title": "Deep GraphRAG: A Balanced Approach to Hierarchical Retrieval and Adaptive Integration",
-    "abstract": "Graph-based Retrieval-Augmented Generation (GraphRAG) frameworks face a trade-off between the comprehensiveness of global search and the efficiency of local search. Existing methods are often challenged by navigating large-scale hierarchical graphs, optimizing retrieval paths, and balancing exploration-exploitation dynamics, frequently lacking robust multi-stage re-ranking. To overcome these deficits, we propose Deep GraphRAG, a framework designed for a balanced approach to hierarchical retrieval and adaptive integration. It introduces a hierarchical global-to-local retrieval strategy that integrates macroscopic inter-community and microscopic intra-community contextual relations. This strategy employs a three-stage process: (1) inter-community filtering, which prunes the search space using local context; (2) community-level refinement, which prioritizes relevant subgraphs via entity-interaction analysis; and (3) entity-level fine-grained search within target communities. A beam search-optimized dynamic re-ranking module guides this process, continuously filtering candidates to balance efficiency and global comprehensiveness. Deep GraphRAG also features a Knowledge Integration Module leveraging a compact LLM, trained with Dynamic Weighting Reward GRPO (DW-GRPO). This novel reinforcement learning approach dynamically adjusts reward weights to balance three key objectives: relevance, faithfulness, and conciseness. This training enables compact models (1.5B) to approach the performance of large models (70B) in the integration task. Evaluations on Natural Questions and HotpotQA demonstrate that Deep GraphRAG significantly outperforms baseline graph retrieval methods in both accuracy and efficiency.",
-    "summary": "GraphRAG 在全局检索的全面性与局部搜索的高效之间难以兼顾，大规模层次图上的路径规划、探索—利用平衡和多阶段重排也常不足。Deep GraphRAG 提出层次化全局到局部检索：先用局部上下文过滤社区、剪枝搜索空间；再根据实体交互筛选相关子图；最后在目标社区内做实体级细粒度搜索；由 beam search 优化的动态重排模块持续筛选候选。知识整合模块用 Dynamic Weighting Reward GRPO (DW-GRPO) 训练一个紧凑 LLM，动态调整相关性、忠实性和简洁性的奖励权重，使 1.5B 模型在整合任务上接近 70B 的表现。作者在 Natural Questions 和 HotpotQA 上报告准确率与效率均优于图检索基线。",
-    "date": "2026-01-16",
-    "published": "2026-01-16",
-    "updated": "2026-01-29",
+    "id": "2508.01680",
+    "title": "T-GRAG: A Dynamic GraphRAG Framework for Resolving Temporal Conflicts and Redundancy in Knowledge Retrieval",
+    "abstract": "Large language models (LLMs) have demonstrated strong performance in natural language generation but remain limited in knowle- dge-intensive tasks due to outdated or incomplete internal knowledge. Retrieval-Augmented Generation (RAG) addresses this by incorporating external retrieval, with GraphRAG further enhancing performance through structured knowledge graphs and multi-hop reasoning. However, existing GraphRAG methods largely ignore the temporal dynamics of knowledge, leading to issues such as temporal ambiguity, time-insensitive retrieval, and semantic redundancy. To overcome these limitations, we propose Temporal GraphRAG (T-GRAG), a dynamic, temporally-aware RAG framework that models the evolution of knowledge over time. T-GRAG consists of five key components: (1) a Temporal Knowledge Graph Generator that creates time-stamped, evolving graph structures; (2) a Temporal Query Decomposition mechanism that breaks complex temporal queries into manageable sub-queries; (3) a Three-layer Interactive Retriever that progressively filters and refines retrieval across temporal subgraphs; (4) a Source Text Extractor to mitigate noise; and (5) a LLM-based Generator that synthesizes contextually and temporally accurate responses. We also introduce Time-LongQA, a novel benchmark dataset based on real-world corporate annual reports, designed to test temporal reasoning across evolving knowledge. Extensive experiments show that T-GRAG significantly outperforms prior RAG and GraphRAG baselines in both retrieval accuracy and response relevance under temporal constraints, highlighting the necessity of modeling knowledge evolution for robust long-text question answering. Our code is publicly available on the T-GRAG",
+    "summary": "LLM 的内部知识会过时或不完整；GraphRAG 用结构化图和记忆多跳推理改善检索，但现有方法大多忽略知识随时间的演化，导致时间歧义、对时间不敏感的检索和语义冗余。T-GRAG 是动态的时序感知 RAG 框架：用 Temporal Knowledge Graph Generator 构建带时间戳、会演化的图；用 Temporal Query Decomposition 把复杂时序查询拆成子查询；用三层交互检索器在时序子图上逐步筛选细化；再配合 Source Text Extractor 降噪和 LLM Generator 生成在时间上准确的回答。作者还提出基于真实企业年报的 Time-LongQA 基准，报告在时序约束下的检索准确率和回答相关性上显著优于现有 RAG 与 GraphRAG 基线。",
+    "date": "2025-08-03",
+    "published": "2025-08-03",
+    "updated": "2025-08-03",
     "authors": [
-      "Yuejie Li",
-      "Ke Yang",
-      "Tao Wang",
-      "Bolin Chen",
-      "Bowen Li",
-      "Chengjun Mao"
+      "Dong Li",
+      "Yichen Niu",
+      "Ying Ai",
+      "Xiang Zou",
+      "Biqing Qi",
+      "Jianxing Liu"
     ],
     "categories": [
-      "cs.IR",
       "cs.AI"
     ],
-    "url": "https://arxiv.org/abs/2601.11144",
+    "url": "https://arxiv.org/abs/2508.01680",
     "dblp": {
-      "url": "https://dblp.org/rec/conf/www/LiYWCLM26",
-      "title": "Deep GraphRAG: A Balanced Approach to Hierarchical Retrieval and Adaptive Integration",
-      "year": "2026",
-      "venue": "WWW (Companion Volume)",
-      "doi": "https://doi.org/10.1145/3774905.3795599",
+      "url": "https://dblp.org/rec/conf/mm/LiNAZQL25",
+      "title": "T-GRAG: A Dynamic GraphRAG Framework for Resolving Temporal Conflicts and Redundancy in Knowledge Retrieval",
+      "year": "2025",
+      "venue": "ACM Multimedia",
+      "doi": "https://doi.org/10.1145/3746027.3755628",
       "authors": [
-        "Yuejie Li",
-        "Ke Yang",
-        "Tao Wang",
-        "Bolin Chen",
-        "Bowen Li",
-        "Chengjun Mao"
+        "Dong Li",
+        "Yichen Niu",
+        "Ying Ai",
+        "Xiang Zou",
+        "Biqing Qi",
+        "Jianxing Liu"
       ],
-      "arxiv_id": "2601.11144",
+      "arxiv_id": "2508.01680",
       "first_seen": "2026-12-21"
     },
     "score": 14,
     "hits": [
       "graphrag",
-      "graph-based retrieval"
-    ],
-    "category": "层次化图检索",
-    "priority": "P1",
-    "keywords": [
-      "graphrag",
-      "graph-based retrieval"
-    ],
-    "quick_summary": "用粗到细的三阶段检索在全局与局部之间取平衡，再用小型 LLM 做知识整合，1.5B 模型接近 70B 的整合表现。",
-    "short": "Deep GraphRAG",
-    "problem": "GraphRAG 需要同时兼顾全局检索的全面性和局部搜索的效率；层次图上的路径规划、探索—利用平衡和多阶段重排往往不足。",
-    "method": "三阶段层次检索（社区间过滤、社区级精炼、实体级搜索），配合 beam search 优化的动态重排；用 DW-GRPO 训练小 LLM 做知识整合，动态平衡相关性、忠实性与简洁性。",
-    "contribution": "将检索与整合分别优化：层次检索负责找全，紧凑 LLM 的奖励加权训练负责在较低成本下整合证据。",
-    "evidence": "Natural Questions 与 HotpotQA 上报告准确率与效率均优于基线；1.5B 整合模型接近 70B 模型的表现。",
-    "limitations": "DW-GRPO 需要额外训练和奖励设计；摘要未给出社区划分成本、延迟，以及在开放域以外数据上的泛化。",
-    "reading_order": "先看三阶段层次检索和动态重排，再看 DW-GRPO 如何权衡三项奖励；最后比较准确率—效率曲线。",
-    "reason": "GraphRAG 在全局检索的全面性与局部搜索的高效之间难以兼顾，大规模层次图上的路径规划、探索—利用平衡和多阶段重排也常不足。Deep GraphRAG 提出层次化全局到局部检索：先用局部上下文过滤社区、剪枝搜索空间；再根据实体交互筛选相关子图；最后在目标社区内做实体级细粒度搜索；由 beam search 优化的动态重排模块持续筛选候选。知识整合模块用 Dynamic Weighting Reward GRPO (DW-GRPO) 训练一个紧凑 LLM，动态调整相关性、忠实性和简洁性的奖励权重，使 1.5B 模型在整合任务上接近 70B 的表现。作者在 Natural Questions 和 HotpotQA 上报告准确率与效率均优于图检索基线。"
-  },
-  {
-    "id": "2511.01802",
-    "title": "PROPEX-RAG: Enhanced GraphRAG using Prompt-Driven Prompt Execution",
-    "abstract": "Retrieval-Augmented Generation (RAG) has become a robust framework for enhancing Large Language Models (LLMs) with external knowledge. Recent advances in RAG have investigated graph based retrieval for intricate reasoning; however, the influence of prompt design on enhancing the retrieval and reasoning process is still considerably under-examined. In this paper, we present a prompt-driven GraphRAG framework that underscores the significance of prompt formulation in facilitating entity extraction, fact selection, and passage reranking for multi-hop question answering. Our approach creates a symbolic knowledge graph from text data by encoding entities and factual relationships as structured facts triples. We use LLMs selectively during online retrieval to perform semantic filtering and answer generation. We also use entity-guided graph traversal through Personalized PageRank (PPR) to support efficient, scalable retrieval based on the knowledge graph we built. Our system gets state-of-the-art performance on HotpotQA and 2WikiMultiHopQA, with F1 scores of 80.7% and 78.9%, and Recall@5 scores of 97.1% and 98.1%, respectively. These results show that prompt design is an important part of improving retrieval accuracy and response quality. This research lays the groundwork for more efficient and comprehensible multi-hop question-answering systems, highlighting the importance of prompt-aware graph reasoning.",
-    "summary": "GraphRAG 中提示设计对检索与推理的影响仍缺乏系统研究。PROPEX-RAG 是提示驱动的 GraphRAG 框架：把文本编码为实体—关系三元组组成符号知识图，通过提示让 LLM 负责实体抽取、事实筛选和段落重排；在线检索时只选择性地调用 LLM 做语义过滤与答案生成，并用实体引导的个性化 PageRank 在图上遍历。作者报告在 HotpotQA 上 F1 80.7%、Recall@5 97.1%，在 2WikiMultiHopQA 上 F1 78.9%、Recall@5 98.1%，为当时最优，并强调提示设计对多跳问答检索准确性的影响。",
-    "date": "2025-11-03",
-    "published": "2025-11-03",
-    "updated": "2025-11-03",
-    "authors": [
-      "Tejas Sarnaik",
-      "Manan Shah",
-      "Ravi Hegde"
-    ],
-    "categories": [
-      "cs.CV"
-    ],
-    "url": "https://arxiv.org/abs/2511.01802",
-    "dblp": {
-      "url": "https://dblp.org/rec/conf/premi/SarnaikSH25",
-      "title": "PROPEX-RAG: Enhanced GraphRAG Using Prompt-Driven Prompt Execution",
-      "year": "2026",
-      "venue": "PReMI (2)",
-      "doi": "https://doi.org/10.1007/978-3-032-18477-1_21",
-      "authors": [
-        "Tejas Sarnaik",
-        "Manan Shah",
-        "Ravi S. Hegde"
-      ],
-      "arxiv_id": "2511.01802",
-      "first_seen": "2026-12-21"
-    },
-    "score": 18,
-    "hits": [
-      "graphrag",
       "knowledge graph",
-      "graph based retrieval",
       "rag"
     ],
-    "category": "提示驱动图检索",
+    "category": "时序图检索",
     "priority": "P1",
     "keywords": [
       "graphrag",
       "knowledge graph",
-      "graph based retrieval",
       "rag"
     ],
-    "quick_summary": "用提示设计来驱动实体抽取、事实筛选和段落重排，把符号知识图、PPR 遍历与选择性 LLM 调用组合起来。",
-    "short": "PROPEX-RAG",
-    "problem": "图检索中的提示设计如何影响实体抽取、事实筛选、段落重排和最终推理仍未被充分研究。",
-    "method": "把文本编码成符号知识图（实体—关系三元组），用提示驱动 LLM 做选择性语义过滤和答案生成，并用实体引导的 PPR 做可扩展图遍历。",
-    "contribution": "展示提示设计本身可以是 GraphRAG 的主要改进来源，而不只是更换图结构或检索器。",
-    "evidence": "HotpotQA 上 F1 80.7%、Recall@5 97.1%；2WikiMultiHopQA 上 F1 78.9%、Recall@5 98.1%，摘要称达到当时最优。",
-    "limitations": "基线可能不是最新的；提示依赖的 LLM 版本、成本与可迁移性，以及只在两个基准上的泛化需要核对。",
-    "reading_order": "先看三个阶段的提示怎么设计，再看选择性 LLM 调用与 PPR 的分工，最后核对两个数据集上的 F1 与 Recall@5。",
-    "reason": "GraphRAG 中提示设计对检索与推理的影响仍缺乏系统研究。PROPEX-RAG 是提示驱动的 GraphRAG 框架：把文本编码为实体—关系三元组组成符号知识图，通过提示让 LLM 负责实体抽取、事实筛选和段落重排；在线检索时只选择性地调用 LLM 做语义过滤与答案生成，并用实体引导的个性化 PageRank 在图上遍历。作者报告在 HotpotQA 上 F1 80.7%、Recall@5 97.1%，在 2WikiMultiHopQA 上 F1 78.9%、Recall@5 98.1%，为当时最优，并强调提示设计对多跳问答检索准确性的影响。"
+    "quick_summary": "现有 GraphRAG 大多忽略知识的时间演化；T-GRAG 建时间戳图、分解时序查询、做三层交互检索，并提出基于年报的 Time-LongQA 基准。",
+    "short": "T-GRAG",
+    "problem": "现有 GraphRAG 忽略知识的时间动态，导致时间歧义、时间不敏感检索和语义冗余。",
+    "method": "T-GRAG 五组件：时间戳演化图生成、时序查询分解、三层交互检索（沿时序子图逐步过滤细化）、源文本抽取降噪、LLM 生成；并提出 Time-LongQA 基准。",
+    "contribution": "把时间维度显式纳入图构建、查询分解和检索，让 GraphRAG 能回答演化的长文本知识问题，并给出年报时序推理基准。",
+    "evidence": "Time-LongQA 及扩展实验中，在时序约束下的检索准确率与回答相关性显著优于先前 RAG/GraphRAG 基线。",
+    "limitations": "时间戳图的构建成本与时效维护、时间标注质量，以及基准仅基于企业年报的泛化，需要核对。",
+    "reading_order": "先看时间戳图与查询分解，再看三层交互检索如何随时序子图收敛；最后检查 Time-LongQA 的构建和对比。",
+    "reason": "LLM 的内部知识会过时或不完整；GraphRAG 用结构化图和记忆多跳推理改善检索，但现有方法大多忽略知识随时间的演化，导致时间歧义、对时间不敏感的检索和语义冗余。T-GRAG 是动态的时序感知 RAG 框架：用 Temporal Knowledge Graph Generator 构建带时间戳、会演化的图；用 Temporal Query Decomposition 把复杂时序查询拆成子查询；用三层交互检索器在时序子图上逐步筛选细化；再配合 Source Text Extractor 降噪和 LLM Generator 生成在时间上准确的回答。作者还提出基于真实企业年报的 Time-LongQA 基准，报告在时序约束下的检索准确率和回答相关性上显著优于现有 RAG 与 GraphRAG 基线。"
   },
   {
-    "id": "2508.19855",
-    "title": "Youtu-GraphRAG: Vertically Unified Agents for Graph Retrieval-Augmented Complex Reasoning",
-    "abstract": "Graph retrieval-augmented generation (GraphRAG) has effectively enhanced large language models in complex reasoning by organizing fragmented knowledge into explicitly structured graphs. Prior efforts have been made to improve either graph construction or graph retrieval in isolation, yielding suboptimal performance, especially when domain shifts occur. In this paper, we propose a vertically unified agentic paradigm, Youtu-GraphRAG, to jointly connect the entire framework as an intricate integration. Specifically, (i) a seed graph schema is introduced to bound the automatic extraction agent with targeted entity types, relations and attribute types, also continuously expanded for scalability over unseen domains; (ii) To obtain higher-level knowledge upon the schema, we develop novel dually-perceived community detection, fusing structural topology with subgraph semantics for comprehensive knowledge organization. This naturally yields a hierarchical knowledge tree that supports both top-down filtering and bottom-up reasoning with community summaries; (iii) An agentic retriever is designed to interpret the same graph schema to transform complex queries into tractable and parallel sub-queries. It iteratively performs reflection for more advanced reasoning; (iv) To alleviate the knowledge leaking problem in pre-trained LLM, we propose a tailored anonymous dataset and a novel 'Anonymity Reversion' task that deeply measures the real performance of the GraphRAG frameworks. Extensive experiments across six challenging benchmarks demonstrate the robustness of Youtu-GraphRAG, remarkably moving the Pareto frontier with up to 90.71% saving of token costs and 16.62% higher accuracy over state-of-the-art baselines. The results indicate our adaptability, allowing seamless domain transfer with minimal intervention on schema.",
-    "summary": "GraphRAG 能通过显式图结构组织碎片化知识，但此前工作常孤立改进建图或检索，领域迁移下表现受限。Youtu-GraphRAG 是纵向统一的智能体范式：用 seed graph schema 限定自动抽取代理的实体、关系和属性类型，并在未见领域持续扩展；提出融合结构拓扑与子图语义的对偶感知社区发现，产生支持自顶向下过滤和自底向上推理的层次知识树；检索代理解读同一 schema，把复杂问题变成可处理、并行的子查询并迭代反思。作者还提出匿名数据集与 Anonymity Reversion 任务以缓解预训练 LLM 的知识泄露，在六个挑战性基准上报告比 SOTA 最多节省 90.71% token 成本、准确率高 16.62%，并支持最小干预的领域迁移。",
-    "date": "2025-08-27",
-    "published": "2025-08-27",
-    "updated": "2025-09-03",
+    "id": "2503.13804",
+    "title": "Empowering GraphRAG with Knowledge Filtering and Integration",
+    "abstract": "In recent years, large language models (LLMs) have revolutionized the field of natural language processing. However, they often suffer from knowledge gaps and hallucinations. Graph retrieval-augmented generation (GraphRAG) enhances LLM reasoning by integrating structured knowledge from external graphs. However, we identify two key challenges that plague GraphRAG:(1) Retrieving noisy and irrelevant information can degrade performance and (2)Excessive reliance on external knowledge suppresses the model's intrinsic reasoning. To address these issues, we propose GraphRAG-FI (Filtering and Integration), consisting of GraphRAG-Filtering and GraphRAG-Integration. GraphRAG-Filtering employs a two-stage filtering mechanism to refine retrieved information. GraphRAG-Integration employs a logits-based selection strategy to balance external knowledge from GraphRAG with the LLM's intrinsic reasoning,reducing over-reliance on retrievals. Experiments on knowledge graph QA tasks demonstrate that GraphRAG-FI significantly improves reasoning performance across multiple backbone models, establishing a more reliable and effective GraphRAG framework.",
+    "summary": "GraphRAG 通过外部图的结构化知识增强 LLM 推理，但有两个挑战：检索到噪声和无关信息会拉低性能；对外部知识的过度依赖又会压制模型的固有推理能力。论文提出 GraphRAG-FI，包含 GraphRAG-Filtering 和 GraphRAG-Integration：Filtering 用两阶段过滤机制提纯检索信息；Integration 用基于 logits 的选择策略，在 GraphRAG 外部知识与 LLM 自身推理之间做平衡，减少对检索的过度依赖。作者在知识图谱问答任务上报告多个骨干模型均有显著推理提升。",
+    "date": "2025-03-18",
+    "published": "2025-03-18",
+    "updated": "2025-03-18",
     "authors": [
-      "Junnan Dong",
-      "Siyu An",
-      "Yifei Yu",
-      "Qian-Wen Zhang",
-      "Linhao Luo",
-      "Xiao Huang",
-      "Yunsheng Wu",
-      "Di Yin",
-      "Xing Sun"
-    ],
-    "categories": [
-      "cs.IR"
-    ],
-    "url": "https://arxiv.org/abs/2508.19855",
-    "dblp": {
-      "url": "https://dblp.org/rec/conf/iclr/DongAYZLHYWS26",
-      "title": "Youtu-GraphRAG: Vertically Unified Agents for Graph Retrieval-Augmented Complex Reasoning",
-      "year": "2026",
-      "venue": "ICLR",
-      "authors": [
-        "Junnan Dong",
-        "Siyu An",
-        "Yifei Yu",
-        "Qian-Wen Zhang",
-        "Linhao Luo",
-        "Xiao Huang",
-        "Di Yin",
-        "Yunsheng Wu",
-        "Xing Sun"
-      ],
-      "arxiv_id": "2508.19855",
-      "first_seen": "2026-12-21"
-    },
-    "score": 12,
-    "hits": [
-      "graphrag",
-      "reasoning graph"
-    ],
-    "category": "统一智能体 GraphRAG",
-    "priority": "P1",
-    "keywords": [
-      "graphrag",
-      "reasoning graph"
-    ],
-    "quick_summary": "用同一套 seed schema 贯穿建图、社区组织和检索：抽取代理受约束并可扩展，社区发现融合拓扑与语义，检索代理把复杂问题拆成并行子查询。",
-    "short": "Youtu-GraphRAG",
-    "problem": "此前 GraphRAG 分别优化建图或检索，未把两者连成整体，领域迁移时性能不佳；预训练 LLM 的记忆也会泄露真实答案。",
-    "method": "seed graph schema 约束并持续扩展抽取代理；融合拓扑与子图语义的社区发现得到层次知识树；检索代理把复杂问题转为并行子查询并迭代反思；匿名数据集与 Anonymity Reversion 任务。",
-    "contribution": "用统一 schema 贯穿建图、社区组织与查询分解，并给出测量真实 GraphRAG 性能的匿名化评测。",
-    "evidence": "六个挑战性基准上报告最多节省 90.71% token 成本、准确率高 16.62%；支持以最小 schema 干预进行领域迁移。",
-    "limitations": "结果来自作者设置的六个基准；匿名化评测是否完全排除泄漏、schema 扩展成本和大规模开放域部署仍需检查。",
-    "reading_order": "先看 seed schema 和社区发现怎么衔接，再看检索代理的并行子查询；最后核对六个基准、token 成本与匿名评测。",
-    "reason": "GraphRAG 能通过显式图结构组织碎片化知识，但此前工作常孤立改进建图或检索，领域迁移下表现受限。Youtu-GraphRAG 是纵向统一的智能体范式：用 seed graph schema 限定自动抽取代理的实体、关系和属性类型，并在未见领域持续扩展；提出融合结构拓扑与子图语义的对偶感知社区发现，产生支持自顶向下过滤和自底向上推理的层次知识树；检索代理解读同一 schema，把复杂问题变成可处理、并行的子查询并迭代反思。作者还提出匿名数据集与 Anonymity Reversion 任务以缓解预训练 LLM 的知识泄露，在六个挑战性基准上报告比 SOTA 最多节省 90.71% token 成本、准确率高 16.62%，并支持最小干预的领域迁移。"
-  },
-  {
-    "id": "2507.23581",
-    "title": "GraphRAG-R1: Graph Retrieval-Augmented Generation with Process-Constrained Reinforcement Learning",
-    "abstract": "Graph Retrieval-Augmented Generation (GraphRAG) has shown great effectiveness in enhancing the reasoning abilities of LLMs by leveraging graph structures for knowledge representation and modeling complex real-world relationships. However, existing GraphRAG methods still face significant bottlenecks when handling complex problems that require multi-hop reasoning, as their query and retrieval phases are largely based on pre-defined heuristics and do not fully utilize the reasoning potentials of LLMs. To address this problem, we propose GraphRAG-R1, an adaptive GraphRAG framework by training LLMs with process-constrained outcome-based reinforcement learning (RL) to enhance the multi-hop reasoning ability. Our method can decompose complex problems, autonomously invoke retrieval tools to acquire necessary information, and perform effective reasoning. Specifically, we utilize a modified version of Group Relative Policy Optimization (GRPO) that supports rollout-with-thinking capability. Next, we design two process-constrained reward functions. To handle the shallow retrieval problem, we design a Progressive Retrieval Attenuation (PRA) reward to encourage essential retrievals. Then, to handle the over-thinking problem, we design Cost-Aware F1 (CAF) reward to balance the model performance with computational costs. We further design a phase-dependent training strategy, containing three training stages corresponding to cold start and these two rewards. Lastly, our method adopts a hybrid graph-textual retrieval to improve the reasoning capacity. Extensive experimental results demonstrate that GraphRAG-R1 boosts LLM capabilities in solving complex reasoning problems compared to state-of-the-art GraphRAG methods on both in-domain and out-of-domain datasets. Furthermore, our framework can be flexibly integrated with various existing retrieval methods, consistently delivering performance improvements.",
-    "summary": "现有 GraphRAG 的查询与检索多基于预定义启发式，没有充分利用 LLM 的推理潜力，面对多跳问题存在瓶颈。GraphRAG-R1 用过程约束的结果型强化学习训练 LLM 做自适应 GraphRAG：分解复杂问题、自主调用检索工具获取信息并推理；采用支持 rollout-with-thinking 的改进 GRPO，设计两个过程约束奖励——渐进检索衰减（PRA）鼓励必要的检索以缓解浅层检索，代价感知 F1（CAF）平衡性能与计算成本以缓解过度思考——并用分阶段训练策略（冷启动与两奖励对应三阶段）和图文混合检索。作者在域内与域外数据集上报告优于 SOTA GraphRAG 方法，可灵活集成多种现有检索方法。",
-    "date": "2025-07-31",
-    "published": "2025-07-31",
-    "updated": "2026-01-27",
-    "authors": [
-      "Chuanyue Yu",
-      "Kuo Zhao",
-      "Yuhan Li",
-      "Heng Chang",
-      "Mingjian Feng",
-      "Xiangzhe Jiang",
-      "Yufei Sun",
-      "Jia Li",
-      "Yuzhi Zhang",
-      "Jianxin Li",
-      "Ziwei Zhang"
-    ],
-    "categories": [
-      "cs.LG"
-    ],
-    "url": "https://arxiv.org/abs/2507.23581",
-    "dblp": {
-      "url": "https://dblp.org/rec/conf/www/YuZLCFJSLZSLZ26",
-      "title": "GraphRAG-R1: Graph Retrieval-Augmented Generation with Process-Constrained Reinforcement Learning",
-      "year": "2026",
-      "venue": "WWW",
-      "doi": "https://doi.org/10.1145/3774904.3792589",
-      "authors": [
-        "Chuanyue Yu",
-        "Kuo Zhao",
-        "Yuhan Li",
-        "Heng Chang",
-        "Mingjian Feng",
-        "Xiangzhe Jiang",
-        "Yufei Sun",
-        "Jia Li",
-        "Yuzhi Zhang",
-        "Qingyun Sun",
-        "Jianxin Li",
-        "Ziwei Zhang"
-      ],
-      "arxiv_id": "2507.23581",
-      "first_seen": "2026-12-21"
-    },
-    "score": 9,
-    "hits": [
-      "graphrag"
-    ],
-    "category": "强化学习图检索",
-    "priority": "P1",
-    "keywords": [
-      "graphrag"
-    ],
-    "quick_summary": "用过程约束的结果奖励训练 LLM 自己拆问题、调检索工具并推理，既缓解浅层检索，也约束过度思考。",
-    "short": "GraphRAG-R1",
-    "problem": "现有 GraphRAG 的查询和检索阶段主要依靠预定义启发式，未充分发挥 LLM 推理潜力，多跳复杂问题上存在瓶颈，且易浅层检索或过度思考。",
-    "method": "用支持 rollout-with-thinking 的改进 GRPO 训练 LLM 分解问题、自动调用检索工具并推理；引入 Progressive Retrieval Attenuation（PRA）奖励鼓励必要检索、Cost-Aware F1（CAF）奖励控制成本；三阶段训练策略与图文混合检索。",
-    "contribution": "把过程约束奖励用于 GraphRAG 的自适应检索训练，分别针对浅层检索和过度思考两个瓶颈，并给出可集成不同检索器的框架。",
-    "evidence": "在域内和域外数据集上报告优于 SOTA GraphRAG，且与多种现有检索方法集成时持续改善；摘要未列具体数值。",
-    "limitations": "需要大规模 RL 训练和 rollout 成本；过程奖励的权重、训练稳定性和跨任务泛化仍需核对。",
-    "reading_order": "先看 PRA 与 CAF 各自惩罚什么，再看三阶段训练和图文混合检索，最后检查域内、域外结果与集成实验。",
-    "reason": "现有 GraphRAG 的查询与检索多基于预定义启发式，没有充分利用 LLM 的推理潜力，面对多跳问题存在瓶颈。GraphRAG-R1 用过程约束的结果型强化学习训练 LLM 做自适应 GraphRAG：分解复杂问题、自主调用检索工具获取信息并推理；采用支持 rollout-with-thinking 的改进 GRPO，设计两个过程约束奖励——渐进检索衰减（PRA）鼓励必要的检索以缓解浅层检索，代价感知 F1（CAF）平衡性能与计算成本以缓解过度思考——并用分阶段训练策略（冷启动与两奖励对应三阶段）和图文混合检索。作者在域内与域外数据集上报告优于 SOTA GraphRAG 方法，可灵活集成多种现有检索方法。"
-  },
-  {
-    "id": "2612.40937",
-    "title": "Aircraft Conceptual Design Chat (ACDC): An Agentic GraphRAG Framework Bridging Requirements and Design",
-    "abstract": "Aircraft conceptual design requires deriving a consistent set of design variables from partly qualitative stakeholder requirements. Existing sizing and multidisciplinary design frameworks generally assume that this derivation is complete, leaving the process insufficiently structured and difficult to trace. This study presents a large language model (LLM) multi-agent framework employing the house of quality (HoQ) to explicitly assess requirement-to-design relationships and prioritize design decisions. The framework integrates an aircraft reference library and engineering knowledge retrieved from a knowledge graph (KG) to sequentially determine quantitative design variables. An anonymized leave-one-out cross-validation protocol with aircraft-family exclusion is adopted to mitigate information leakage without requiring control over LLM pretraining. Evaluations cover in-distribution (ID) business jets, commercial and military transports, and out-of-distribution (OOD) unmanned aircraft. Under ID conditions, the framework achieves a median prediction error of 9.6%, outperforming Raymer based methods and remaining competitive with the data driven method. Under OOD conditions, the framework achieves a median prediction error of 43%, compared with 102% for the data driven method. Its relative advantages become more apparent when suitable reference aircraft are scarce or underlying design relationships differ. Ablation studies highlight the complementary roles of individual components, with the HoQ supporting prediction completeness and KG retrieval enhancing engineering design reasoning. Evaluations using commercial LLMs demonstrate applicability across different models. The framework establishes a systematic, traceable, and repeatable design procedure for translating stakeholder requirements into aircraft design specifications with reduced reliance on manual engineering effort.",
-    "summary": "飞机概念设计需要从部分定性的利益相关者需求推导出一致的量化设计变量，而现有尺寸确定与多学科设计框架通常假设这一步已经完成，过程不够结构化且难以追溯。论文提出基于 LLM 的多智能体框架，用质量屋（House of Quality）显式评估需求到设计的关系并给设计决策排序；框架整合飞机参考库和从知识图谱检索的工程知识，顺序确定量化设计变量，并采用匿名留一交叉验证加飞机家族排除来缓解信息泄露。评测覆盖分布内公务机、商用与军用运输机和分布外无人机：分布内条件下中位预测误差 9.6%，优于 Raymer 类方法并与数据驱动方法有竞争力；分布外条件下为 43%，数据驱动方法为 102%。消融显示质量屋支撑预测完整性、知识图谱检索增强设计推理。",
-    "date": "2026-12-24",
-    "published": "2026-12-24",
-    "updated": "2026-12-24",
-    "authors": [
-      "Jinsu Ra",
-      "Sunwoong Yang",
-      "Namwoo Kang"
+      "Kai Guo",
+      "Harry Shomer",
+      "Shenglai Zeng",
+      "Haoyu Han",
+      "Yu Wang",
+      "Jiliang Tang"
     ],
     "categories": [
       "cs.AI"
     ],
-    "url": "https://arxiv.org/abs/2612.40937",
+    "url": "https://arxiv.org/abs/2503.13804",
+    "dblp": {
+      "url": "https://dblp.org/rec/conf/emnlp/GuoSZHWT25",
+      "title": "Empowering GraphRAG with Knowledge Filtering and Integration",
+      "year": "2025",
+      "venue": "EMNLP",
+      "doi": "https://doi.org/10.18653/V1/2025.EMNLP-MAIN.1293",
+      "authors": [
+        "Kai Guo",
+        "Harry Shomer",
+        "Shenglai Zeng",
+        "Haoyu Han",
+        "Yu Wang",
+        "Jiliang Tang"
+      ],
+      "arxiv_id": "2503.13804",
+      "first_seen": "2026-12-21"
+    },
     "score": 13,
     "hits": [
       "graphrag",
       "knowledge graph"
     ],
-    "category": "工程设计应用",
-    "priority": "P2",
+    "category": "知识过滤与整合",
+    "priority": "P1",
     "keywords": [
       "graphrag",
       "knowledge graph"
     ],
-    "quick_summary": "用质量屋显式评估需求—设计关系，再由多智能体结合知识图谱检索，把部分定性的利益相关者需求逐步转成飞机初步设计变量。",
-    "short": "ACDC",
-    "problem": "飞机概念设计要从定性的利益相关者需求得到一致的量化设计变量，但现有框架多假设推导已完成，过程缺乏结构化和可追溯性。",
-    "method": "LLM 多智能体框架：用 HoQ 显式评估需求—设计关系并排优先级，整合飞机参考库与知识图谱检索的工程知识，顺序确定量化设计变量；匿名留一交叉验证并排除同族飞机以防信息泄露。",
-    "contribution": "把 agentic GraphRAG 与质量屋结合，为需求到飞机设计规格的转换提供系统化、可追溯、可重复的流程。",
-    "evidence": "分布内公务机/运输机中位预测误差 9.6%，优于 Raymer 类方法；分布外无人机 43%，数据驱动方法 102%；消融显示 HoQ 提升预测完整性、KG 检索增强设计推理；商业 LLM 上也可用。",
-    "limitations": "评测基于飞机参考库与特定设计流程；知识图谱覆盖、领域专家验证与工业级设计约束的迁移仍需核对。",
-    "reading_order": "先看需求—设计质量屋与多智能体流程，再看 KG 工程知识如何进入设计变量推导，最后对照分布内、分布外误差和消融。",
-    "reason": "飞机概念设计需要从部分定性的利益相关者需求推导出一致的量化设计变量，而现有尺寸确定与多学科设计框架通常假设这一步已经完成，过程不够结构化且难以追溯。论文提出基于 LLM 的多智能体框架，用质量屋（House of Quality）显式评估需求到设计的关系并给设计决策排序；框架整合飞机参考库和从知识图谱检索的工程知识，顺序确定量化设计变量，并采用匿名留一交叉验证加飞机家族排除来缓解信息泄露。评测覆盖分布内公务机、商用与军用运输机和分布外无人机：分布内条件下中位预测误差 9.6%，优于 Raymer 类方法并与数据驱动方法有竞争力；分布外条件下为 43%，数据驱动方法为 102%。消融显示质量屋支撑预测完整性、知识图谱检索增强设计推理。"
+    "quick_summary": "针对检索噪声与过度依赖外部知识两个问题，两阶段过滤检索信息，再用基于 logits 的选择来平衡图谱知识和模型自身推理。",
+    "short": "GraphRAG-FI",
+    "problem": "GraphRAG 会检索到噪声和无关信息，而过度依赖外部知识又会压制 LLM 的固有推理能力。",
+    "method": "GraphRAG-Filtering 用两阶段机制过滤检索内容；GraphRAG-Integration 用基于 logits 的选择策略平衡外部图谱知识与模型自身推理。",
+    "contribution": "同时从“少拿噪声”和“别全信检索”两侧改进 GraphRAG，并给出可插到不同 LLM 骨干的过滤-整合框架。",
+    "evidence": "知识图谱问答任务上，多个骨干模型的推理表现显著提升。",
+    "limitations": "摘要未给具体数据集、骨干和增益数值；两阶段过滤的阈值与代价、logits 选择在不同解码策略下的稳定性需要核对。",
+    "reading_order": "先看检索过滤的两阶段设计，再看 logits 整合如何控制对检索的依赖；最后检查多骨干结果和消融。",
+    "reason": "GraphRAG 通过外部图的结构化知识增强 LLM 推理，但有两个挑战：检索到噪声和无关信息会拉低性能；对外部知识的过度依赖又会压制模型的固有推理能力。论文提出 GraphRAG-FI，包含 GraphRAG-Filtering 和 GraphRAG-Integration：Filtering 用两阶段过滤机制提纯检索信息；Integration 用基于 logits 的选择策略，在 GraphRAG 外部知识与 LLM 自身推理之间做平衡，减少对检索的过度依赖。作者在知识图谱问答任务上报告多个骨干模型均有显著推理提升。"
   },
   {
-    "id": "2612.40121",
-    "title": "GraphRAG Without a Graph Database: Dual-Index Triplet Retrieval on a Standard Search Engine",
-    "abstract": "Production RAG teams that already operate a text-search engine are reluctant to add a graph database just to get GraphRAG-style gains. We ask whether LLM-extracted (S,R,O) triplets can instead be stored as a second index in the same standard text-search engine and retrieved by the same hybrid pipeline (BM25 + dense + reranker) used for text, with no graph store or traversal algorithm. In an offline feasibility study on a fixed snapshot of a real 26K-document Korean customer-support corpus (not deployed to live traffic), the deciding variable is the delivery form: inlining the identical verbalized triplets into document bodies lowers retrieval below the text-only baseline, while indexing them separately raises recall@10 by +9.1pp on a 762-query gold set. Under the token-matched control the second index gains on four of five corpora and loses on ESCI (-0.69pp); we do not yet know what determines the size of the gain. On the industrial corpus, answer accuracy rises +4.6pp on average over four GPT-5.1 runs (+2.4 to +7.1pp, every run positive), at +0.3-0.9% retrieval latency; six open-weights runs average +3.9pp (sign test p=0.13), so the direction is consistent but the size is uncertain. On MultiHop-RAG, against HippoRAG2 with the same answer LLM and the same reranker, the dual index leads end-to-end by +1.82pp and +4.83pp with two answer LLMs; on HotpotQA there is no end-to-end gain, as retrieval is already near-saturated.",
-    "summary": "生产 RAG 团队已有文本搜索引擎，常不愿仅为了 GraphRAG 式收益再加一个图数据库。论文在真实 26K 文档的韩语客服语料固定快照上做离线可行性研究：把 LLM 抽取的 (S,R,O) 三元组作为同一标准文本搜索引擎里的第二索引，与文本用同一混合管线（BM25 + 稠密 + 重排）检索，不用图存储或遍历算法。关键是交付形式：把三元组原样内联进文档会低于纯文本基线；单独建第二索引则在 762 条查询的金标集上把 recall@10 提高 9.1 个百分点。token 匹配对照的第二次索引在五个语料中四个有增益、在 ESCI 上损失 0.69 点；工业语料四次 GPT-5.1 运行答案准确率平均高 4.6 点，检索延迟仅增加 0.3–0.9%；MultiHop-RAG 上相对同回答 LLM 同重排器的 HippoRAG2 端到端高 1.82 和 4.83 点，HotpotQA 上无端到端增益。",
-    "date": "2026-12-24",
-    "published": "2026-12-24",
-    "updated": "2026-12-24",
+    "id": "2501.15378",
+    "title": "How to Mitigate Information Loss in Knowledge Graphs for GraphRAG: Leveraging Triple Context Restoration and Query-Driven Feedback",
+    "abstract": "Knowledge Graph (KG)-augmented Large Language Models (LLMs) have recently propelled significant advances in complex reasoning tasks, thanks to their broad domain knowledge and contextual awareness. Unfortunately, current methods often assume KGs to be complete, which is impractical given the inherent limitations of KG construction and the potential loss of contextual cues when converting unstructured text into entity-relation triples. In response, this paper proposes the Triple Context Restoration and Query-driven Feedback (TCR-QF) framework, which reconstructs the textual context underlying each triple to mitigate information loss, while dynamically refining the KG structure by iteratively incorporating query-relevant missing knowledge. Experiments on five benchmark question-answering datasets substantiate the effectiveness of TCR-QF in KG and LLM integration, where itachieves a 29.1% improvement in Exact Match and a 15.5% improvement in F1 over its state-of-the-art GraphRAG competitors.",
+    "summary": "知识图谱增强的 LLM 在复杂推理上进展显著，但现有方法常假设 KG 是完整的；实际构图有局限，非结构化文本转成实体—关系三元组时也可能丢失上下文线索。论文提出 Triple Context Restoration and Query-driven Feedback (TCR-QF) 框架：重建每条三元组背后的文本语境以缓解信息损失，同时通过迭代纳入与查询相关的缺失知识，动态精炼 KG 结构。作者在五个问答基准上报告，相比 SOTA GraphRAG 竞品，精确匹配提高 29.1%，F1 提高 15.5%。",
+    "date": "2025-01-26",
+    "published": "2025-01-26",
+    "updated": "2025-06-09",
     "authors": [
-      "Yeongji Noh",
-      "Mintae Kim",
-      "Youngsub Han",
-      "Byoung-Ki Jeon",
-      "Sangyeob Lee"
+      "Manzong Huang",
+      "Chenyang Bu",
+      "Yi He",
+      "Xindong Wu"
+    ],
+    "categories": [
+      "cs.AI",
+      "cs.IR"
+    ],
+    "url": "https://arxiv.org/abs/2501.15378",
+    "dblp": {
+      "url": "https://dblp.org/rec/conf/ijcai/HuangB0025",
+      "title": "How to Mitigate Information Loss in Knowledge Graphs for GraphRAG: Leveraging Triple Context Restoration and Query-Driven Feedback",
+      "year": "2025",
+      "venue": "IJCAI",
+      "doi": "https://doi.org/10.24963/IJCAI.2025/901",
+      "authors": [
+        "Manzong Huang",
+        "Chenyang Bu",
+        "Yi He",
+        "Xindong Wu"
+      ],
+      "arxiv_id": "2501.15378",
+      "first_seen": "2026-12-21"
+    },
+    "score": 13,
+    "hits": [
+      "graphrag",
+      "knowledge graph"
+    ],
+    "category": "三元组上下文恢复",
+    "priority": "P1",
+    "keywords": [
+      "graphrag",
+      "knowledge graph"
+    ],
+    "quick_summary": "把非结构化文本转成三元组会丢上下文、假设 KG 完整也不现实；TCR-QF 恢复每条三元组背后的文本语境，并用查询驱动反馈迭代补上相关缺失知识。",
+    "short": "TCR-QF",
+    "problem": "现有 GraphRAG 方法常假设知识图谱完整，但构图本身不完整，且把非结构化文本转成三元组会丢失语境信息。",
+    "method": "TCR-QF 恢复每条三元组背后的文本上下文，并用查询驱动反馈迭代引入与查询相关的缺失知识来动态修正 KG 结构。",
+    "contribution": "同时处理“三元组丢语境”和“图谱不完整”两个信息损失来源，让 KG 与 LLM 的整合更可靠。",
+    "evidence": "五个问答基准上，相对 SOTA GraphRAG 竞品，Exact Match 提高 29.1%、F1 提高 15.5%。",
+    "limitations": "查询驱动的补边会增加构图与更新开销；五个基准之外、不同构图器和长文本语境下的效果与可迁移性需要核对。",
+    "reading_order": "先看三元组语境如何恢复，再看查询驱动反馈怎样补缺失知识；最后核对五个基准上 EM/F1 的提升。",
+    "reason": "知识图谱增强的 LLM 在复杂推理上进展显著，但现有方法常假设 KG 是完整的；实际构图有局限，非结构化文本转成实体—关系三元组时也可能丢失上下文线索。论文提出 Triple Context Restoration and Query-driven Feedback (TCR-QF) 框架：重建每条三元组背后的文本语境以缓解信息损失，同时通过迭代纳入与查询相关的缺失知识，动态精炼 KG 结构。作者在五个问答基准上报告，相比 SOTA GraphRAG 竞品，精确匹配提高 29.1%，F1 提高 15.5%。"
+  },
+  {
+    "id": "2506.13782",
+    "title": "XGraphRAG: Interactive Visual Analysis for Graph-based Retrieval-Augmented Generation",
+    "abstract": "Graph-based Retrieval-Augmented Generation (RAG) has shown great capability in enhancing Large Language Model (LLM)'s answer with an external knowledge base. Compared to traditional RAG, it introduces a graph as an intermediate representation to capture better structured relational knowledge in the corpus, elevating the precision and comprehensiveness of generation results. However, developers usually face challenges in analyzing the effectiveness of GraphRAG on their dataset due to GraphRAG's complex information processing pipeline and the overwhelming amount of LLM invocations involved during graph construction and query, which limits GraphRAG interpretability and accessibility. This research proposes a visual analysis framework that helps RAG developers identify critical recalls of GraphRAG and trace these recalls through the GraphRAG pipeline. Based on this framework, we develop XGraphRAG, a prototype system incorporating a set of interactive visualizations to facilitate users' analysis process, boosting failure cases collection and improvement opportunities identification. Our evaluation demonstrates the effectiveness and usability of our approach. Our work is open-sourced and available at https://github.com/Gk0Wk/XGraphRAG.",
+    "summary": "GraphRAG 用图作为中间表示，能更好捕捉语料中的结构化关系，提升生成精度与全面性；但它的处理流程复杂，构图和查询时的大量 LLM 调用让开发者难以分析其在自家数据上的有效性，限制了可解释性和可用性。论文提出可视分析框架，帮助 RAG 开发者找出 GraphRAG 的关键召回，并沿 GraphRAG 管线追踪这些召回；实现了带一组交互式可视化的原型系统 XGraphRAG，辅助失败案例收集和改进机会识别。作者报告了有效性与可用性的评测，系统已开源。",
+    "date": "2025-06-10",
+    "published": "2025-06-10",
+    "updated": "2025-06-10",
+    "authors": [
+      "Ke Wang",
+      "Bo Pan",
+      "Yingchaojie Feng",
+      "Yuwei Wu",
+      "Jieyi Chen",
+      "Minfeng Zhu",
+      "Wei Chen"
+    ],
+    "categories": [
+      "cs.IR",
+      "cs.AI"
+    ],
+    "url": "https://arxiv.org/abs/2506.13782",
+    "dblp": {
+      "url": "https://dblp.org/rec/conf/pacificvis/WangPFWC0025",
+      "title": "XGraphRAG: Interactive Visual Analysis for Graph-based Retrieval-Augmented Generation",
+      "year": "2025",
+      "venue": "PacificVis",
+      "doi": "https://doi.org/10.1109/PACIFICVIS64226.2025.00005",
+      "authors": [
+        "Ke Wang",
+        "Bo Pan",
+        "Yingchaojie Feng",
+        "Yuwei Wu",
+        "Jieyi Chen",
+        "Minfeng Zhu",
+        "Wei Chen"
+      ],
+      "arxiv_id": "2506.13782",
+      "first_seen": "2026-12-21"
+    },
+    "score": 15,
+    "hits": [
+      "graphrag",
+      "graph-based retrieval",
+      "rag"
+    ],
+    "category": "可解释可视化",
+    "priority": "P2",
+    "keywords": [
+      "graphrag",
+      "graph-based retrieval",
+      "rag"
+    ],
+    "quick_summary": "GraphRAG 管线复杂、LLM 调用多，开发者难判断它为什么成功或失败；XGraphRAG 用交互式可视分析追踪关键召回如何穿过管线。",
+    "short": "XGraphRAG",
+    "problem": "GraphRAG 管线复杂、构图和查询时 LLM 调用极多，开发者难以判断它在自己数据集上的效果和失败原因。",
+    "method": "提出可视分析框架并实现 XGraphRAG 原型：识别 GraphRAG 的关键召回，并用交互式可视化沿管线追踪这些召回，支持失败案例收集。",
+    "contribution": "把 GraphRAG 从黑盒流程变成可沿召回路径检查的白盒分析工具，面向 RAG 开发者。",
+    "evidence": "作者做了有效性、可用性评估；系统已开源。摘要未列具体用户研究规模与定量指标。",
+    "limitations": "可视化分析依赖开发者手工探索，难以自动化；大规模图和多模型迭代时的性能与可扩展性需核对。",
+    "reading_order": "先看它如何定义“关键召回”并沿管线追踪，再看交互视图；最后看验证方式与开源系统。",
+    "reason": "GraphRAG 用图作为中间表示，能更好捕捉语料中的结构化关系，提升生成精度与全面性；但它的处理流程复杂，构图和查询时的大量 LLM 调用让开发者难以分析其在自家数据上的有效性，限制了可解释性和可用性。论文提出可视分析框架，帮助 RAG 开发者找出 GraphRAG 的关键召回，并沿 GraphRAG 管线追踪这些召回；实现了带一组交互式可视化的原型系统 XGraphRAG，辅助失败案例收集和改进机会识别。作者报告了有效性与可用性的评测，系统已开源。"
+  },
+  {
+    "id": "2501.16382",
+    "title": "GraPPI: A Retrieve-Divide-Solve GraphRAG Framework for Large-scale Protein-protein Interaction Exploration",
+    "abstract": "Drug discovery (DD) has tremendously contributed to maintaining and improving public health. Hypothesizing that inhibiting protein misfolding can slow disease progression, researchers focus on target identification (Target ID) to find protein structures for drug binding. While Large Language Models (LLMs) and Retrieval-Augmented Generation (RAG) frameworks have accelerated drug discovery, integrating models into cohesive workflows remains challenging. We conducted a user study with drug discovery researchers to identify the applicability of LLMs and RAGs in Target ID. We identified two main findings: 1) an LLM should provide multiple Protein-Protein Interactions (PPIs) based on an initial protein and protein candidates that have a therapeutic impact; 2) the model must provide the PPI and relevant explanations for better understanding. Based on these observations, we identified three limitations in previous approaches for Target ID: 1) semantic ambiguity, 2) lack of explainability, and 3) short retrieval units. To address these issues, we propose GraPPI, a large-scale knowledge graph (KG)-based retrieve-divide-solve agent pipeline RAG framework to support large-scale PPI signaling pathway exploration in understanding therapeutic impacts by decomposing the analysis of entire PPI pathways into sub-tasks focused on the analysis of PPI edges.",
+    "summary": "药物发现中的靶点识别需要找到适合药物结合的蛋白质结构；作者先对药物发现研究者做用户研究，得到两点：LLM 应基于初始蛋白给出多个蛋白—蛋白相互作用（PPI）及有治疗影响的候选蛋白，且需提供 PPI 与解释。他们据此总结现有靶点识别方法的三点不足：语义歧义、缺可解释性、检索单元过短。GraPPI 是基于大规模知识图谱的 retrieve-divide-solve 智能体管线式 RAG 框架，把整条 PPI 信号通路分析拆成聚焦 PPI 边的子任务，以支持大规模 PPI 通路探索和理解治疗影响。",
+    "date": "2025-01-24",
+    "published": "2025-01-24",
+    "updated": "2025-01-24",
+    "authors": [
+      "Ziwen Li",
+      "Xiang 'Anthony' Chen",
+      "Youngseung Jeon"
+    ],
+    "categories": [
+      "q-bio.QM",
+      "cs.AI",
+      "cs.LG"
+    ],
+    "url": "https://arxiv.org/abs/2501.16382",
+    "dblp": {
+      "url": "https://dblp.org/rec/conf/naacl/LiCJ25",
+      "title": "GraPPI: A Retrieve-Divide-Solve GraphRAG Framework for Large-scale Protein-protein Interaction Exploration",
+      "year": "2025",
+      "venue": "NAACL (Findings)",
+      "doi": "https://doi.org/10.18653/V1/2025.FINDINGS-NAACL.201",
+      "authors": [
+        "Ziwen Li",
+        "Xiang Chen",
+        "Youngseung Jeon"
+      ],
+      "arxiv_id": "2501.16382",
+      "first_seen": "2026-12-21"
+    },
+    "score": 14,
+    "hits": [
+      "graphrag",
+      "knowledge graph",
+      "rag"
+    ],
+    "category": "生物医学应用",
+    "priority": "P2",
+    "keywords": [
+      "graphrag",
+      "knowledge graph",
+      "rag"
+    ],
+    "quick_summary": "药物发现研究者需要多条蛋白相互作用和解释；GraPPI 用大规模知识图谱，把整条 PPI 通路的分析拆成逐条边的 retrieve-divide-solve 子任务。",
+    "short": "GraPPI",
+    "problem": "靶点识别中整条 PPI 通路规模大，现有方法有语义歧义、缺可解释性和检索单元过短的问题；用户研究也显示需要多条 PPI 和解释。",
+    "method": "GraPPI 基于大规模知识图谱，用 retrieve-divide-solve 的智能体管线 RAG，把整条 PPI 通路分析拆成以 PPI 边为中心的子任务。",
+    "contribution": "把用户研究发现的靶点识别需求（多 PPI、带解释）转成一个可扩展的大规模 PPI 探索框架。",
+    "evidence": "作者做了药物发现研究者用户研究并提出系统；摘要未列定量评测指标。",
+    "limitations": "摘要未报告量化效果；知识图谱覆盖、专家可用性验证与真实药物发现流程中的评价仍需核对。",
+    "reading_order": "先看用户研究结论与三条不足，再看 retrieve-divide-solve 如何分解 PPI 通路；最后看案例与评测。",
+    "reason": "药物发现中的靶点识别需要找到适合药物结合的蛋白质结构；作者先对药物发现研究者做用户研究，得到两点：LLM 应基于初始蛋白给出多个蛋白—蛋白相互作用（PPI）及有治疗影响的候选蛋白，且需提供 PPI 与解释。他们据此总结现有靶点识别方法的三点不足：语义歧义、缺可解释性、检索单元过短。GraPPI 是基于大规模知识图谱的 retrieve-divide-solve 智能体管线式 RAG 框架，把整条 PPI 信号通路分析拆成聚焦 PPI 边的子任务，以支持大规模 PPI 通路探索和理解治疗影响。"
+  },
+  {
+    "id": "2612.36692",
+    "title": "Title Anchors Help, Tested Co-occurrence Edges Do Not: A Component Analysis of LLM-Free Entity Graphs on Wikipedia Multi-Hop Benchmarks",
+    "abstract": "Graph-based retrieval for multi-hop question answering often builds entity graphs with large language models (LLMs). We ask which components of an LLM-free passage-entity graph, built from named-entity mentions and walked with personalized PageRank from dense seeds, improve retrieval. We tested topic-conditioned co-occurrence nulls for edge selection in simplified all-null synthetic corpora at a nominal false-discovery rate (FDR) of 0.10. After tuning on 3,000 previously evaluated questions, we fixed the configuration, recorded its cryptographic hash and ran it once on 3,000 new questions from the 2WikiMultiHopQA, HotpotQA and MuSiQue development splits. A transfer test used MultiHop-RAG news, whose passages are not titled by entities. The nulls failed to control the FDR when plugged in (0.33), when the number of topics was misspecified (0.18-0.22) and when documents were duplicated (0.95). The walk raised macro Recall@5 from 70.3 to 80.4 (+10.08 points, 95% CI [9.23, 10.92]), with gains on every dataset; a dense-BM25 hybrid and LinearRAG, run afterwards, both trailed it. Title anchoring, which links an entity mention to the passage titled by that entity, added 4.27 points, whereas entity-entity edges changed Recall@5 by a negligible -0.16 points. With a 7B open reader, exact match rose from 34.2 to 40.6. On news, the walk changed Recall@5 by -3.32 points and BM25 was strongest. LLM-free entity walks help on entity-titled corpora, through both the walk and title anchors, but are not a general addition to dense retrieval.",
+    "summary": "多跳 QA 的图式检索常借助 LLM 构建实体图；论文问：由命名实体提及构建、从稠密种子出发做个性化 PageRank 游走的无 LLM 段落—实体图里，哪些组件真正提升检索。作者先在 3,000 个已评估问题上调参固定配置并记录其哈希，再在 2WikiMultiHopQA、HotpotQA、MuSiQue 开发集各取 3,000 个新问题做一次评测。主题条件共现零模型在名义 FDR 0.10 下未能控制 FDR（实际 0.33；主题数误设 0.18–0.22；文档重复 0.95）。游走把 macro Recall@5 从 70.3 提到 80.4（+10.08 点，95% CI [9.23,10.92]），每个数据集都有增益，优于其后运行的 dense-BM25 混合与 LinearRAG；标题锚定贡献 +4.27 点，而实体-实体边只有 -0.16 点、近乎无效。7B 开放读者上 exact match 从 34.2 升到 40.6；但在非实体标题的 MultiHop-RAG 新闻语料上，游走使 Recall@5 降 3.32 点、BM25 最强。",
+    "date": "2026-12-22",
+    "published": "2026-12-22",
+    "updated": "2026-12-22",
+    "authors": [
+      "Yawar Azad"
     ],
     "categories": [
       "cs.CL",
       "cs.IR"
     ],
-    "url": "https://arxiv.org/abs/2612.40121",
+    "url": "https://arxiv.org/abs/2612.36692",
     "score": 10,
     "hits": [
-      "graphrag",
+      "graph-based retrieval",
+      "entity graph",
       "rag"
     ],
-    "category": "部署可行性",
-    "priority": "P1",
+    "category": "无 LLM 实体图评测",
+    "priority": "P2",
     "keywords": [
-      "graphrag",
+      "graph-based retrieval",
+      "entity graph",
       "rag"
     ],
-    "quick_summary": "不用图数据库：把 LLM 抽取的 (S,R,O) 三元组当同一种搜索引擎里的第二索引，和文本走同一条 BM25 + 稠密 + 重排的混合检索管线。",
-    "short": "GraphRAG Without a Graph Database",
-    "problem": "已有文本搜索引擎的生产 RAG 团队往往不愿仅为 GraphRAG 式收益增加图数据库；需要知道三元组索引能否复用现有搜索栈。",
-    "method": "在固定快照的 26K 文档韩语客服语料上，把 LLM 抽取的 (S,R,O) 三元组单独存为同一标准搜索引擎的第二索引，用 BM25 + 稠密 + 重排的同一混合管线检索，不做图存储或遍历。",
-    "contribution": "给出“三元组作为第二索引”的务实 GraphRAG 部署替代，并用 token 匹配对照区分增益是否来自三元组本身。",
-    "evidence": "762 条查询金标集 recall@10 +9.1 点；但内联到文档正文反低于纯文本；token 匹配对照五语料四胜一负（ESCI -0.69 点）；工业语料 GPT-5.1 四次运行答案准确率平均 +4.6 点、延迟 +0.3–0.9%；MultiHop-RAG 对 HippoRAG2 端到端 +1.82/+4.83 点，HotpotQA 无增益。",
-    "limitations": "单语料离线可行性研究，未上线真实流量；增益大小由何决定尚不清楚，对照中也有失败（ESCI、HotpotQA），需要复现和跨语料验证。",
-    "reading_order": "先看为什么“三元组怎么交付”比有没有图更关键，再看工业语料与 token 匹配对照，最后核对 MultiHop-RAG、HotpotQA 的结果边界。",
-    "reason": "生产 RAG 团队已有文本搜索引擎，常不愿仅为了 GraphRAG 式收益再加一个图数据库。论文在真实 26K 文档的韩语客服语料固定快照上做离线可行性研究：把 LLM 抽取的 (S,R,O) 三元组作为同一标准文本搜索引擎里的第二索引，与文本用同一混合管线（BM25 + 稠密 + 重排）检索，不用图存储或遍历算法。关键是交付形式：把三元组原样内联进文档会低于纯文本基线；单独建第二索引则在 762 条查询的金标集上把 recall@10 提高 9.1 个百分点。token 匹配对照的第二次索引在五个语料中四个有增益、在 ESCI 上损失 0.69 点；工业语料四次 GPT-5.1 运行答案准确率平均高 4.6 点，检索延迟仅增加 0.3–0.9%；MultiHop-RAG 上相对同回答 LLM 同重排器的 HippoRAG2 端到端高 1.82 和 4.83 点，HotpotQA 上无端到端增益。"
+    "quick_summary": "在预注册评测中，无 LLM 的段落—实体图 PPR 游走提升 macro Recall@5，但增益主要来自标题锚定；受测的共现边几乎无效。",
+    "short": "Title Anchors Help",
+    "problem": "很多工作用 LLM 构建实体图做多跳检索，但不清楚无 LLM 的实体图中哪些组件真正带来增益，以及这种图检索是否普遍适用。",
+    "method": "对无 LLM 段落—实体图做组件分析：从稠密种子用个性化 PageRank 游走，检验共现边选择零模型、标题锚定与实体-实体边的作用；固定配置并记录哈希后在新问题上单次评测，含新闻域迁移。",
+    "contribution": "用预注册的严格评测说明无 LLM 实体游走只在有实体标题的语料有效，且增益来自游走与标题锚定，而不是共现边。",
+    "evidence": "新 3,000 问题上 macro Recall@5 70.3→80.4（+10.08 点，CI [9.23,10.92]），全部数据集均增；标题锚定 +4.27，实体边 -0.16；7B 读者 EM 34.2→40.6；新闻域 -3.32、BM25 最强；共现零模型实际 FDR 0.33 等。",
+    "limitations": "仅覆盖三个 Wikipedia 开发集和一个新闻域；标题锚定依赖语料有实体标题，结论是否适用于其他领域和 LLM 建图仍需核对。",
+    "reading_order": "先看预注册流程和零模型 FDR，再看消融（游走 / 标题锚定 / 实体边）与跨语料迁移，最后看读者 EM。",
+    "reason": "多跳 QA 的图式检索常借助 LLM 构建实体图；论文问：由命名实体提及构建、从稠密种子出发做个性化 PageRank 游走的无 LLM 段落—实体图里，哪些组件真正提升检索。作者先在 3,000 个已评估问题上调参固定配置并记录其哈希，再在 2WikiMultiHopQA、HotpotQA、MuSiQue 开发集各取 3,000 个新问题做一次评测。主题条件共现零模型在名义 FDR 0.10 下未能控制 FDR（实际 0.33；主题数误设 0.18–0.22；文档重复 0.95）。游走把 macro Recall@5 从 70.3 提到 80.4（+10.08 点，95% CI [9.23,10.92]），每个数据集都有增益，优于其后运行的 dense-BM25 混合与 LinearRAG；标题锚定贡献 +4.27 点，而实体-实体边只有 -0.16 点、近乎无效。7B 开放读者上 exact match 从 34.2 升到 40.6；但在非实体标题的 MultiHop-RAG 新闻语料上，游走使 Recall@5 降 3.32 点、BM25 最强。"
   },
   {
-    "id": "2612.36662",
-    "title": "CoverKG: Coverage and Compactness Dual Rewards for Knowledge Graph Extraction",
-    "abstract": "Knowledge-graph-based retrieval-augmented generation relies on an LLM extractor to build a graph index, the quality of which directly governs retrieval effectiveness and storage efficiency. Yet existing methods supervise the extractor only through downstream QA accuracy. This sparse, end-to-end signal cannot diagnose whether failures arise from insufficient semantic coverage or from redundant extractions that introduce noise into retrieval. We introduce CoverKG, a framework that characterizes index quality through two complementary objectives, namely coverage and compactness, and converts this characterization into a construction-time training signal that can be computed for every source chunk and used to optimize the extractor with reinforcement learning. Coverage aligns the source sentences with the extracted graph elements to pinpoint missing semantics at the sentence level. Compactness evaluates each element's marginal contribution relative to the other elements in the same extraction, directly penalizing redundancy. A composite reward balancing both objectives drives policy optimization. The framework is readily applicable to the graph construction stage of various graph-based RAG systems. Experiments across multiple graph-based RAG pipelines and QA benchmarks show that, even under the same downstream evaluation protocol as prior work, extractors trained with CoverKG consistently achieve higher accuracy with more compact graph indices, demonstrating that per-chunk, dual-objective supervision at index construction time yields both more effective retrieval and more efficient storage.",
-    "summary": "基于知识图谱的 RAG 由 LLM 抽取器建图索引，索引质量直接决定检索效果与存储效率，但现有方法只用下游 QA 准确率监督抽取器。这个稀疏的端到端信号无法诊断失败是语义覆盖不足，还是冗余抽取引入噪声。CoverKG 用覆盖度和紧致度两个互补目标刻画索引质量，并将它转成对每个源 chunk 可计算的构图时训练信号，用强化学习优化抽取器：覆盖度把源句与抽出的图元素对齐，定位句级遗漏语义；紧致度评估每个元素相对同一抽取中其他元素的边际贡献，直接惩罚冗余。论文在多种基于图的 RAG 管线与 QA 基准上报告抽取器训练后持续得到更高准确率和更紧凑的图索引。",
+    "id": "2612.36676",
+    "title": "GubRAG: Graph-Unified Bridge for Retrieval-Augmented Generation in Process Industry Settings",
+    "abstract": "Domain-specific chatbot applications have gained popularity since Retrieval-Augmented Generation (RAG) has enabled effective question answering over proprietary corpora. However, standard RAG struggles with queries requiring structured knowledge retrieval, such as traversing equipment hierarchies, identifying asset connections, or aggregating specifications across process streams. We present GubRAG, a hierarchical retrieval architecture that integrates a domain-specific knowledge graph as both a structured retrieval source and a search filter. We compare static and dynamic agentic workflows across four open-weight large language models. On GuBench, a benchmark of expert-validated question-answer pairs spanning five query categories, GubRAG achieves 91.7% overall accuracy with hierarchical hybrid retrieval contributing 23.4 percentage points on top of knowledge graph-integrated RAG. We additionally contribute a lightweight document processing pipeline with customized table extraction at significantly lower computational overhead. Our findings highlight that bridging structured knowledge graphs with RAG is highly beneficial for engineer-facing question answering in process industry settings.",
+    "summary": "标准 RAG 难以回答需要结构化知识检索的问题，比如遍历设备层级、识别资产连接或跨流程流聚合规格。GubRAG 是层次检索架构，把领域知识图谱同时当作结构化检索源和搜索过滤器；作者在四个开源权重 LLM 上比较静态与动态智能体工作流。在专家验证、覆盖五类查询的 GuBench 上，GubRAG 达到 91.7% 总体准确率，其中层次混合检索在知识图谱集成 RAG 之上贡献 23.4 个百分点；论文还给出轻量文档处理管线和定制表格抽取，计算开销显著更低。",
     "date": "2026-12-22",
     "published": "2026-12-22",
-    "updated": "2026-12-24",
+    "updated": "2026-12-22",
     "authors": [
-      "Wenzhuo Fan",
-      "Xintong Li",
-      "Yaoze Zhang",
-      "Qinyuan Qin",
-      "Gaopeng Wang",
-      "Yao Zhu",
-      "Botian Shi",
-      "Chunlong Huang",
-      "Pinlong Cai"
+      "Zahra Bayramli",
+      "Elvin Mammadov",
+      "Ilhama Novruzova",
+      "Kamila Aliyeva",
+      "Mirakram Aghalarov"
     ],
     "categories": [
       "cs.AI"
     ],
-    "url": "https://arxiv.org/abs/2612.36662",
-    "score": 11,
+    "url": "https://arxiv.org/abs/2612.36676",
+    "score": 6,
     "hits": [
       "knowledge graph",
-      "graph-based retrieval",
       "rag"
     ],
-    "category": "图抽取训练",
-    "priority": "P1",
+    "category": "流程工业应用",
+    "priority": "P2",
     "keywords": [
       "knowledge graph",
-      "graph-based retrieval",
       "rag"
     ],
-    "quick_summary": "现有图抽取器只靠下游 QA 准确率监督，太稀疏；CoverKG 用覆盖度与紧致度的双奖励在每个 chunk 上直接监督建图质量。",
-    "short": "CoverKG",
-    "problem": "现有图抽取器只用稀疏的下游 QA 准确率监督，无法区分语义覆盖不足与冗余抽取带来的噪声，索引质量和存储效率难以直接优化。",
-    "method": "CoverKG 定义覆盖度（句子到图元素的对齐，发现遗漏语义）与紧致度（相对同一抽取中其他元素的边际贡献，惩罚冗余）两个目标，转为逐 chunk 的构图时奖励，用 RL 优化抽取器。",
-    "contribution": "把图索引质量从事后 QA 指标变成构图时可计算的双目标训练信号，可接入多种图 RAG 的构建阶段。",
-    "evidence": "多个基于图的 RAG 管线与 QA 基准上，在相同下游评测协议下，CoverKG 训练的抽取器持续获得更高准确率与更紧凑的图索引。",
-    "limitations": "摘要未列具体基准、奖励计算开销；覆盖度对齐与边际贡献估计的噪声、不同抽取器架构下的可迁移性需要核对。",
-    "reading_order": "先看覆盖度与紧致度分别怎么算，再看如何转成逐 chunk 奖励并做 RL；最后对照准确率与索引紧凑度的权衡。",
-    "reason": "基于知识图谱的 RAG 由 LLM 抽取器建图索引，索引质量直接决定检索效果与存储效率，但现有方法只用下游 QA 准确率监督抽取器。这个稀疏的端到端信号无法诊断失败是语义覆盖不足，还是冗余抽取引入噪声。CoverKG 用覆盖度和紧致度两个互补目标刻画索引质量，并将它转成对每个源 chunk 可计算的构图时训练信号，用强化学习优化抽取器：覆盖度把源句与抽出的图元素对齐，定位句级遗漏语义；紧致度评估每个元素相对同一抽取中其他元素的边际贡献，直接惩罚冗余。论文在多种基于图的 RAG 管线与 QA 基准上报告抽取器训练后持续得到更高准确率和更紧凑的图索引。"
+    "quick_summary": "流程工业的问题需要遍历设备层级、识别资产连接和跨流程聚合规格；GubRAG 把领域知识图谱同时用作结构化检索源和搜索过滤器，构建层次混合检索。",
+    "short": "GubRAG",
+    "problem": "标准 RAG 难以处理流程工业中需要遍历设备层级、识别资产连接、跨流程聚合规格的结构化知识查询。",
+    "method": "GubRAG 是层次检索架构：将领域知识图谱同时作为结构化检索源与搜索过滤器，并用层次混合检索；另提供轻量文档管线与定制表格抽取。",
+    "contribution": "在流程工业设置中把领域 KG 同时用于检索源和过滤器，并系统比较四个开源 LLM 上的静态与动态智能体工作流。",
+    "evidence": "专家验证的 GuBench（五类查询）上 91.7% 总体准确率；层次混合检索在 KG 集成 RAG 之上贡献 23.4 个百分点；文档处理与表格抽取开销显著更低。",
+    "limitations": "GuBench 是作者构建的专家验证集，泛化到其他工厂与设备体系仍需验证；知识图谱维护和抽取错误的影响需核对。",
+    "reading_order": "先看领域 KG 如何同时做检索源和过滤器，再看层次混合检索与智能体工作流比较；最后看 GuBench 与表格抽取开销。",
+    "reason": "标准 RAG 难以回答需要结构化知识检索的问题，比如遍历设备层级、识别资产连接或跨流程流聚合规格。GubRAG 是层次检索架构，把领域知识图谱同时当作结构化检索源和搜索过滤器；作者在四个开源权重 LLM 上比较静态与动态智能体工作流。在专家验证、覆盖五类查询的 GuBench 上，GubRAG 达到 91.7% 总体准确率，其中层次混合检索在知识图谱集成 RAG 之上贡献 23.4 个百分点；论文还给出轻量文档处理管线和定制表格抽取，计算开销显著更低。"
+  },
+  {
+    "id": "2612.37853",
+    "title": "Multimodal Retrieval-Augmented Generation for Brazilian Regulatory Documents: A Case Study with Multi-Hop, Table and Image Questions",
+    "abstract": "Retrieval-augmented generation (RAG) is a natural approach for chatbots that answer questions about public regulations. Normative collections, however, constitute a particularly challenging domain because they usually combine running text with tables and figures, and their answers often depend on relations among acts spread across several documents. This paper investigates RAG for the regulatory documents of a Brazilian federal agency. We propose a pipeline that combines typed chunks with contextual descriptions, hybrid dense and sparse retrieval suited to the identifiers of normative acts, and an optional knowledge graph in which acronyms and full names of entities are unified. To evaluate the proposed pipeline, we developed a methodology to generate questions according to different user profiles and built a benchmark of 200 questions in Brazilian Portuguese, including multi-hop and multi-intent questions and questions that depend on tables and images. The proposed pipeline and RAG-Anything significantly outperformed four additional baselines in all metrics judged by an LLM, with the largest gaps on questions that depend on tables and on hard questions. Evidence from the knowledge graph did not significantly improve either pipeline.",
+    "summary": "公共监管文档问答是 RAG 的天然场景，但规范性文件常混合正文、表格和图片，答案还常依赖分散在多份文件中的法案之间的关系。论文研究巴西联邦机构监管文档的 RAG，提出结合带上下文描述的类型化 chunk、适配法规编号的稠密加稀疏混合检索，以及可选知识图谱（统一实体的缩写与全名）的管线；并开发按不同用户画像生成问题的方法，构建了 200 道巴西葡萄牙语问题的基准，含多跳、多意图和依赖表格或图片的问题。该管线与 RAG-Anything 在 LLM 评审的所有指标上均显著优于另外四个基线，在依赖表格和困难问题上差距最大；KG 证据对两条管线都没有显著提升。",
+    "date": "2026-12-22",
+    "published": "2026-12-22",
+    "updated": "2026-12-22",
+    "authors": [
+      "Thiago B. Pereira",
+      "Maria Laura P. V. Lima",
+      "Frederico L. Strey",
+      "Elaine C. R. de Oliveira",
+      "Frederico G. A. Comério",
+      "Hilário T. A. de Oliveira",
+      "Thiago M. Paixão"
+    ],
+    "categories": [
+      "cs.IR",
+      "cs.CL"
+    ],
+    "url": "https://arxiv.org/abs/2612.37853",
+    "score": 6,
+    "hits": [
+      "knowledge graph",
+      "rag"
+    ],
+    "category": "监管文档多模态 RAG",
+    "priority": "P2",
+    "keywords": [
+      "knowledge graph",
+      "rag"
+    ],
+    "quick_summary": "巴西联邦机构监管文档混合正文、表格和图片，且答案需跨文件关联法案；论文用类型化 chunk + 混合检索 + 可选 KG 做流水线，并构建 200 题葡萄牙语基准。",
+    "short": "Brazilian Regulatory RAG",
+    "problem": "监管文档混合正文、表格和图片，且答案依赖跨文档法案关系，常规 RAG 和其他基线难以处理多跳、表格与图片问题。",
+    "method": "带上下文描述的类型化 chunk、适配法规编号的稠密加稀疏混合检索、可选知识图谱（统一缩写与全名）；用不同用户画像生成问题并构建 200 题葡萄牙语基准。",
+    "contribution": "给出面向巴西监管文档的多模态 RAG 管线，并贡献覆盖多跳、多意图、表格与图片问题的评测基准。",
+    "evidence": "200 题基准上，所提管线与 RAG-Anything 在 LLM 评判的所有指标上显著优于另外四个基线；表格依赖与难问题差距最大；KG 证据无显著提升。",
+    "limitations": "仅一个巴西联邦机构；LLM 评审指标可能带偏差，KG 无显著增益也说明图结构未必适用所有监管语料，需复核。",
+    "reading_order": "先看类型化 chunk 与混合检索如何处理法规编号和表格，再看 200 题基准的设置；最后核对 KG 消融和评审结果。",
+    "reason": "公共监管文档问答是 RAG 的天然场景，但规范性文件常混合正文、表格和图片，答案还常依赖分散在多份文件中的法案之间的关系。论文研究巴西联邦机构监管文档的 RAG，提出结合带上下文描述的类型化 chunk、适配法规编号的稠密加稀疏混合检索，以及可选知识图谱（统一实体的缩写与全名）的管线；并开发按不同用户画像生成问题的方法，构建了 200 道巴西葡萄牙语问题的基准，含多跳、多意图和依赖表格或图片的问题。该管线与 RAG-Anything 在 LLM 评审的所有指标上均显著优于另外四个基线，在依赖表格和困难问题上差距最大；KG 证据对两条管线都没有显著提升。"
   },
   {
     "id": "2404.16130",
