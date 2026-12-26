@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corpus-Guided Dual-Path Propagation for Graph Retrieval-Augmented Generation · GraphRAG 研究速递</title>
+<meta name="description" content="跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/graphrag.css"></head>
+<body><header class="masthead">
+<div class="masthead-kicker">A research digest for Graph-Based Retrieval-Augmented Generation</div>
+<div class="masthead-row"><a class="brand" href="../index.html">GraphRAG 研究速递</a>
+<div class="masthead-meta"><span>第 2026-12-20 期</span><span>每日更新 · 北京时间 09:00 启动检索</span></div></div>
+</header><nav class="site-nav" aria-label="主导航"><a class="nav-link" href="../index.html">头版</a><a class="nav-link" href="../issues/2026-12-20.html">本期速递</a><a class="nav-link" href="../pages/catalog.html">论文目录</a><a class="nav-link" href="../pages/dblp.html">DBLP 论文库</a><a class="nav-link" href="../pages/timeline.html">时间线</a><span class="nav-streak">◆ 连续追踪 <b data-streak>0</b> 天</span></nav>
+<main><article class="detail-wrap" data-pid="2609.37661"><div class="detail">
+<div class="kicker">GraphRAG / graph propagation and multi-hop retrieval · P1 · arXiv 2026-09-29</div>
+<h1>Corpus-Guided Dual-Path Propagation for Graph Retrieval-Augmented Generation</h1><p class="meta">Baoxian Liu, Tong Wei</p>
+<div class="paper-actions"><a href="https://arxiv.org/abs/2609.37661">arXiv 原文</a></div>
+<h2>快速摘要</h2><p>NexusRAG 针对只按查询—句子相似度检索的关系无关图方法，指出它们会漏掉相似度较低的桥接证据，也可能激活无关实体。方法从实体共现和语义相似度构造语料级邻域，分别执行受邻域约束的句子语义传播和实体结构传播，再将实体权重用于个性化 PageRank 初始化。论文在多跳问答与 GraphRAG-Bench 子集上报告稳定提升，后者的证据召回率高出基线 4.2–8.1 个点。</p><h2>核心问题</h2><p>只按查询与句子的语义相似度扩展检索，容易错过桥接证据并沿偶然实体关系扩散。</p><h2>方法怎么做</h2><p>基于实体共现和语义相似度建立邻域，通过句子语义传播确定实体前沿，再直接沿实体邻域扩展。</p><h2>主要贡献</h2><p>将语料级实体邻域引入关系无关图检索，并用传播后的实体权重指导段落初始化与 PPR。</p><h2>证据和实验</h2><p>摘要报告多个多跳问答基准上的整体提升，GraphRAG-Bench 子集证据召回率超过基线 4.2–8.1 个点。</p><h2>边界与风险</h2><p>邻域质量依赖实体识别、共现和语义相似度，需检查噪声边、传播预算与不同数据域的稳定性。</p><h2>建议阅读顺序</h2><p>先看实体邻域构建，再跟踪两条传播路径和 PPR 初始化，最后检查证据召回及基准结果。</p><details><summary>查看作者摘要原文</summary><p lang="en">Graph-based retrieval-augmented generation supports multi-hop retrieval by organizing corpus information into graphs. However, existing relation-free graph retrieval methods rely primarily on query-sentence similarity to search for evidence. This can exclude useful bridging evidence with low query similarity and activate incidental entities unrelated to the reasoning chain. In this paper, we propose a simple and effective approach called NexusRAG, which augments the relation-free Tri-Graph with a corpus-level entity neighborhood structure derived from joint entity co-occurrence and semantic similarity. NexusRAG employs this structure to guide two complementary propagation paths: neighborhood-constrained semantic propagation through sentences identifies the query-relevant entity frontier, while direct structural propagation between neighboring entities expands that frontier to structurally related entities. The propagated entity weights also inform neighborhood-aware passage initialization for Personalized PageRank. Experiments on three multi-hop QA benchmarks and a domain-specific subset of GraphRAG-Bench show that NexusRAG consistently outperforms existing approaches. On the GraphRAG-Bench subset, NexusRAG achieves the highest evidence recall in all question categories, exceeding baselines by 4.2-8.1 points. The implementation code is available at https://github.com/Jacob-biu/NexusRAG.</p></details><div class="paper-actions"><a href="../issues/2026-12-20.html">返回 2026-12-20 速递</a><a href="../pages/catalog.html">论文目录 →</a></div>
+</div><aside class="detail-side"><button class="readbtn" type="button" data-read-toggle="2609.37661" title="标记已读" aria-label="标记已读">✓</button> 标记已读<dl>
+<dt>一句话导读</dt><dd>先沿句子识别相关实体前沿，再在实体邻域扩展结构相关节点，补回低相似度的桥接证据。</dd>
+<dt>选编日期</dt><dd>2026-12-20</dd><dt>关键词</dt><dd>graphrag, graph-based retrieval, multi-hop retrieval, rag</dd></dl>
+<a href="../pages/dblp.html">浏览 DBLP 论文库 →</a></aside></article></main><footer class="footer"><div>跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。</div><div>阅读进度保存在当前浏览器</div></footer>
+<script src="../assets/graphrag.js"></script></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KGiRAG: An Iterative GraphRAG Approach for Responding Sensemaking Queries · GraphRAG 研究速递</title>
+<meta name="description" content="跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/graphrag.css"></head>
+<body><header class="masthead">
+<div class="masthead-kicker">A research digest for Graph-Based Retrieval-Augmented Generation</div>
+<div class="masthead-row"><a class="brand" href="../index.html">GraphRAG 研究速递</a>
+<div class="masthead-meta"><span>第 2026-12-22 期</span><span>每日更新 · 北京时间 09:00 启动检索</span></div></div>
+</header><nav class="site-nav" aria-label="主导航"><a class="nav-link" href="../index.html">头版</a><a class="nav-link" href="../issues/2026-12-22.html">本期速递</a><a class="nav-link" href="../pages/catalog.html">论文目录</a><a class="nav-link" href="../pages/dblp.html">DBLP 论文库</a><a class="nav-link" href="../pages/timeline.html">时间线</a><span class="nav-streak">◆ 连续追踪 <b data-streak>0</b> 天</span></nav>
+<main><article class="detail-wrap" data-pid="2604.20859"><div class="detail">
+<div class="kicker">迭代检索 · P2 · arXiv 2026-03-02</div>
+<h1>KGiRAG: An Iterative GraphRAG Approach for Responding Sensemaking Queries</h1><p class="meta">Isabela Iacob, Melisa Marian, Gheorghe Cosmin Silaghi</p>
+<div class="paper-actions"><a href="https://arxiv.org/abs/2604.20859">arXiv 原文</a><a href="https://dblp.org/rec/conf/icaart/IacobMS26">DBLP · ICAART (3) 2026</a> <a href="https://doi.org/10.5220/0014310100004052">DOI ↗</a></div>
+<h2>快速摘要</h2><p>复杂问题的证据难以一次放入上下文，模型可能在信息不足时给出无依据的回答。KGiRAG 把回答质量评估接入 GraphRAG 迭代流程，以每轮反馈指导后续修正。作者在 HotPotQA 的问题上报告，相比单轮基线，迭代方案改善了语义质量和相关性。</p><h2>核心问题</h2><p>复杂问题的证据难以一次放入上下文，模型可能在信息不足时给出无依据的回答。</p><h2>方法怎么做</h2><p>KGiRAG 把回答质量评估接入 GraphRAG 迭代流程，以每轮反馈指导后续修正。</p><h2>主要贡献</h2><p>回答质量参与下一轮决策，使系统可以在一次检索后继续修正。</p><h2>证据和实验</h2><p>作者在 HotPotQA 的问题上报告，相比单轮基线，迭代方案改善了语义质量和相关性。</p><h2>边界与风险</h2><p>摘要未给出迭代上限、每轮代价或评估器可靠性，不能据此判断总成本。</p><h2>建议阅读顺序</h2><p>查明每轮反馈改变了哪些输入，再对照单轮基线的上下文预算。</p><details><summary>查看作者摘要原文</summary><p lang="en">Recent literature highlights the potential of graph-based approaches within large language model (LLM) retrieval-augmented generation (RAG) pipelines for answering queries of varying complexity, particularly those that fall outside the LLM&#x27;s prior knowledge. However, LLMs are prone to hallucination and often face technical limitations in handling contexts large enough to ground complex queries effectively. To address these challenges, we propose a novel iterative, feedback-driven GraphRAG architecture that leverages response quality assessment to iteratively refine outputs until a sound, well-grounded response is produced. Evaluating our approach with queries from the HotPotQA dataset, we demonstrate that this iterative RAG strategy yields responses with higher semantic quality and improved relevance compared to a single-shot baseline.</p></details><div class="paper-actions"><a href="../issues/2026-12-22.html">返回 2026-12-22 速递</a><a href="../pages/catalog.html">论文目录 →</a></div>
+</div><aside class="detail-side"><button class="readbtn" type="button" data-read-toggle="2604.20859" title="标记已读" aria-label="标记已读">✓</button> 标记已读<dl>
+<dt>一句话导读</dt><dd>先评价上一轮的回答质量，再决定如何继续改进回答。</dd>
+<dt>选编日期</dt><dd>2026-12-22</dd><dt>关键词</dt><dd>graphrag, rag</dd></dl>
+<a href="../pages/dblp.html">浏览 DBLP 论文库 →</a></aside></article></main><footer class="footer"><div>跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。</div><div>阅读进度保存在当前浏览器</div></footer>
+<script src="../assets/graphrag.js"></script></body></html>

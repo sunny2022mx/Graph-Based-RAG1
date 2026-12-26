@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MemGraphRAG: Memory-based Multi-Agent System for Graph Retrieval-Augmented Generation · GraphRAG 研究速递</title>
+<meta name="description" content="跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/graphrag.css"></head>
+<body><header class="masthead">
+<div class="masthead-kicker">A research digest for Graph-Based Retrieval-Augmented Generation</div>
+<div class="masthead-row"><a class="brand" href="../index.html">GraphRAG 研究速递</a>
+<div class="masthead-meta"><span>第 2026-12-22 期</span><span>每日更新 · 北京时间 09:00 启动检索</span></div></div>
+</header><nav class="site-nav" aria-label="主导航"><a class="nav-link" href="../index.html">头版</a><a class="nav-link" href="../issues/2026-12-22.html">本期速递</a><a class="nav-link" href="../pages/catalog.html">论文目录</a><a class="nav-link" href="../pages/dblp.html">DBLP 论文库</a><a class="nav-link" href="../pages/timeline.html">时间线</a><span class="nav-streak">◆ 连续追踪 <b data-streak>0</b> 天</span></nav>
+<main><article class="detail-wrap" data-pid="2606.00610"><div class="detail">
+<div class="kicker">图构建与记忆 · P1 · arXiv 2026-05-30</div>
+<h1>MemGraphRAG: Memory-based Multi-Agent System for Graph Retrieval-Augmented Generation</h1><p class="meta">Chuanjie Wu, Zhishang Xiang, Yunbo Tang, Zerui Chen, Qinggang Zhang, Jinsong Su</p>
+<div class="paper-actions"><a href="https://arxiv.org/abs/2606.00610">arXiv 原文</a><a href="https://dblp.org/rec/conf/kdd/WuXTCZS26">DBLP · KDD (2) 2026</a> <a href="https://doi.org/10.1145/3770855.3818074">DOI ↗</a></div>
+<h2>快速摘要</h2><p>独立处理每个文本块会让同一语料中的图结构断裂，甚至出现相互冲突的关系。MemGraphRAG 让多个智能体在抽取阶段读写共享记忆，利用全局上下文解决冲突，再用记忆引导分层检索。作者在多个基准上报告优于所比较系统的结果，效率相近，摘要未列出具体耗时。</p><h2>核心问题</h2><p>独立处理每个文本块会让同一语料中的图结构断裂，甚至出现相互冲突的关系。</p><h2>方法怎么做</h2><p>MemGraphRAG 让多个智能体在抽取阶段读写共享记忆，利用全局上下文解决冲突，再用记忆引导分层检索。</p><h2>主要贡献</h2><p>将记忆同时用于建图和查询，可以分开检查连通性和最终问答的变化。</p><h2>证据和实验</h2><p>作者在多个基准上报告优于所比较系统的结果，效率相近，摘要未列出具体耗时。</p><h2>边界与风险</h2><p>共享记忆可能把早期抽取错误带到后续文档中，语料顺序的影响值得复查。</p><h2>建议阅读顺序</h2><p>分别看关闭共享记忆和关闭分层检索的消融，再比较建图与查询成本。</p><details><summary>查看作者摘要原文</summary><p lang="en">Retrieval-Augmented Generation (RAG) has become an essential method for mitigating hallucinations in Large Language Models (LLMs) by leveraging external knowledge. Although effective for simple queries, traditional RAG struggles with large-scale, unstructured corpora where information is highly fragmented. Graph-based RAG (GraphRAG) incorporates knowledge graphs to capture structural relationships, enabling more comprehensive retrieval for complex reasoning. However, existing GraphRAG methods rely on isolated, fragment-level extraction for graph construction, lacking a global perspective on the whole corpus. As a result, these methods frequently lead to thematically inconsistent, logically conflicting, and structurally fragmented graphs that degrade retrieval performance. In this paper, we propose MemGraphRAG, a novel framework that introduces a memory-based multi-agent system to ensure high-quality graph construction. Specifically, MemGraphRAG employs a collaborative society of agents supported by shared memory, which provides a unified global context throughout the extraction process. This mechanism allows agents to dynamically resolve logical conflicts and maintain structural connectivity throughout the corpus. Furthermore, we propose a memory-aware hierarchical retrieval algorithm tailored for the constructed graph. Extensive experiments on multiple benchmarks demonstrate that MemGraphRAG outperforms the state-of-the-art baseline models with comparable efficiency. Our code is available at https://github.com/XMUDeepLIT/MemGraphRAG.</p></details><div class="paper-actions"><a href="../issues/2026-12-22.html">返回 2026-12-22 速递</a><a href="../pages/catalog.html">论文目录 →</a></div>
+</div><aside class="detail-side"><button class="readbtn" type="button" data-read-toggle="2606.00610" title="标记已读" aria-label="标记已读">✓</button> 标记已读<dl>
+<dt>一句话导读</dt><dd>让多个建图智能体共享跨段落信息，在抽取过程中处理逻辑冲突。</dd>
+<dt>选编日期</dt><dd>2026-12-22</dd><dt>关键词</dt><dd>graphrag, rag</dd></dl>
+<a href="../pages/dblp.html">浏览 DBLP 论文库 →</a></aside></article></main><footer class="footer"><div>跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。</div><div>阅读进度保存在当前浏览器</div></footer>
+<script src="../assets/graphrag.js"></script></body></html>

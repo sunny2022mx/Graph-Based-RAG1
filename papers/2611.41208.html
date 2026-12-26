@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conversation-as-Data RAG: Comparing Graph-Based Retrieval Architectures for Cross-Meeting Question Answering · GraphRAG 研究速递</title>
+<meta name="description" content="跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/graphrag.css"></head>
+<body><header class="masthead">
+<div class="masthead-kicker">A research digest for Graph-Based Retrieval-Augmented Generation</div>
+<div class="masthead-row"><a class="brand" href="../index.html">GraphRAG 研究速递</a>
+<div class="masthead-meta"><span>第 2026-12-20 期</span><span>每日更新 · 北京时间 09:00 启动检索</span></div></div>
+</header><nav class="site-nav" aria-label="主导航"><a class="nav-link" href="../index.html">头版</a><a class="nav-link" href="../issues/2026-12-20.html">本期速递</a><a class="nav-link" href="../pages/catalog.html">论文目录</a><a class="nav-link" href="../pages/dblp.html">DBLP 论文库</a><a class="nav-link" href="../pages/timeline.html">时间线</a><span class="nav-streak">◆ 连续追踪 <b data-streak>0</b> 天</span></nav>
+<main><article class="detail-wrap" data-pid="2611.41208"><div class="detail">
+<div class="kicker">Graph memory / conversation retrieval · P1 · arXiv 2026-11-30</div>
+<h1>Conversation-as-Data RAG: Comparing Graph-Based Retrieval Architectures for Cross-Meeting Question Answering</h1><p class="meta">Fernando Perez Tapia, Hongyi Liu, Xue Jin</p>
+<div class="paper-actions"><a href="https://arxiv.org/abs/2611.41208">arXiv 原文</a></div>
+<h2>快速摘要</h2><p>Conversation-as-Data RAG 研究跨会议问答中的上下文盲点，尤其关注记录了发生了什么却没有保留为什么这样决定。论文比较多种图式检索架构，将会议实体、关系和决策理由组织成可跨文档追踪的结构。它适合用来评估 GraphRAG 在对话记忆场景中的价值，精读时要看图抽取对指代、时间和决策因果的处理。</p><h2>核心问题</h2><p>会议记录通常保存事件，却难以恢复决策背后的理由和跨会议关联。</p><h2>方法怎么做</h2><p>把跨会议对话转成实体、关系和决策上下文图，再比较不同图检索架构的问答效果。</p><h2>主要贡献</h2><p>将 GraphRAG 用于跨会议决策问答，并把理由和上下文连续性作为检索目标。</p><h2>证据和实验</h2><p>摘要强调对多种 graph-based retrieval 架构进行比较，需查看数据集规模、问题类型和人工评价。</p><h2>边界与风险</h2><p>对话图质量受说话人识别、指代消解和时间顺序影响，跨组织迁移也可能改变关系模式。</p><h2>建议阅读顺序</h2><p>先看对话图模式和决策关系定义，再比较检索架构，最后检查跨会议案例。</p><details><summary>查看作者摘要原文</summary><p lang="en">Modern project-based organizations record what happened but rarely capture &quot;why&quot;: the rationale behind decisions is often lost when the people involved leave. This &quot;Contextual Blind Spot&quot; motivates the need for retrieval systems that preserve decision-making rationale across multiple related conversations, a scenario existing RAG evaluations rarely test. This report presents CAD-RAG, a Contextual Knowledge Graph-based RAG pipeline for cross-meeting question answering, evaluated against two baselines, HippoRAG and GraphRAG, on a 32-question cross-meeting benchmark over the AMI Meeting Corpus, using both LLM-as-judge and human scoring. GraphRAG achieves the highest overall score, an advantage best explained not by model capability, but by when synthesis occurs: GraphRAG synthesizes at indexing time, while CAD-RAG and HippoRAG defer synthesis to generation, at a lower verbosity cost. All three systems handle negation-based questions well, and the LLM judge and human scoring agree on the top-ranked system (GraphRAG) but differ in score magnitude and in the ordering of the two lower-ranked systems.</p></details><div class="paper-actions"><a href="../issues/2026-12-20.html">返回 2026-12-20 速递</a><a href="../pages/catalog.html">论文目录 →</a></div>
+</div><aside class="detail-side"><button class="readbtn" type="button" data-read-toggle="2611.41208" title="标记已读" aria-label="标记已读">✓</button> 标记已读<dl>
+<dt>一句话导读</dt><dd>把会议对话中的人物、决定和理由组织成图，用于跨会议问题回答和决策上下文恢复。</dd>
+<dt>选编日期</dt><dd>2026-12-20</dd><dt>关键词</dt><dd>graphrag, knowledge graph, graph-based retrieval, rag</dd></dl>
+<a href="../pages/dblp.html">浏览 DBLP 论文库 →</a></aside></article></main><footer class="footer"><div>跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。</div><div>阅读进度保存在当前浏览器</div></footer>
+<script src="../assets/graphrag.js"></script></body></html>

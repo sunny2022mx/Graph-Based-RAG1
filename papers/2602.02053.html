@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WildGraphBench: Benchmarking GraphRAG with Wild-Source Corpora · GraphRAG 研究速递</title>
+<meta name="description" content="跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/graphrag.css"></head>
+<body><header class="masthead">
+<div class="masthead-kicker">A research digest for Graph-Based Retrieval-Augmented Generation</div>
+<div class="masthead-row"><a class="brand" href="../index.html">GraphRAG 研究速递</a>
+<div class="masthead-meta"><span>第 2026-12-21 期</span><span>每日更新 · 北京时间 09:00 启动检索</span></div></div>
+</header><nav class="site-nav" aria-label="主导航"><a class="nav-link" href="../index.html">头版</a><a class="nav-link" href="../issues/2026-12-21.html">本期速递</a><a class="nav-link" href="../pages/catalog.html">论文目录</a><a class="nav-link" href="../pages/dblp.html">DBLP 论文库</a><a class="nav-link" href="../pages/timeline.html">时间线</a><span class="nav-streak">◆ 连续追踪 <b data-streak>0</b> 天</span></nav>
+<main><article class="detail-wrap" data-pid="2602.02053"><div class="detail">
+<div class="kicker">评测与基准 · P0 · arXiv 2026-02-02</div>
+<h1>WildGraphBench: Benchmarking GraphRAG with Wild-Source Corpora</h1><p class="meta">Pengyu Wang, Benfeng Xu, Licheng Zhang, Shaohan Wang, Mingxuan Du, Chiwei Zhu, Zhendong Mao</p>
+<div class="paper-actions"><a href="https://arxiv.org/abs/2602.02053">arXiv 原文</a><a href="https://dblp.org/rec/conf/acl/WangXZWDZM26">DBLP · ACL (Findings) 2026</a> <a href="https://doi.org/10.18653/V1/2026.FINDINGS-ACL.679">DOI ↗</a></div>
+<h2>快速摘要</h2><p>短而整洁的证据段落掩盖了长文档中找证据的难度。WildGraphBench 从维基百科 12 个主题中抽样，用外部参考文献作检索库，以带引文的陈述为依据构造 1,100 个问题。来源数量适中时，图检索有利于聚合多个事实，但高层概括容易漏掉章节摘要所需的细节。</p><h2>核心问题</h2><p>短而整洁的证据段落掩盖了长文档中找证据的难度。</p><h2>方法怎么做</h2><p>WildGraphBench 从维基百科 12 个主题中抽样，用外部参考文献作检索库，以带引文的陈述为依据构造 1,100 个问题。</p><h2>主要贡献</h2><p>同一套语料同时考查单事实、多事实和章节摘要，便于分辨找不到证据和汇总时丢失细节这两种错误。</p><h2>证据和实验</h2><p>来源数量适中时，图检索有利于聚合多个事实，但高层概括容易漏掉章节摘要所需的细节。</p><h2>边界与风险</h2><p>带引文的陈述仍受维基百科编辑习惯影响，企业知识库里的来源结构可能很不一样。</p><h2>建议阅读顺序</h2><p>把多事实题和章节摘要的结果并排看，追踪一个细节是在召回还是汇总时丢掉的。</p><details><summary>查看作者摘要原文</summary><p lang="en">Graph-based Retrieval-Augmented Generation (GraphRAG) organizes external knowledge as a hierarchical graph, enabling efficient retrieval and aggregation of scattered evidence across multiple documents. However, many existing benchmarks for GraphRAG rely on short, curated passages as external knowledge, failing to adequately evaluate systems in realistic settings involving long contexts and large-scale heterogeneous documents. To bridge this gap, we introduce WildGraphBench, a benchmark designed to assess GraphRAG performance in the wild. We leverage Wikipedia&#x27;s unique structure, where cohesive narratives are grounded in long and heterogeneous external reference documents, to construct a benchmark reflecting real-word scenarios. Specifically, we sample articles across 12 top-level topics, using their external references as the retrieval corpus and citation-linked statements as ground truth, resulting in 1,100 questions spanning three levels of complexity: single-fact QA, multi-fact QA, and section-level summarization. Experiments across multiple baselines reveal that current GraphRAG pipelines help on multi-fact aggregation when evidence comes from a moderate number of sources, but this aggregation paradigm may overemphasize high-level statements at the expense of fine-grained details, leading to weaker performance on summarization tasks. Project page:https://github.com/BstWPY/WildGraphBench.</p></details><div class="paper-actions"><a href="../issues/2026-12-21.html">返回 2026-12-21 速递</a><a href="../pages/catalog.html">论文目录 →</a></div>
+</div><aside class="detail-side"><button class="readbtn" type="button" data-read-toggle="2602.02053" title="标记已读" aria-label="标记已读">✓</button> 标记已读<dl>
+<dt>一句话导读</dt><dd>把短段落替换成真实参考文档，测量跨来源汇总时丢掉了哪些细节。</dd>
+<dt>选编日期</dt><dd>2026-12-21</dd><dt>关键词</dt><dd>graphrag, graph-based retrieval</dd></dl>
+<a href="../pages/dblp.html">浏览 DBLP 论文库 →</a></aside></article></main><footer class="footer"><div>跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。</div><div>阅读进度保存在当前浏览器</div></footer>
+<script src="../assets/graphrag.js"></script></body></html>
