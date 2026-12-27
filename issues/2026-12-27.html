@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-12-27 速递 · GraphRAG 研究速递</title>
+<meta name="description" content="跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/graphrag.css"></head>
+<body><header class="masthead">
+<div class="masthead-kicker">A research digest for Graph-Based Retrieval-Augmented Generation</div>
+<div class="masthead-row"><a class="brand" href="../index.html">GraphRAG 研究速递</a>
+<div class="masthead-meta"><span>第 2026-12-27 期</span><span>每日更新 · 北京时间 09:00 启动检索</span></div></div>
+</header><nav class="site-nav" aria-label="主导航"><a class="nav-link" href="../index.html">头版</a><a class="nav-link active" aria-current="page" href="../issues/2026-12-27.html">本期速递</a><a class="nav-link" href="../pages/catalog.html">论文目录</a><a class="nav-link" href="../pages/dblp.html">DBLP 论文库</a><a class="nav-link" href="../pages/timeline.html">时间线</a><span class="nav-streak">◆ 连续追踪 <b data-streak>0</b> 天</span></nav>
+<main><section class="page-header"><div class="kicker">2026-12-27 · GraphRAG research brief</div>
+<h1>本期速递</h1><p>本期选编 12 篇。论文日期为 arXiv 首次提交日期。</p></section>
+<section class="section-block"><div class="issue-columns"><section class="quick-summary"><h2>快速摘要</h2><ul>
+<li><b>主文选读</b><span>把 GraphRAG 工作流拆成可组合的模块，系统分类已有技术并拼出新实例，用真实大图和多样查询比较推理质量、运行时间与 token/GPU 成本。</span></li>
+<li><b>建议精读顺序</b><ol><li><a href="../papers/2411.05844.html">LEGO-GraphRAG</a></li><li><a href="../papers/2604.16422.html">Continual Pretraining vs. GraphRAG</a></li><li><a href="../papers/2610.40971.html">FieldGuideRAG</a></li></ol></li>
+<li><b>本期收录 12 篇</b><span>DBLP 选读 6 篇，arXiv 补充 3 篇，基础论文 3 篇。</span></li>
+<li><b>主要方向</b><span>模块化框架与评测 1 篇、生物医学知识注入 1 篇、多模态图检索 1 篇</span></li></ul></section><section class="deadline-panel"><h2>顶会截止时间</h2>
+<p class="deadline-note">按会议公布的时区计日。点击会议名称核对投稿要求。</p><a class="deadline-item" href="https://2027.ijcai.org/" target="_blank" rel="noreferrer" data-deadline="2027-01-11" data-timezone="AoE"><span><b>IJCAI 2027</b><small>CCF B · AI · Full paper AoE</small></span><strong>2027-01-11</strong><em data-countdown></em></a><a class="deadline-item" href="https://2027.aclweb.org/" target="_blank" rel="noreferrer" data-deadline="" data-timezone=""><span><b>ACL 2027</b><small>CCF A · NLP · 日期待官方公布 </small></span><strong>日期待公布</strong><em data-countdown></em></a><a class="deadline-item" href="https://sigir.org/" target="_blank" rel="noreferrer" data-deadline="" data-timezone=""><span><b>SIGIR 2027</b><small>CCF A · IR · 日期待官方公布 </small></span><strong>日期待公布</strong><em data-countdown></em></a><a class="deadline-item" href="https://aaai.org/conference/aaai/aaai-27/" target="_blank" rel="noreferrer" data-deadline="2026-07-28" data-timezone="UTC-12"><span><b>AAAI 2027</b><small>CCF A · AI · Full paper UTC-12</small></span><strong>2026-07-28</strong><em data-countdown></em></a></section></div>
+<div class="section-heading"><h2>论文列表</h2></div><div class="paper-list"><article class="paper-card" data-pid="2411.05844" data-catalog-card data-category="模块化框架与评测" data-priority="P1" data-keywords="lego-graphrag: modularizing graph-based retrieval-augmented generation for design space exploration graphrag 已受到数据库与 nlp 等多个社区关注，但还缺少模块化的工作流分析、系统的解法框架和有洞察的实证研究。lego-graphrag 是模块化框架：细粒度拆解 graphrag 工作流、系统分类已有技术并实现多种 graphrag 实例、进而组合创造新的实例。作者用它在大规模真实图与多样查询集上做全面实证研究，讨论推理质量、运行时间效率和 token/gpu 成本的平衡。 proc. vldb endow. 模块化框架与评测 yukun cao zengyi gao zhiyang li xike xie s. kevin zhou jianliang xu graphrag graph-based retrieval">
+<div class="paper-card-index">01</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P1">P1 · 重点</span><span>模块化框架与评测</span>
+<time>arXiv · 2024-11-06</time></div>
+<h3><a href="../papers/2411.05844.html">LEGO-GraphRAG: Modularizing Graph-based Retrieval-Augmented Generation for Design Space Exploration</a></h3>
+<p class="quick"><b>快速摘要</b> GraphRAG 已受到数据库与 NLP 等多个社区关注，但还缺少模块化的工作流分析、系统的解法框架和有洞察的实证研究。LEGO-GraphRAG 是模块化框架：细粒度拆解 GraphRAG 工作流、系统分类已有技术并实现多种 GraphRAG 实例、进而组合创造新的实例。作者用它在大规模真实图与多样查询集上做全面实证研究，讨论推理质量、运行时间效率和 token/GPU 成本的平衡。</p><p class="card-tech"><b>阅读提示</b> 先看模块划分和分类法，再看作者组合出的实例；最后看质量—时延—成本三轴的实证结论。</p>
+<div class="paper-actions"><a href="../papers/2411.05844.html">读论文卡</a><a href="https://arxiv.org/abs/2411.05844">arXiv 原文</a><a href="https://dblp.org/rec/journals/pvldb/CaoGLXZX25">DBLP · Proc. VLDB Endow. 2025</a> <a href="https://doi.org/10.14778/3748191.3748194">DOI ↗</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2411.05844" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2411.05844">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2411.05844">略过</button></div></div></article>
+<article class="paper-card" data-pid="2604.16422" data-catalog-card data-category="生物医学知识注入" data-priority="P1" data-keywords="injecting structured biomedical knowledge into language models: continual pretraining vs. graphrag 向语言模型注入领域知识对生物医学等专业领域很关键。论文比较两种利用 umls metathesaurus 结构化知识的策略：继续预训练把知识嵌入模型参数；graphrag 在推理时查询知识图谱。作者先从 umls 构建大规模生物医学知识图（340 万概念、3420 万关系），存于 neo4j 以便查询；再从图中导出约 1 亿 token 的文本语料，继续预训练得到 bertumls 与 biobertumls。六个 blurb 生物医学基准上，bertumls 比 bert 好，知识密集问答提升最大；biobert 的提升则更复杂，说明基座模型已含大量生物医学知识时收益递减。用 graphrag 管线增强 llama 3-8b 后，无需再训练，pubmedqa 准确率提升超过 3 点、bioasq 提升 5 点，并提供透明、可多跳、易更新的知识访问。 lrec 生物医学知识注入 jaafer klila sondes bannour souihi rahma boujelben nasredine semmar lamia hadrich belguith graphrag knowledge graph">
+<div class="paper-card-index">02</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P1">P1 · 重点</span><span>生物医学知识注入</span>
+<time>arXiv · 2026-04-03</time></div>
+<h3><a href="../papers/2604.16422.html">Injecting Structured Biomedical Knowledge into Language Models: Continual Pretraining vs. GraphRAG</a></h3>
+<p class="quick"><b>快速摘要</b> 向语言模型注入领域知识对生物医学等专业领域很关键。论文比较两种利用 UMLS Metathesaurus 结构化知识的策略：继续预训练把知识嵌入模型参数；GraphRAG 在推理时查询知识图谱。作者先从 UMLS 构建大规模生物医学知识图（340 万概念、3420 万关系），存于 Neo4j 以便查询；再从图中导出约 1 亿 token 的文本语料，继续预训练得到 BERTUMLS 与 BioBERTUMLS。六个 BLURB 生物医学基准上，BERTUMLS 比 BERT 好，知识密集问答提升最大；BioBERT 的提升则更复杂，说明基座模型已含大量生物医学知识时收益递减。用 GraphRAG 管线增强 LLaMA 3-8B 后，无需再训练，PubMedQA 准确率提升超过 3 点、BioASQ 提升 5 点，并提供透明、可多跳、易更新的知识访问。</p><p class="card-tech"><b>阅读提示</b> 先看 UMLS 图如何构建、文本如何导出，再对照 BERT/BioBERT 的继续预训练结果；最后看 GraphRAG 增强 LLaMA 的零再训练收益。</p>
+<div class="paper-actions"><a href="../papers/2604.16422.html">读论文卡</a><a href="https://arxiv.org/abs/2604.16422">arXiv 原文</a><a href="https://dblp.org/rec/conf/lrec/KlilaSBSB26">DBLP · LREC 2016</a> <a href="https://doi.org/10.63317/35DDM5I6BJYD">DOI ↗</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2604.16422" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2604.16422">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2604.16422">略过</button></div></div></article>
+<article class="paper-card" data-pid="2610.40971" data-catalog-card data-category="多模态图检索" data-priority="P1" data-keywords="fieldguiderag: image-grounded graphrag for fine-grained recognition with vision-language models 多模态 graphrag 系统常用文本描述实体，但文本很难传递区分相似物种所需的视觉细节。fieldguiderag 是免训练 graphrag 方法：知识图谱每个物种节点存一张真实照片，并把物种连接到近亲、地理分布和生态事实；冻结的 vlm 把查询与每个候选节点的照片核验，作者将核验分数与分布边融合，并用通过核验物种的事实边回答问题。在 cub-200、wikidata 图和四个 inaturalist 域上，节点照片在每个图上都比物种名称更能提升核验，文本描述几乎无增益；候选池核验比 siglip 检索器最多高 16 点，分布边在 inaturalist 上再增 7–19 点，用事实边回答在 28,820 道生态问题中最高 89.5% 正确。核验分数还能检测图中缺物种的查询。 corr 多模态图检索 jiacheng ding yanliang qi cong guo peihua mai graphrag knowledge graph">
+<div class="paper-card-index">03</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P1">P1 · 重点</span><span>多模态图检索</span>
+<time>arXiv · 2026-10-29</time></div>
+<h3><a href="../papers/2610.40971.html">FieldGuideRAG: Image-Grounded GraphRAG for Fine-Grained Recognition with Vision-Language Models</a></h3>
+<p class="quick"><b>快速摘要</b> 多模态 GraphRAG 系统常用文本描述实体，但文本很难传递区分相似物种所需的视觉细节。FieldGuideRAG 是免训练 GraphRAG 方法：知识图谱每个物种节点存一张真实照片，并把物种连接到近亲、地理分布和生态事实；冻结的 VLM 把查询与每个候选节点的照片核验，作者将核验分数与分布边融合，并用通过核验物种的事实边回答问题。在 CUB-200、Wikidata 图和四个 iNaturalist 域上，节点照片在每个图上都比物种名称更能提升核验，文本描述几乎无增益；候选池核验比 SigLIP 检索器最多高 16 点，分布边在 iNaturalist 上再增 7–19 点，用事实边回答在 28,820 道生态问题中最高 89.5% 正确。核验分数还能检测图中缺物种的查询。</p><p class="card-tech"><b>阅读提示</b> 先看物种节点如何存照片和边，再看 VLM 核验与分布融合；最后核对 CUB-200/iNaturalist 的对照和事实问答准确率。</p>
+<div class="paper-actions"><a href="../papers/2610.40971.html">读论文卡</a><a href="https://arxiv.org/abs/2610.40971">arXiv 原文</a><a href="https://dblp.org/rec/journals/corr/abs-2610-40971">DBLP · CoRR 2026</a> <a href="https://doi.org/10.48550/ARXIV.2610.40971">DOI ↗</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2610.40971" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2610.40971">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2610.40971">略过</button></div></div></article>
+<article class="paper-card" data-pid="2610.30710" data-catalog-card data-category="生物信息学应用" data-priority="P1" data-keywords="automated enrichment analysis with graphrag: efficient multi-database ora extraction and biological interpretation 过度代表性分析（ora）常用于解释基因表达研究，但结果分散在多个基因集数据库，且以扁平的术语列表呈现，掩盖了相关富集信号之间的基因级联系。论文提出 graph-based over-representation retrieval-augmented generation (gbor-rag)：把异构基因集数据库表示成统一的术语—基因知识图，共享基因连接不同来源的相关术语；在图上做 ora 评分后，检索保留跨库关系和基因级支持的紧凑连通证据子图，用子图条件化 llm 生成生物学解释，并提出 claim 级忠实度指标衡量生成陈述是否有明确证据支持。实验上，图版 ora 与传统结果高度一致（平均 pearson r = 0.997），同时查询时间中位减少 37 倍（最多 48 倍）；检索子图平均 36.8 个节点，整体整合分最高 4.12，claim 级忠实度最高 0.90；加入 pubmed 文献层后整体解读质量从 4.17 提升到 4.75。 corr 生物信息学应用 guangcan li shuyuan zheng jiayao liu shigeto seno makoto onizuka graphrag knowledge graph rag">
+<div class="paper-card-index">04</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P1">P1 · 重点</span><span>生物信息学应用</span>
+<time>arXiv · 2026-10-22</time></div>
+<h3><a href="../papers/2610.30710.html">Automated Enrichment Analysis with GraphRAG: Efficient Multi-Database ORA Extraction and Biological Interpretation</a></h3>
+<p class="quick"><b>快速摘要</b> 过度代表性分析（ORA）常用于解释基因表达研究，但结果分散在多个基因集数据库，且以扁平的术语列表呈现，掩盖了相关富集信号之间的基因级联系。论文提出 Graph-Based Over-Representation Retrieval-Augmented Generation (GBOR-RAG)：把异构基因集数据库表示成统一的术语—基因知识图，共享基因连接不同来源的相关术语；在图上做 ORA 评分后，检索保留跨库关系和基因级支持的紧凑连通证据子图，用子图条件化 LLM 生成生物学解释，并提出 claim 级忠实度指标衡量生成陈述是否有明确证据支持。实验上，图版 ORA 与传统结果高度一致（平均 Pearson r = 0.997），同时查询时间中位减少 37 倍（最多 48 倍）；检索子图平均 36.8 个节点，整体整合分最高 4.12，claim 级忠实度最高 0.90；加入 PubMed 文献层后整体解读质量从 4.17 提升到 4.75。</p><p class="card-tech"><b>阅读提示</b> 先看术语—基因图和子图检索，再看 claim 级忠实度怎么算；最后检查 ORA 一致性、查询时间和 PubMed 层增益。</p>
+<div class="paper-actions"><a href="../papers/2610.30710.html">读论文卡</a><a href="https://arxiv.org/abs/2610.30710">arXiv 原文</a><a href="https://dblp.org/rec/journals/corr/abs-2610-30710">DBLP · CoRR 2026</a> <a href="https://doi.org/10.48550/ARXIV.2610.30710">DOI ↗</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2610.30710" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2610.30710">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2610.30710">略过</button></div></div></article>
+<article class="paper-card" data-pid="2610.37237" data-catalog-card data-category="溯源与可解释性" data-priority="P2" data-keywords="graphragprov: graphrag meets how-provenance graphrag 用知识图谱为 llm 取上下文，最终答案因此更难审查，在对透明度要求高的领域不具吸引力。graphragprov 是一个架构：在源文本落地的 rdf 图上执行 sparql 查询，计算答案及其 how-provenance 多项式；多项式记录使用了哪些语句出现以及如何组合。因为每个出现都链接到其来源文本，用户可以顺着链接检查抽取语句是否忠实于原文、查询如何组合它们回答原问题；查询因此成为检查和评估文本到图转换的一种方式。交互式演示在来自两个多跳 qa 基准的 400 个案例上发现，即使最终答案正确，也可能存在抽取和查询错误。 corr 溯源与可解释性 wadie el amrani luis galárraga graphrag">
+<div class="paper-card-index">05</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P2">P2 · 相关</span><span>溯源与可解释性</span>
+<time>arXiv · 2026-10-27</time></div>
+<h3><a href="../papers/2610.37237.html">GraphRAGProv: GraphRAG Meets How-Provenance</a></h3>
+<p class="quick"><b>快速摘要</b> GraphRAG 用知识图谱为 LLM 取上下文，最终答案因此更难审查，在对透明度要求高的领域不具吸引力。GraphRAGProv 是一个架构：在源文本落地的 RDF 图上执行 SPARQL 查询，计算答案及其 how-provenance 多项式；多项式记录使用了哪些语句出现以及如何组合。因为每个出现都链接到其来源文本，用户可以顺着链接检查抽取语句是否忠实于原文、查询如何组合它们回答原问题；查询因此成为检查和评估文本到图转换的一种方式。交互式演示在来自两个多跳 QA 基准的 400 个案例上发现，即使最终答案正确，也可能存在抽取和查询错误。</p><p class="card-tech"><b>阅读提示</b> 先看 how-provenance 多项式记录什么，再看 SPARQL 如何计算与回溯；最后看 400 案例中的抽取、查询错误例子。</p>
+<div class="paper-actions"><a href="../papers/2610.37237.html">读论文卡</a><a href="https://arxiv.org/abs/2610.37237">arXiv 原文</a><a href="https://dblp.org/rec/journals/corr/abs-2610-37237">DBLP · CoRR 2026</a> <a href="https://doi.org/10.48550/ARXIV.2610.37237">DOI ↗</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2610.37237" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2610.37237">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2610.37237">略过</button></div></div></article>
+<article class="paper-card" data-pid="2610.28216" data-catalog-card data-category="灾后建筑评估" data-priority="P2" data-keywords="a multimodal engineering graphrag framework for post-wind-event building assessment and recovery inference 灾后建筑评估要把观察到的物理损伤与其对安全、可居住性、功能恢复的后果联系起来，但灾后证据常异质、不完整且分散在图像与勘察报告中，而恢复模型通常需要结构化工程输入。论文提出多模态工程 graphrag 框架：把图像与文本证据转成保留来源的组件级表示，区分已确认损伤、显式负面证据、未解决状况和临时措施；图对齐检索结合可比建筑场景与显式工程关系，并用相容性、矛盾、证据优先级和弃答机制约束在部分可观测下的推断。恢复行动由有支持的损伤—后果关系导出，停工时间的不确定性通过行动依赖网络用蒙特卡洛模拟传播。以受龙卷风影响的低层住宅为示例（勘察与图像证据），与 baselinerag、structured baseline rag 比较，关键建筑状态与恢复结果的一致性更好，同时提供可追踪的工程推理和保留证据来源；消融显示工程上下文、证据保护机制和路径遍历的贡献。 corr 灾后建筑评估 seyedeh fatemeh mirfakhar reda snaiki rocio lilen segura graphrag rag">
+<div class="paper-card-index">06</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P2">P2 · 相关</span><span>灾后建筑评估</span>
+<time>arXiv · 2026-10-20</time></div>
+<h3><a href="../papers/2610.28216.html">A Multimodal Engineering GraphRAG Framework for Post-Wind-Event Building Assessment and Recovery Inference</a></h3>
+<p class="quick"><b>快速摘要</b> 灾后建筑评估要把观察到的物理损伤与其对安全、可居住性、功能恢复的后果联系起来，但灾后证据常异质、不完整且分散在图像与勘察报告中，而恢复模型通常需要结构化工程输入。论文提出多模态工程 GraphRAG 框架：把图像与文本证据转成保留来源的组件级表示，区分已确认损伤、显式负面证据、未解决状况和临时措施；图对齐检索结合可比建筑场景与显式工程关系，并用相容性、矛盾、证据优先级和弃答机制约束在部分可观测下的推断。恢复行动由有支持的损伤—后果关系导出，停工时间的不确定性通过行动依赖网络用蒙特卡洛模拟传播。以受龙卷风影响的低层住宅为示例（勘察与图像证据），与 BaselineRAG、Structured Baseline RAG 比较，关键建筑状态与恢复结果的一致性更好，同时提供可追踪的工程推理和保留证据来源；消融显示工程上下文、证据保护机制和路径遍历的贡献。</p><p class="card-tech"><b>阅读提示</b> 先看组件级证据表示如何区分四类状态，再看带冲突、弃答约束的检索与推理；最后看恢复行动、停工时间和消融。</p>
+<div class="paper-actions"><a href="../papers/2610.28216.html">读论文卡</a><a href="https://arxiv.org/abs/2610.28216">arXiv 原文</a><a href="https://dblp.org/rec/journals/corr/abs-2610-28216">DBLP · CoRR 2026</a> <a href="https://doi.org/10.48550/ARXIV.2610.28216">DOI ↗</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2610.28216" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2610.28216">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2610.28216">略过</button></div></div></article>
+<article class="paper-card" data-pid="2612.33760" data-catalog-card data-category="溯源知识图" data-priority="P1" data-keywords="threadatlas: a provenance-preserving knowledge graph framework for retrieval-augmented generation 语言模型构建的知识图在 rag 中日益常见，但事实抽取、实体合并和摘要常把主张与支持证据割裂，阻碍模型和人工核验。threadatlas 是保留来源的图架构：每份文档保留对其实体、叙述和逐字事实的所有权，每条引用都程序化锚定在源文本；无主张的父节点链接跨文档的同指实体，而不断言从其来源脱离。检索融合对图记录与原文的稠密和关键词搜索，通过 identity 与结构链接扩展，把记录连同源段落放进读者上下文；还能把存储渲染成 wiki 供用户直接对照原文审计任一实体或主张。2,000-token 预算的 longmemeval 上，比标准 rag 在隔离历史高 3.8 点，在 24,071 篇池化文档上高 11.6 点（45.2% vs 33.6%），甚至在标准 rag 六倍上下文预算时仍超过它；但混合文本搜索无增益、多跳遍历仅加 0.2 点。公开 omnimemeval 与 graphrag-bench 协议下得分 88.90%（locomo）、87.00%（longmemeval）、64.34（novel）、74.37（medical）。  溯源知识图 justin hoffman xing fang graphrag knowledge graph rag">
+<div class="paper-card-index">07</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P1">P1 · 重点</span><span>溯源知识图</span>
+<time>arXiv · 2026-12-21</time></div>
+<h3><a href="../papers/2612.33760.html">ThreadAtlas: A Provenance-Preserving Knowledge Graph Framework for Retrieval-Augmented Generation</a></h3>
+<p class="quick"><b>快速摘要</b> 语言模型构建的知识图在 RAG 中日益常见，但事实抽取、实体合并和摘要常把主张与支持证据割裂，阻碍模型和人工核验。ThreadAtlas 是保留来源的图架构：每份文档保留对其实体、叙述和逐字事实的所有权，每条引用都程序化锚定在源文本；无主张的父节点链接跨文档的同指实体，而不断言从其来源脱离。检索融合对图记录与原文的稠密和关键词搜索，通过 identity 与结构链接扩展，把记录连同源段落放进读者上下文；还能把存储渲染成 wiki 供用户直接对照原文审计任一实体或主张。2,000-token 预算的 LongMemEval 上，比标准 RAG 在隔离历史高 3.8 点，在 24,071 篇池化文档上高 11.6 点（45.2% vs 33.6%），甚至在标准 RAG 六倍上下文预算时仍超过它；但混合文本搜索无增益、多跳遍历仅加 0.2 点。公开 OmniMemEval 与 GraphRAG-Bench 协议下得分 88.90%（LoCoMo）、87.00%（LongMemEval）、64.34（Novel）、74.37（Medical）。</p><p class="card-tech"><b>阅读提示</b> 先看文档所有权与引用锚定的设计，再对照“加与不加多跳遍历”和混合检索的消融；最后看不同协议的结果。</p>
+<div class="paper-actions"><a href="../papers/2612.33760.html">读论文卡</a><a href="https://arxiv.org/abs/2612.33760">arXiv 原文</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2612.33760" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2612.33760">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2612.33760">略过</button></div></div></article>
+<article class="paper-card" data-pid="2612.31845" data-catalog-card data-category="即时构图与效率" data-priority="P1" data-keywords="pocketgraph: just-in-time knowledge graphs for efficient rag graphrag 的关键挑战是如何高效建图；多数方法在观察第一条用户查询前就预先构图，为后续可能从不使用的知识付出抽取与存储成本。pocketgraph 是轻量 graphrag 方法，不预先构图，而是在需要时即时建一张精简图：用受在线缓存启发的查询路由，加一条围绕最中心实体长图的简单规则，决定何时构建、使用和调整图；它维持对高度可复用知识的紧凑记忆，并控制构图、检索与答题的累计成本。在来自多个多跳 qa 基准的查询流和真实带时间戳搜索日志上，pocketgraph 保持有竞争力的回答质量，同时比已有构图方法少存至少 71% 的关系，并把答题、检索与在线构图的总 token 相对标准 rag 最多减少 23%。查询越集中于常出现的话题，节省越大；兴趣转移时也能适应，存储增长缓慢。  即时构图与效率 senem işık nina mishra supriya nagesh amin saberi tal wagner graphrag rag">
+<div class="paper-card-index">08</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P1">P1 · 重点</span><span>即时构图与效率</span>
+<time>arXiv · 2026-12-19</time></div>
+<h3><a href="../papers/2612.31845.html">PocketGraph: Just-in-Time Knowledge Graphs for Efficient RAG</a></h3>
+<p class="quick"><b>快速摘要</b> GraphRAG 的关键挑战是如何高效建图；多数方法在观察第一条用户查询前就预先构图，为后续可能从不使用的知识付出抽取与存储成本。PocketGraph 是轻量 GraphRAG 方法，不预先构图，而是在需要时即时建一张精简图：用受在线缓存启发的查询路由，加一条围绕最中心实体长图的简单规则，决定何时构建、使用和调整图；它维持对高度可复用知识的紧凑记忆，并控制构图、检索与答题的累计成本。在来自多个多跳 QA 基准的查询流和真实带时间戳搜索日志上，PocketGraph 保持有竞争力的回答质量，同时比已有构图方法少存至少 71% 的关系，并把答题、检索与在线构图的总 token 相对标准 RAG 最多减少 23%。查询越集中于常出现的话题，节省越大；兴趣转移时也能适应，存储增长缓慢。</p><p class="card-tech"><b>阅读提示</b> 先看查询路由的缓存类比与何时构图的规则，再看图如何围绕中心实体增长；最后对照存储量、总 token 与质量。</p>
+<div class="paper-actions"><a href="../papers/2612.31845.html">读论文卡</a><a href="https://arxiv.org/abs/2612.31845">arXiv 原文</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2612.31845" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2612.31845">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2612.31845">略过</button></div></div></article>
+<article class="paper-card" data-pid="2612.22469" data-catalog-card data-category="知识图谱质量" data-priority="P2" data-keywords="quera: llm-augmented selective noise detection for cost-aware knowledge graph quality assurance 知识图谱常含语义噪声——不正确但看似合理的事实三元组，规模化检测困难。三嵌入集成 trend 等自动检测已有改进，但只用结构嵌入、忽略 llm 的世界知识；分数未校准、无法表达不确定性；所有被标记三元组都需人工复核，成本与标记数成正比。quera 是神经符号检测器：结合 kg 嵌入与检索增强的 llm 证据核验器；用深度集成估计噪声概率与不确定性水平；采用选择性路由只把不确定的三元组送去进一步人工复核。在 fb13 与 wn11 上分别注入 10%、20%、40% 语义噪声，quera 平均检测准确率 90.7%，高于 trend 的 87.1% 与 kg-bert 的 86.4%，噪声注入越高提升越大；同时把 expected reliability error 从 8.7% 降至 2.3%，aurc 从 0.062 降至 0.030，需复核的三元组数减少 60–68%，复核后仍保持高 kg 准确率。  知识图谱质量 haji gul piotr koniusz knowledge graph">
+<div class="paper-card-index">09</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P2">P2 · 相关</span><span>知识图谱质量</span>
+<time>arXiv · 2026-12-14</time></div>
+<h3><a href="../papers/2612.22469.html">QuERA: LLM-Augmented Selective Noise Detection for Cost-Aware Knowledge Graph Quality Assurance</a></h3>
+<p class="quick"><b>快速摘要</b> 知识图谱常含语义噪声——不正确但看似合理的事实三元组，规模化检测困难。三嵌入集成 TREND 等自动检测已有改进，但只用结构嵌入、忽略 LLM 的世界知识；分数未校准、无法表达不确定性；所有被标记三元组都需人工复核，成本与标记数成正比。QuERA 是神经符号检测器：结合 KG 嵌入与检索增强的 LLM 证据核验器；用深度集成估计噪声概率与不确定性水平；采用选择性路由只把不确定的三元组送去进一步人工复核。在 FB13 与 WN11 上分别注入 10%、20%、40% 语义噪声，QuERA 平均检测准确率 90.7%，高于 TREND 的 87.1% 与 KG-BERT 的 86.4%，噪声注入越高提升越大；同时把 Expected Reliability Error 从 8.7% 降至 2.3%，AURC 从 0.062 降至 0.030，需复核的三元组数减少 60–68%，复核后仍保持高 KG 准确率。</p><p class="card-tech"><b>阅读提示</b> 先看 QuERA 如何组合 KG 嵌入与 LLM 证据核验，再看不确定性估计与选择性路由；最后核对噪声检测指标和复核成本。</p>
+<div class="paper-actions"><a href="../papers/2612.22469.html">读论文卡</a><a href="https://arxiv.org/abs/2612.22469">arXiv 原文</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2612.22469" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2612.22469">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2612.22469">略过</button></div></div></article>
+<article class="paper-card" data-pid="2404.16130" data-catalog-card data-category="全局摘要" data-priority="P0" data-keywords="from local to global: a graph rag approach to query-focused summarization 问一批文档共同讨论了什么，少数相似段落很难覆盖分散的主题。作者先抽取实体关系图，预生成社区摘要，再让各社区分别回答问题，最后汇总成完整回答。在百万 token 量级的语料上，作者发现全局问题的答案覆盖度与多样性均有改善。  全局摘要 graph rag graphrag rag">
+<div class="paper-card-index">10</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P0">P0 · 核心</span><span class="seed-mark">基础论文</span><span>全局摘要</span>
+<time>arXiv · 2024-04-24</time></div>
+<h3><a href="../papers/2404.16130.html">From Local to Global: A Graph RAG Approach to Query-Focused Summarization</a></h3>
+<p class="quick"><b>快速摘要</b> 问一批文档共同讨论了什么，少数相似段落很难覆盖分散的主题。作者先抽取实体关系图，预生成社区摘要，再让各社区分别回答问题，最后汇总成完整回答。在百万 token 量级的语料上，作者发现全局问题的答案覆盖度与多样性均有改善。</p><p class="card-tech"><b>阅读提示</b> 从全局问题的示例入手，跟随一个社区的局部回答，看它如何进入最终摘要。</p>
+<div class="paper-actions"><a href="../papers/2404.16130.html">读论文卡</a><a href="https://arxiv.org/abs/2404.16130">arXiv 原文</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2404.16130" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2404.16130">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2404.16130">略过</button></div></div></article>
+<article class="paper-card" data-pid="2405.14831" data-catalog-card data-category="多跳证据检索" data-priority="P0" data-keywords="hipporag: neurobiologically inspired long-term memory for large language models 面对需要多段证据的问题，逐轮调用语言模型检索会增加时延与成本。hipporag 结合语言模型、知识图谱和个性化 pagerank，用查询实体引导图上的关联传播。作者报告单步检索在多跳问答中可达到或超过 ircot 的表现，速度提高到原来的 6 至 13 倍。  多跳证据检索 long-term memory">
+<div class="paper-card-index">11</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P0">P0 · 核心</span><span class="seed-mark">基础论文</span><span>多跳证据检索</span>
+<time>arXiv · 2024-05-23</time></div>
+<h3><a href="../papers/2405.14831.html">HippoRAG: Neurobiologically Inspired Long-Term Memory for Large Language Models</a></h3>
+<p class="quick"><b>快速摘要</b> 面对需要多段证据的问题，逐轮调用语言模型检索会增加时延与成本。HippoRAG 结合语言模型、知识图谱和个性化 PageRank，用查询实体引导图上的关联传播。作者报告单步检索在多跳问答中可达到或超过 IRCoT 的表现，速度提高到原来的 6 至 13 倍。</p><p class="card-tech"><b>阅读提示</b> 先看查询实体怎样转化为传播起点，再对照单步与迭代检索的成本。</p>
+<div class="paper-actions"><a href="../papers/2405.14831.html">读论文卡</a><a href="https://arxiv.org/abs/2405.14831">arXiv 原文</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2405.14831" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2405.14831">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2405.14831">略过</button></div></div></article>
+<article class="paper-card" data-pid="2410.05779" data-catalog-card data-category="图索引与效率" data-priority="P0" data-keywords="lightrag: simple and fast retrieval-augmented generation 平铺的文本块很容易把实体细节与跨文档的关系拆散。lightrag 把向量表示和图结构结合起来，分别检索低层实体与高层关系，并支持增量纳入新文档。作者报告该设计改善了检索准确性和效率，提供了开源实现。  图索引与效率 graphrag">
+<div class="paper-card-index">12</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P0">P0 · 核心</span><span class="seed-mark">基础论文</span><span>图索引与效率</span>
+<time>arXiv · 2024-10-08</time></div>
+<h3><a href="../papers/2410.05779.html">LightRAG: Simple and Fast Retrieval-Augmented Generation</a></h3>
+<p class="quick"><b>快速摘要</b> 平铺的文本块很容易把实体细节与跨文档的关系拆散。LightRAG 把向量表示和图结构结合起来，分别检索低层实体与高层关系，并支持增量纳入新文档。作者报告该设计改善了检索准确性和效率，提供了开源实现。</p><p class="card-tech"><b>阅读提示</b> 选一个实体问题和一个主题问题，比较两路检索各自提供的证据。</p>
+<div class="paper-actions"><a href="../papers/2410.05779.html">读论文卡</a><a href="https://arxiv.org/abs/2410.05779">arXiv 原文</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2410.05779" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2410.05779">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2410.05779">略过</button></div></div></article></div></section></main><footer class="footer"><div>跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。</div><div>阅读进度保存在当前浏览器</div></footer>
+<script src="../assets/graphrag.js"></script></body></html>

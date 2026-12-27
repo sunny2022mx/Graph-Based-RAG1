@@ -1,481 +1,453 @@
 [
   {
-    "id": "2501.14050",
-    "title": "GraphRAG under Fire",
-    "abstract": "GraphRAG advances retrieval-augmented generation (RAG) by structuring external knowledge as multi-scale knowledge graphs, enabling language models to integrate both broad context and granular details in their generation. While GraphRAG has demonstrated success across domains, its security implications remain largely unexplored. To bridge this gap, this work examines GraphRAG's vulnerability to poisoning attacks, uncovering an intriguing security paradox: existing RAG poisoning attacks are less effective under GraphRAG than conventional RAG, due to GraphRAG's graph-based indexing and retrieval; yet, the same features also create new attack surfaces. We present GragPoison, a novel attack that exploits shared relations in the underlying knowledge graph to craft poisoning text capable of compromising multiple queries simultaneously. GragPoison employs three key strategies: (i) relation injection to introduce false knowledge, (ii) relation enhancement to amplify poisoning influence, and (iii) narrative generation to embed malicious content within coherent text. Empirical evaluation across diverse datasets and models shows that GragPoison substantially outperforms existing attacks in terms of effectiveness (up to 98% success rate) and scalability (using less than 68% poisoning text) on multiple variations of GraphRAG. We also explore potential defensive measures and their limitations, identifying promising directions for future research.",
-    "summary": "GraphRAG 用多尺度知识图组织外部知识，能兼顾宏观上下文和细粒度细节，但其安全性仍鲜有人研究。论文发现一个安全悖论：由于图式索引与检索，现有 RAG 投毒攻击对 GraphRAG 反而没那么有效；不过同样的图特性也带来新的攻击面。作者提出 GragPoison，利用底层知识图的共享关系，用关系注入引入虚假知识、关系增强放大投毒影响、叙事生成把恶意内容嵌进连贯文本，使一段投毒文本能同时影响多个查询。多数据集、多模型评测中，GragPoison 在多个 GraphRAG 变体上最高 98% 成功率，并用少于 68% 的投毒文本取得更好扩展性；作者也讨论了潜在防御及其局限。",
-    "date": "2025-01-23",
-    "published": "2025-01-23",
-    "updated": "2025-10-14",
+    "id": "2411.05844",
+    "title": "LEGO-GraphRAG: Modularizing Graph-based Retrieval-Augmented Generation for Design Space Exploration",
+    "abstract": "GraphRAG integrates (knowledge) graphs with large language models (LLMs) to improve reasoning accuracy and contextual relevance. Despite its promising applications and strong relevance to multiple research communities, such as databases and natural language processing, GraphRAG currently lacks modular workflow analysis, systematic solution frameworks, and insightful empirical studies. To bridge these gaps, we propose LEGO-GraphRAG, a modular framework that enables: 1) fine-grained decomposition of the GraphRAG workflow, 2) systematic classification of existing techniques and implemented GraphRAG instances, and 3) creation of new GraphRAG instances. Our framework facilitates comprehensive empirical studies of GraphRAG on large-scale real-world graphs and diverse query sets, revealing insights into balancing reasoning quality, runtime efficiency, and token or GPU cost, that are essential for building advanced GraphRAG systems.",
+    "summary": "GraphRAG 已受到数据库与 NLP 等多个社区关注，但还缺少模块化的工作流分析、系统的解法框架和有洞察的实证研究。LEGO-GraphRAG 是模块化框架：细粒度拆解 GraphRAG 工作流、系统分类已有技术并实现多种 GraphRAG 实例、进而组合创造新的实例。作者用它在大规模真实图与多样查询集上做全面实证研究，讨论推理质量、运行时间效率和 token/GPU 成本的平衡。",
+    "date": "2024-11-06",
+    "published": "2024-11-06",
+    "updated": "2025-08-19",
     "authors": [
-      "Jiacheng Liang",
-      "Yuhui Wang",
-      "Changjiang Li",
-      "Rongyi Zhu",
-      "Tanqiu Jiang",
-      "Neil Gong",
-      "Ting Wang"
+      "Yukun Cao",
+      "Zengyi Gao",
+      "Zhiyang Li",
+      "Xike Xie",
+      "S. Kevin Zhou",
+      "Jianliang Xu"
     ],
     "categories": [
-      "cs.LG",
       "cs.AI",
-      "cs.CR"
+      "cs.CL",
+      "cs.DB"
     ],
-    "url": "https://arxiv.org/abs/2501.14050",
+    "url": "https://arxiv.org/abs/2411.05844",
     "dblp": {
-      "url": "https://dblp.org/rec/conf/sp/LiangWLJZGW26",
-      "title": "GraphRAG Under Fire",
-      "year": "2026",
-      "venue": "SP",
-      "doi": "https://doi.org/10.1109/SP63933.2026.00070",
+      "url": "https://dblp.org/rec/journals/pvldb/CaoGLXZX25",
+      "title": "LEGO-GraphRAG: Modularizing Graph-based Retrieval-Augmented Generation for Design Space Exploration",
+      "year": "2025",
+      "venue": "Proc. VLDB Endow.",
+      "doi": "https://doi.org/10.14778/3748191.3748194",
       "authors": [
-        "Jiacheng Liang",
-        "Yuhui Wang",
-        "Changjiang Li",
-        "Tanqiu Jiang",
-        "Rongyi Zhu",
-        "Neil Gong",
-        "Ting Wang"
+        "Yukun Cao",
+        "Zengyi Gao",
+        "Zhiyang Li",
+        "Xike Xie",
+        "S. Kevin Zhou",
+        "Jianliang Xu"
       ],
-      "arxiv_id": "2501.14050",
+      "arxiv_id": "2411.05844",
       "first_seen": "2026-12-21"
     },
     "score": 14,
     "hits": [
       "graphrag",
-      "knowledge graph",
-      "rag"
+      "graph-based retrieval"
     ],
-    "category": "图检索安全攻击",
+    "category": "模块化框架与评测",
     "priority": "P1",
     "keywords": [
       "graphrag",
-      "knowledge graph",
-      "rag"
+      "graph-based retrieval"
     ],
-    "quick_summary": "GraphRAG 反而让传统 RAG 投毒变弱，但共享关系也成了新的攻击面：GragPoison 用关系注入、增强和叙事生成，让一段投毒文本同时影响多个查询。",
-    "short": "GraphRAG under Fire",
-    "problem": "现有 RAG 投毒攻击在 GraphRAG 上效果反而更弱，但 GraphRAG 的图式索引与检索也制造了新的攻击面，其安全性尚未系统研究。",
-    "method": "GragPoison 利用知识图里的共享关系构造可同时影响多个查询的投毒文本：关系注入、关系增强、叙事生成三种策略。",
-    "contribution": "揭示 GraphRAG 的“安全悖论”并给出利用共享关系的多查询投毒攻击，同时初步讨论防御与局限。",
-    "evidence": "多数据集多模型评测中，在多个 GraphRAG 变体上最高 98% 成功率，投毒文本少于 68% 且优于现有攻击。",
-    "limitations": "摘要未列防御细节与适用条件；真实系统可能加过滤或来源校验，攻击在动态图、知识更新下的持久性和可检测性仍需核对。",
-    "reading_order": "先看为何传统 RAG 投毒对 GraphRAG 变弱，再看三种攻击策略；最后检查成功率、投毒文本量与防御讨论。",
-    "reason": "GraphRAG 用多尺度知识图组织外部知识，能兼顾宏观上下文和细粒度细节，但其安全性仍鲜有人研究。论文发现一个安全悖论：由于图式索引与检索，现有 RAG 投毒攻击对 GraphRAG 反而没那么有效；不过同样的图特性也带来新的攻击面。作者提出 GragPoison，利用底层知识图的共享关系，用关系注入引入虚假知识、关系增强放大投毒影响、叙事生成把恶意内容嵌进连贯文本，使一段投毒文本能同时影响多个查询。多数据集、多模型评测中，GragPoison 在多个 GraphRAG 变体上最高 98% 成功率，并用少于 68% 的投毒文本取得更好扩展性；作者也讨论了潜在防御及其局限。"
+    "quick_summary": "把 GraphRAG 工作流拆成可组合的模块，系统分类已有技术并拼出新实例，用真实大图和多样查询比较推理质量、运行时间与 token/GPU 成本。",
+    "short": "LEGO-GraphRAG",
+    "problem": "GraphRAG 缺少模块化工作流分析、系统解法框架和实证研究，难以系统比较不同设计选择对质量、时延和成本的影响。",
+    "method": "LEGO-GraphRAG 把工作流拆成细粒度模块，分类现有技术并实现多个 GraphRAG 实例，再组合构建新实例，在真实大图与多样查询上做实证对比。",
+    "contribution": "提供可复用、可组合的 GraphRAG 模块化框架与实证洞察，帮助在推理质量、效率和成本之间做设计取舍。",
+    "evidence": "摘要说明在大规模真实世界图和多样查询集上做了系统实证，揭示推理质量、运行时效率和 token/GPU 成本的平衡；未列具体数值。",
+    "limitations": "模块选择与实现覆盖范围有限；实验成本与能评测的图规模是否代表生产负载需要核对。",
+    "reading_order": "先看模块划分和分类法，再看作者组合出的实例；最后看质量—时延—成本三轴的实证结论。",
+    "reason": "GraphRAG 已受到数据库与 NLP 等多个社区关注，但还缺少模块化的工作流分析、系统的解法框架和有洞察的实证研究。LEGO-GraphRAG 是模块化框架：细粒度拆解 GraphRAG 工作流、系统分类已有技术并实现多种 GraphRAG 实例、进而组合创造新的实例。作者用它在大规模真实图与多样查询集上做全面实证研究，讨论推理质量、运行时间效率和 token/GPU 成本的平衡。"
   },
   {
-    "id": "2508.01680",
-    "title": "T-GRAG: A Dynamic GraphRAG Framework for Resolving Temporal Conflicts and Redundancy in Knowledge Retrieval",
-    "abstract": "Large language models (LLMs) have demonstrated strong performance in natural language generation but remain limited in knowle- dge-intensive tasks due to outdated or incomplete internal knowledge. Retrieval-Augmented Generation (RAG) addresses this by incorporating external retrieval, with GraphRAG further enhancing performance through structured knowledge graphs and multi-hop reasoning. However, existing GraphRAG methods largely ignore the temporal dynamics of knowledge, leading to issues such as temporal ambiguity, time-insensitive retrieval, and semantic redundancy. To overcome these limitations, we propose Temporal GraphRAG (T-GRAG), a dynamic, temporally-aware RAG framework that models the evolution of knowledge over time. T-GRAG consists of five key components: (1) a Temporal Knowledge Graph Generator that creates time-stamped, evolving graph structures; (2) a Temporal Query Decomposition mechanism that breaks complex temporal queries into manageable sub-queries; (3) a Three-layer Interactive Retriever that progressively filters and refines retrieval across temporal subgraphs; (4) a Source Text Extractor to mitigate noise; and (5) a LLM-based Generator that synthesizes contextually and temporally accurate responses. We also introduce Time-LongQA, a novel benchmark dataset based on real-world corporate annual reports, designed to test temporal reasoning across evolving knowledge. Extensive experiments show that T-GRAG significantly outperforms prior RAG and GraphRAG baselines in both retrieval accuracy and response relevance under temporal constraints, highlighting the necessity of modeling knowledge evolution for robust long-text question answering. Our code is publicly available on the T-GRAG",
-    "summary": "LLM 的内部知识会过时或不完整；GraphRAG 用结构化图和记忆多跳推理改善检索，但现有方法大多忽略知识随时间的演化，导致时间歧义、对时间不敏感的检索和语义冗余。T-GRAG 是动态的时序感知 RAG 框架：用 Temporal Knowledge Graph Generator 构建带时间戳、会演化的图；用 Temporal Query Decomposition 把复杂时序查询拆成子查询；用三层交互检索器在时序子图上逐步筛选细化；再配合 Source Text Extractor 降噪和 LLM Generator 生成在时间上准确的回答。作者还提出基于真实企业年报的 Time-LongQA 基准，报告在时序约束下的检索准确率和回答相关性上显著优于现有 RAG 与 GraphRAG 基线。",
-    "date": "2025-08-03",
-    "published": "2025-08-03",
-    "updated": "2025-08-03",
+    "id": "2604.16422",
+    "title": "Injecting Structured Biomedical Knowledge into Language Models: Continual Pretraining vs. GraphRAG",
+    "abstract": "The injection of domain-specific knowledge is crucial for adapting language models (LMs) to specialized fields such as biomedicine. While most current approaches rely on unstructured text corpora, this study explores two complementary strategies for leveraging structured knowledge from the UMLS Metathesaurus: (i) Continual pretraining that embeds knowledge into model parameters, and (ii) Graph Retrieval-Augmented Generation (GraphRAG) that consults a knowledge graph at inference time. We first construct a large-scale biomedical knowledge graph from UMLS (3.4 million concepts and 34.2 million relations), stored in Neo4j for efficient querying. We then derive a ~100-million-token textual corpus from this graph to continually pretrain two models: BERTUMLS (from BERT) and BioBERTUMLS (from BioBERT). We evaluate these models on six BLURB (Biomedical Language Understanding and Reasoning Benchmark) datasets spanning five task types and evaluate GraphRAG on the two QA (Question Answering) datasets (PubMedQA, BioASQ). On BLURB tasks, BERTUMLS improves over BERT, with the largest gains on knowledge-intensive QA. Effects on BioBERT are more nuanced, suggesting diminishing returns when the base model already encodes substantial biomedical text knowledge. Finally, augmenting LLaMA 3-8B with our GraphRAG pipeline yields over than 3 points accuracy on PubMedQA and 5 points on BioASQ without any retraining, delivering transparent, multi-hop, and easily updated knowledge access. We release the processed UMLS Neo4j graph to support reproducibility.",
+    "summary": "向语言模型注入领域知识对生物医学等专业领域很关键。论文比较两种利用 UMLS Metathesaurus 结构化知识的策略：继续预训练把知识嵌入模型参数；GraphRAG 在推理时查询知识图谱。作者先从 UMLS 构建大规模生物医学知识图（340 万概念、3420 万关系），存于 Neo4j 以便查询；再从图中导出约 1 亿 token 的文本语料，继续预训练得到 BERTUMLS 与 BioBERTUMLS。六个 BLURB 生物医学基准上，BERTUMLS 比 BERT 好，知识密集问答提升最大；BioBERT 的提升则更复杂，说明基座模型已含大量生物医学知识时收益递减。用 GraphRAG 管线增强 LLaMA 3-8B 后，无需再训练，PubMedQA 准确率提升超过 3 点、BioASQ 提升 5 点，并提供透明、可多跳、易更新的知识访问。",
+    "date": "2026-04-03",
+    "published": "2026-04-03",
+    "updated": "2026-04-03",
     "authors": [
-      "Dong Li",
-      "Yichen Niu",
-      "Ying Ai",
-      "Xiang Zou",
-      "Biqing Qi",
-      "Jianxing Liu"
-    ],
-    "categories": [
-      "cs.AI"
-    ],
-    "url": "https://arxiv.org/abs/2508.01680",
-    "dblp": {
-      "url": "https://dblp.org/rec/conf/mm/LiNAZQL25",
-      "title": "T-GRAG: A Dynamic GraphRAG Framework for Resolving Temporal Conflicts and Redundancy in Knowledge Retrieval",
-      "year": "2025",
-      "venue": "ACM Multimedia",
-      "doi": "https://doi.org/10.1145/3746027.3755628",
-      "authors": [
-        "Dong Li",
-        "Yichen Niu",
-        "Ying Ai",
-        "Xiang Zou",
-        "Biqing Qi",
-        "Jianxing Liu"
-      ],
-      "arxiv_id": "2508.01680",
-      "first_seen": "2026-12-21"
-    },
-    "score": 14,
-    "hits": [
-      "graphrag",
-      "knowledge graph",
-      "rag"
-    ],
-    "category": "时序图检索",
-    "priority": "P1",
-    "keywords": [
-      "graphrag",
-      "knowledge graph",
-      "rag"
-    ],
-    "quick_summary": "现有 GraphRAG 大多忽略知识的时间演化；T-GRAG 建时间戳图、分解时序查询、做三层交互检索，并提出基于年报的 Time-LongQA 基准。",
-    "short": "T-GRAG",
-    "problem": "现有 GraphRAG 忽略知识的时间动态，导致时间歧义、时间不敏感检索和语义冗余。",
-    "method": "T-GRAG 五组件：时间戳演化图生成、时序查询分解、三层交互检索（沿时序子图逐步过滤细化）、源文本抽取降噪、LLM 生成；并提出 Time-LongQA 基准。",
-    "contribution": "把时间维度显式纳入图构建、查询分解和检索，让 GraphRAG 能回答演化的长文本知识问题，并给出年报时序推理基准。",
-    "evidence": "Time-LongQA 及扩展实验中，在时序约束下的检索准确率与回答相关性显著优于先前 RAG/GraphRAG 基线。",
-    "limitations": "时间戳图的构建成本与时效维护、时间标注质量，以及基准仅基于企业年报的泛化，需要核对。",
-    "reading_order": "先看时间戳图与查询分解，再看三层交互检索如何随时序子图收敛；最后检查 Time-LongQA 的构建和对比。",
-    "reason": "LLM 的内部知识会过时或不完整；GraphRAG 用结构化图和记忆多跳推理改善检索，但现有方法大多忽略知识随时间的演化，导致时间歧义、对时间不敏感的检索和语义冗余。T-GRAG 是动态的时序感知 RAG 框架：用 Temporal Knowledge Graph Generator 构建带时间戳、会演化的图；用 Temporal Query Decomposition 把复杂时序查询拆成子查询；用三层交互检索器在时序子图上逐步筛选细化；再配合 Source Text Extractor 降噪和 LLM Generator 生成在时间上准确的回答。作者还提出基于真实企业年报的 Time-LongQA 基准，报告在时序约束下的检索准确率和回答相关性上显著优于现有 RAG 与 GraphRAG 基线。"
-  },
-  {
-    "id": "2503.13804",
-    "title": "Empowering GraphRAG with Knowledge Filtering and Integration",
-    "abstract": "In recent years, large language models (LLMs) have revolutionized the field of natural language processing. However, they often suffer from knowledge gaps and hallucinations. Graph retrieval-augmented generation (GraphRAG) enhances LLM reasoning by integrating structured knowledge from external graphs. However, we identify two key challenges that plague GraphRAG:(1) Retrieving noisy and irrelevant information can degrade performance and (2)Excessive reliance on external knowledge suppresses the model's intrinsic reasoning. To address these issues, we propose GraphRAG-FI (Filtering and Integration), consisting of GraphRAG-Filtering and GraphRAG-Integration. GraphRAG-Filtering employs a two-stage filtering mechanism to refine retrieved information. GraphRAG-Integration employs a logits-based selection strategy to balance external knowledge from GraphRAG with the LLM's intrinsic reasoning,reducing over-reliance on retrievals. Experiments on knowledge graph QA tasks demonstrate that GraphRAG-FI significantly improves reasoning performance across multiple backbone models, establishing a more reliable and effective GraphRAG framework.",
-    "summary": "GraphRAG 通过外部图的结构化知识增强 LLM 推理，但有两个挑战：检索到噪声和无关信息会拉低性能；对外部知识的过度依赖又会压制模型的固有推理能力。论文提出 GraphRAG-FI，包含 GraphRAG-Filtering 和 GraphRAG-Integration：Filtering 用两阶段过滤机制提纯检索信息；Integration 用基于 logits 的选择策略，在 GraphRAG 外部知识与 LLM 自身推理之间做平衡，减少对检索的过度依赖。作者在知识图谱问答任务上报告多个骨干模型均有显著推理提升。",
-    "date": "2025-03-18",
-    "published": "2025-03-18",
-    "updated": "2025-03-18",
-    "authors": [
-      "Kai Guo",
-      "Harry Shomer",
-      "Shenglai Zeng",
-      "Haoyu Han",
-      "Yu Wang",
-      "Jiliang Tang"
-    ],
-    "categories": [
-      "cs.AI"
-    ],
-    "url": "https://arxiv.org/abs/2503.13804",
-    "dblp": {
-      "url": "https://dblp.org/rec/conf/emnlp/GuoSZHWT25",
-      "title": "Empowering GraphRAG with Knowledge Filtering and Integration",
-      "year": "2025",
-      "venue": "EMNLP",
-      "doi": "https://doi.org/10.18653/V1/2025.EMNLP-MAIN.1293",
-      "authors": [
-        "Kai Guo",
-        "Harry Shomer",
-        "Shenglai Zeng",
-        "Haoyu Han",
-        "Yu Wang",
-        "Jiliang Tang"
-      ],
-      "arxiv_id": "2503.13804",
-      "first_seen": "2026-12-21"
-    },
-    "score": 13,
-    "hits": [
-      "graphrag",
-      "knowledge graph"
-    ],
-    "category": "知识过滤与整合",
-    "priority": "P1",
-    "keywords": [
-      "graphrag",
-      "knowledge graph"
-    ],
-    "quick_summary": "针对检索噪声与过度依赖外部知识两个问题，两阶段过滤检索信息，再用基于 logits 的选择来平衡图谱知识和模型自身推理。",
-    "short": "GraphRAG-FI",
-    "problem": "GraphRAG 会检索到噪声和无关信息，而过度依赖外部知识又会压制 LLM 的固有推理能力。",
-    "method": "GraphRAG-Filtering 用两阶段机制过滤检索内容；GraphRAG-Integration 用基于 logits 的选择策略平衡外部图谱知识与模型自身推理。",
-    "contribution": "同时从“少拿噪声”和“别全信检索”两侧改进 GraphRAG，并给出可插到不同 LLM 骨干的过滤-整合框架。",
-    "evidence": "知识图谱问答任务上，多个骨干模型的推理表现显著提升。",
-    "limitations": "摘要未给具体数据集、骨干和增益数值；两阶段过滤的阈值与代价、logits 选择在不同解码策略下的稳定性需要核对。",
-    "reading_order": "先看检索过滤的两阶段设计，再看 logits 整合如何控制对检索的依赖；最后检查多骨干结果和消融。",
-    "reason": "GraphRAG 通过外部图的结构化知识增强 LLM 推理，但有两个挑战：检索到噪声和无关信息会拉低性能；对外部知识的过度依赖又会压制模型的固有推理能力。论文提出 GraphRAG-FI，包含 GraphRAG-Filtering 和 GraphRAG-Integration：Filtering 用两阶段过滤机制提纯检索信息；Integration 用基于 logits 的选择策略，在 GraphRAG 外部知识与 LLM 自身推理之间做平衡，减少对检索的过度依赖。作者在知识图谱问答任务上报告多个骨干模型均有显著推理提升。"
-  },
-  {
-    "id": "2501.15378",
-    "title": "How to Mitigate Information Loss in Knowledge Graphs for GraphRAG: Leveraging Triple Context Restoration and Query-Driven Feedback",
-    "abstract": "Knowledge Graph (KG)-augmented Large Language Models (LLMs) have recently propelled significant advances in complex reasoning tasks, thanks to their broad domain knowledge and contextual awareness. Unfortunately, current methods often assume KGs to be complete, which is impractical given the inherent limitations of KG construction and the potential loss of contextual cues when converting unstructured text into entity-relation triples. In response, this paper proposes the Triple Context Restoration and Query-driven Feedback (TCR-QF) framework, which reconstructs the textual context underlying each triple to mitigate information loss, while dynamically refining the KG structure by iteratively incorporating query-relevant missing knowledge. Experiments on five benchmark question-answering datasets substantiate the effectiveness of TCR-QF in KG and LLM integration, where itachieves a 29.1% improvement in Exact Match and a 15.5% improvement in F1 over its state-of-the-art GraphRAG competitors.",
-    "summary": "知识图谱增强的 LLM 在复杂推理上进展显著，但现有方法常假设 KG 是完整的；实际构图有局限，非结构化文本转成实体—关系三元组时也可能丢失上下文线索。论文提出 Triple Context Restoration and Query-driven Feedback (TCR-QF) 框架：重建每条三元组背后的文本语境以缓解信息损失，同时通过迭代纳入与查询相关的缺失知识，动态精炼 KG 结构。作者在五个问答基准上报告，相比 SOTA GraphRAG 竞品，精确匹配提高 29.1%，F1 提高 15.5%。",
-    "date": "2025-01-26",
-    "published": "2025-01-26",
-    "updated": "2025-06-09",
-    "authors": [
-      "Manzong Huang",
-      "Chenyang Bu",
-      "Yi He",
-      "Xindong Wu"
-    ],
-    "categories": [
-      "cs.AI",
-      "cs.IR"
-    ],
-    "url": "https://arxiv.org/abs/2501.15378",
-    "dblp": {
-      "url": "https://dblp.org/rec/conf/ijcai/HuangB0025",
-      "title": "How to Mitigate Information Loss in Knowledge Graphs for GraphRAG: Leveraging Triple Context Restoration and Query-Driven Feedback",
-      "year": "2025",
-      "venue": "IJCAI",
-      "doi": "https://doi.org/10.24963/IJCAI.2025/901",
-      "authors": [
-        "Manzong Huang",
-        "Chenyang Bu",
-        "Yi He",
-        "Xindong Wu"
-      ],
-      "arxiv_id": "2501.15378",
-      "first_seen": "2026-12-21"
-    },
-    "score": 13,
-    "hits": [
-      "graphrag",
-      "knowledge graph"
-    ],
-    "category": "三元组上下文恢复",
-    "priority": "P1",
-    "keywords": [
-      "graphrag",
-      "knowledge graph"
-    ],
-    "quick_summary": "把非结构化文本转成三元组会丢上下文、假设 KG 完整也不现实；TCR-QF 恢复每条三元组背后的文本语境，并用查询驱动反馈迭代补上相关缺失知识。",
-    "short": "TCR-QF",
-    "problem": "现有 GraphRAG 方法常假设知识图谱完整，但构图本身不完整，且把非结构化文本转成三元组会丢失语境信息。",
-    "method": "TCR-QF 恢复每条三元组背后的文本上下文，并用查询驱动反馈迭代引入与查询相关的缺失知识来动态修正 KG 结构。",
-    "contribution": "同时处理“三元组丢语境”和“图谱不完整”两个信息损失来源，让 KG 与 LLM 的整合更可靠。",
-    "evidence": "五个问答基准上，相对 SOTA GraphRAG 竞品，Exact Match 提高 29.1%、F1 提高 15.5%。",
-    "limitations": "查询驱动的补边会增加构图与更新开销；五个基准之外、不同构图器和长文本语境下的效果与可迁移性需要核对。",
-    "reading_order": "先看三元组语境如何恢复，再看查询驱动反馈怎样补缺失知识；最后核对五个基准上 EM/F1 的提升。",
-    "reason": "知识图谱增强的 LLM 在复杂推理上进展显著，但现有方法常假设 KG 是完整的；实际构图有局限，非结构化文本转成实体—关系三元组时也可能丢失上下文线索。论文提出 Triple Context Restoration and Query-driven Feedback (TCR-QF) 框架：重建每条三元组背后的文本语境以缓解信息损失，同时通过迭代纳入与查询相关的缺失知识，动态精炼 KG 结构。作者在五个问答基准上报告，相比 SOTA GraphRAG 竞品，精确匹配提高 29.1%，F1 提高 15.5%。"
-  },
-  {
-    "id": "2506.13782",
-    "title": "XGraphRAG: Interactive Visual Analysis for Graph-based Retrieval-Augmented Generation",
-    "abstract": "Graph-based Retrieval-Augmented Generation (RAG) has shown great capability in enhancing Large Language Model (LLM)'s answer with an external knowledge base. Compared to traditional RAG, it introduces a graph as an intermediate representation to capture better structured relational knowledge in the corpus, elevating the precision and comprehensiveness of generation results. However, developers usually face challenges in analyzing the effectiveness of GraphRAG on their dataset due to GraphRAG's complex information processing pipeline and the overwhelming amount of LLM invocations involved during graph construction and query, which limits GraphRAG interpretability and accessibility. This research proposes a visual analysis framework that helps RAG developers identify critical recalls of GraphRAG and trace these recalls through the GraphRAG pipeline. Based on this framework, we develop XGraphRAG, a prototype system incorporating a set of interactive visualizations to facilitate users' analysis process, boosting failure cases collection and improvement opportunities identification. Our evaluation demonstrates the effectiveness and usability of our approach. Our work is open-sourced and available at https://github.com/Gk0Wk/XGraphRAG.",
-    "summary": "GraphRAG 用图作为中间表示，能更好捕捉语料中的结构化关系，提升生成精度与全面性；但它的处理流程复杂，构图和查询时的大量 LLM 调用让开发者难以分析其在自家数据上的有效性，限制了可解释性和可用性。论文提出可视分析框架，帮助 RAG 开发者找出 GraphRAG 的关键召回，并沿 GraphRAG 管线追踪这些召回；实现了带一组交互式可视化的原型系统 XGraphRAG，辅助失败案例收集和改进机会识别。作者报告了有效性与可用性的评测，系统已开源。",
-    "date": "2025-06-10",
-    "published": "2025-06-10",
-    "updated": "2025-06-10",
-    "authors": [
-      "Ke Wang",
-      "Bo Pan",
-      "Yingchaojie Feng",
-      "Yuwei Wu",
-      "Jieyi Chen",
-      "Minfeng Zhu",
-      "Wei Chen"
-    ],
-    "categories": [
-      "cs.IR",
-      "cs.AI"
-    ],
-    "url": "https://arxiv.org/abs/2506.13782",
-    "dblp": {
-      "url": "https://dblp.org/rec/conf/pacificvis/WangPFWC0025",
-      "title": "XGraphRAG: Interactive Visual Analysis for Graph-based Retrieval-Augmented Generation",
-      "year": "2025",
-      "venue": "PacificVis",
-      "doi": "https://doi.org/10.1109/PACIFICVIS64226.2025.00005",
-      "authors": [
-        "Ke Wang",
-        "Bo Pan",
-        "Yingchaojie Feng",
-        "Yuwei Wu",
-        "Jieyi Chen",
-        "Minfeng Zhu",
-        "Wei Chen"
-      ],
-      "arxiv_id": "2506.13782",
-      "first_seen": "2026-12-21"
-    },
-    "score": 15,
-    "hits": [
-      "graphrag",
-      "graph-based retrieval",
-      "rag"
-    ],
-    "category": "可解释可视化",
-    "priority": "P2",
-    "keywords": [
-      "graphrag",
-      "graph-based retrieval",
-      "rag"
-    ],
-    "quick_summary": "GraphRAG 管线复杂、LLM 调用多，开发者难判断它为什么成功或失败；XGraphRAG 用交互式可视分析追踪关键召回如何穿过管线。",
-    "short": "XGraphRAG",
-    "problem": "GraphRAG 管线复杂、构图和查询时 LLM 调用极多，开发者难以判断它在自己数据集上的效果和失败原因。",
-    "method": "提出可视分析框架并实现 XGraphRAG 原型：识别 GraphRAG 的关键召回，并用交互式可视化沿管线追踪这些召回，支持失败案例收集。",
-    "contribution": "把 GraphRAG 从黑盒流程变成可沿召回路径检查的白盒分析工具，面向 RAG 开发者。",
-    "evidence": "作者做了有效性、可用性评估；系统已开源。摘要未列具体用户研究规模与定量指标。",
-    "limitations": "可视化分析依赖开发者手工探索，难以自动化；大规模图和多模型迭代时的性能与可扩展性需核对。",
-    "reading_order": "先看它如何定义“关键召回”并沿管线追踪，再看交互视图；最后看验证方式与开源系统。",
-    "reason": "GraphRAG 用图作为中间表示，能更好捕捉语料中的结构化关系，提升生成精度与全面性；但它的处理流程复杂，构图和查询时的大量 LLM 调用让开发者难以分析其在自家数据上的有效性，限制了可解释性和可用性。论文提出可视分析框架，帮助 RAG 开发者找出 GraphRAG 的关键召回，并沿 GraphRAG 管线追踪这些召回；实现了带一组交互式可视化的原型系统 XGraphRAG，辅助失败案例收集和改进机会识别。作者报告了有效性与可用性的评测，系统已开源。"
-  },
-  {
-    "id": "2501.16382",
-    "title": "GraPPI: A Retrieve-Divide-Solve GraphRAG Framework for Large-scale Protein-protein Interaction Exploration",
-    "abstract": "Drug discovery (DD) has tremendously contributed to maintaining and improving public health. Hypothesizing that inhibiting protein misfolding can slow disease progression, researchers focus on target identification (Target ID) to find protein structures for drug binding. While Large Language Models (LLMs) and Retrieval-Augmented Generation (RAG) frameworks have accelerated drug discovery, integrating models into cohesive workflows remains challenging. We conducted a user study with drug discovery researchers to identify the applicability of LLMs and RAGs in Target ID. We identified two main findings: 1) an LLM should provide multiple Protein-Protein Interactions (PPIs) based on an initial protein and protein candidates that have a therapeutic impact; 2) the model must provide the PPI and relevant explanations for better understanding. Based on these observations, we identified three limitations in previous approaches for Target ID: 1) semantic ambiguity, 2) lack of explainability, and 3) short retrieval units. To address these issues, we propose GraPPI, a large-scale knowledge graph (KG)-based retrieve-divide-solve agent pipeline RAG framework to support large-scale PPI signaling pathway exploration in understanding therapeutic impacts by decomposing the analysis of entire PPI pathways into sub-tasks focused on the analysis of PPI edges.",
-    "summary": "药物发现中的靶点识别需要找到适合药物结合的蛋白质结构；作者先对药物发现研究者做用户研究，得到两点：LLM 应基于初始蛋白给出多个蛋白—蛋白相互作用（PPI）及有治疗影响的候选蛋白，且需提供 PPI 与解释。他们据此总结现有靶点识别方法的三点不足：语义歧义、缺可解释性、检索单元过短。GraPPI 是基于大规模知识图谱的 retrieve-divide-solve 智能体管线式 RAG 框架，把整条 PPI 信号通路分析拆成聚焦 PPI 边的子任务，以支持大规模 PPI 通路探索和理解治疗影响。",
-    "date": "2025-01-24",
-    "published": "2025-01-24",
-    "updated": "2025-01-24",
-    "authors": [
-      "Ziwen Li",
-      "Xiang 'Anthony' Chen",
-      "Youngseung Jeon"
-    ],
-    "categories": [
-      "q-bio.QM",
-      "cs.AI",
-      "cs.LG"
-    ],
-    "url": "https://arxiv.org/abs/2501.16382",
-    "dblp": {
-      "url": "https://dblp.org/rec/conf/naacl/LiCJ25",
-      "title": "GraPPI: A Retrieve-Divide-Solve GraphRAG Framework for Large-scale Protein-protein Interaction Exploration",
-      "year": "2025",
-      "venue": "NAACL (Findings)",
-      "doi": "https://doi.org/10.18653/V1/2025.FINDINGS-NAACL.201",
-      "authors": [
-        "Ziwen Li",
-        "Xiang Chen",
-        "Youngseung Jeon"
-      ],
-      "arxiv_id": "2501.16382",
-      "first_seen": "2026-12-21"
-    },
-    "score": 14,
-    "hits": [
-      "graphrag",
-      "knowledge graph",
-      "rag"
-    ],
-    "category": "生物医学应用",
-    "priority": "P2",
-    "keywords": [
-      "graphrag",
-      "knowledge graph",
-      "rag"
-    ],
-    "quick_summary": "药物发现研究者需要多条蛋白相互作用和解释；GraPPI 用大规模知识图谱，把整条 PPI 通路的分析拆成逐条边的 retrieve-divide-solve 子任务。",
-    "short": "GraPPI",
-    "problem": "靶点识别中整条 PPI 通路规模大，现有方法有语义歧义、缺可解释性和检索单元过短的问题；用户研究也显示需要多条 PPI 和解释。",
-    "method": "GraPPI 基于大规模知识图谱，用 retrieve-divide-solve 的智能体管线 RAG，把整条 PPI 通路分析拆成以 PPI 边为中心的子任务。",
-    "contribution": "把用户研究发现的靶点识别需求（多 PPI、带解释）转成一个可扩展的大规模 PPI 探索框架。",
-    "evidence": "作者做了药物发现研究者用户研究并提出系统；摘要未列定量评测指标。",
-    "limitations": "摘要未报告量化效果；知识图谱覆盖、专家可用性验证与真实药物发现流程中的评价仍需核对。",
-    "reading_order": "先看用户研究结论与三条不足，再看 retrieve-divide-solve 如何分解 PPI 通路；最后看案例与评测。",
-    "reason": "药物发现中的靶点识别需要找到适合药物结合的蛋白质结构；作者先对药物发现研究者做用户研究，得到两点：LLM 应基于初始蛋白给出多个蛋白—蛋白相互作用（PPI）及有治疗影响的候选蛋白，且需提供 PPI 与解释。他们据此总结现有靶点识别方法的三点不足：语义歧义、缺可解释性、检索单元过短。GraPPI 是基于大规模知识图谱的 retrieve-divide-solve 智能体管线式 RAG 框架，把整条 PPI 信号通路分析拆成聚焦 PPI 边的子任务，以支持大规模 PPI 通路探索和理解治疗影响。"
-  },
-  {
-    "id": "2612.36692",
-    "title": "Title Anchors Help, Tested Co-occurrence Edges Do Not: A Component Analysis of LLM-Free Entity Graphs on Wikipedia Multi-Hop Benchmarks",
-    "abstract": "Graph-based retrieval for multi-hop question answering often builds entity graphs with large language models (LLMs). We ask which components of an LLM-free passage-entity graph, built from named-entity mentions and walked with personalized PageRank from dense seeds, improve retrieval. We tested topic-conditioned co-occurrence nulls for edge selection in simplified all-null synthetic corpora at a nominal false-discovery rate (FDR) of 0.10. After tuning on 3,000 previously evaluated questions, we fixed the configuration, recorded its cryptographic hash and ran it once on 3,000 new questions from the 2WikiMultiHopQA, HotpotQA and MuSiQue development splits. A transfer test used MultiHop-RAG news, whose passages are not titled by entities. The nulls failed to control the FDR when plugged in (0.33), when the number of topics was misspecified (0.18-0.22) and when documents were duplicated (0.95). The walk raised macro Recall@5 from 70.3 to 80.4 (+10.08 points, 95% CI [9.23, 10.92]), with gains on every dataset; a dense-BM25 hybrid and LinearRAG, run afterwards, both trailed it. Title anchoring, which links an entity mention to the passage titled by that entity, added 4.27 points, whereas entity-entity edges changed Recall@5 by a negligible -0.16 points. With a 7B open reader, exact match rose from 34.2 to 40.6. On news, the walk changed Recall@5 by -3.32 points and BM25 was strongest. LLM-free entity walks help on entity-titled corpora, through both the walk and title anchors, but are not a general addition to dense retrieval.",
-    "summary": "多跳 QA 的图式检索常借助 LLM 构建实体图；论文问：由命名实体提及构建、从稠密种子出发做个性化 PageRank 游走的无 LLM 段落—实体图里，哪些组件真正提升检索。作者先在 3,000 个已评估问题上调参固定配置并记录其哈希，再在 2WikiMultiHopQA、HotpotQA、MuSiQue 开发集各取 3,000 个新问题做一次评测。主题条件共现零模型在名义 FDR 0.10 下未能控制 FDR（实际 0.33；主题数误设 0.18–0.22；文档重复 0.95）。游走把 macro Recall@5 从 70.3 提到 80.4（+10.08 点，95% CI [9.23,10.92]），每个数据集都有增益，优于其后运行的 dense-BM25 混合与 LinearRAG；标题锚定贡献 +4.27 点，而实体-实体边只有 -0.16 点、近乎无效。7B 开放读者上 exact match 从 34.2 升到 40.6；但在非实体标题的 MultiHop-RAG 新闻语料上，游走使 Recall@5 降 3.32 点、BM25 最强。",
-    "date": "2026-12-22",
-    "published": "2026-12-22",
-    "updated": "2026-12-22",
-    "authors": [
-      "Yawar Azad"
+      "Jaafer Klila",
+      "Sondes Bannour Souihi",
+      "Rahma Boujelben",
+      "Nasredine Semmar",
+      "Lamia Hadrich Belguith"
     ],
     "categories": [
       "cs.CL",
-      "cs.IR"
+      "cs.AI",
+      "cs.LG"
     ],
-    "url": "https://arxiv.org/abs/2612.36692",
-    "score": 10,
+    "url": "https://arxiv.org/abs/2604.16422",
+    "dblp": {
+      "url": "https://dblp.org/rec/conf/lrec/KlilaSBSB26",
+      "title": "Injecting Structured Biomedical Knowledge into Language Models: Continual Pretraining vs. GraphRAG",
+      "year": "2016",
+      "venue": "LREC",
+      "doi": "https://doi.org/10.63317/35DDM5I6BJYD",
+      "authors": [
+        "Jaafer Klila",
+        "Sondes Bannour Souihi",
+        "Rahma Boujelbane",
+        "Nasredine Semmar",
+        "Lamia Hadrich Belguith"
+      ],
+      "arxiv_id": "2604.16422",
+      "first_seen": "2026-12-21"
+    },
+    "score": 13,
     "hits": [
-      "graph-based retrieval",
-      "entity graph",
-      "rag"
+      "graphrag",
+      "knowledge graph"
     ],
-    "category": "无 LLM 实体图评测",
-    "priority": "P2",
+    "category": "生物医学知识注入",
+    "priority": "P1",
     "keywords": [
-      "graph-based retrieval",
-      "entity graph",
-      "rag"
+      "graphrag",
+      "knowledge graph"
     ],
-    "quick_summary": "在预注册评测中，无 LLM 的段落—实体图 PPR 游走提升 macro Recall@5，但增益主要来自标题锚定；受测的共现边几乎无效。",
-    "short": "Title Anchors Help",
-    "problem": "很多工作用 LLM 构建实体图做多跳检索，但不清楚无 LLM 的实体图中哪些组件真正带来增益，以及这种图检索是否普遍适用。",
-    "method": "对无 LLM 段落—实体图做组件分析：从稠密种子用个性化 PageRank 游走，检验共现边选择零模型、标题锚定与实体-实体边的作用；固定配置并记录哈希后在新问题上单次评测，含新闻域迁移。",
-    "contribution": "用预注册的严格评测说明无 LLM 实体游走只在有实体标题的语料有效，且增益来自游走与标题锚定，而不是共现边。",
-    "evidence": "新 3,000 问题上 macro Recall@5 70.3→80.4（+10.08 点，CI [9.23,10.92]），全部数据集均增；标题锚定 +4.27，实体边 -0.16；7B 读者 EM 34.2→40.6；新闻域 -3.32、BM25 最强；共现零模型实际 FDR 0.33 等。",
-    "limitations": "仅覆盖三个 Wikipedia 开发集和一个新闻域；标题锚定依赖语料有实体标题，结论是否适用于其他领域和 LLM 建图仍需核对。",
-    "reading_order": "先看预注册流程和零模型 FDR，再看消融（游走 / 标题锚定 / 实体边）与跨语料迁移，最后看读者 EM。",
-    "reason": "多跳 QA 的图式检索常借助 LLM 构建实体图；论文问：由命名实体提及构建、从稠密种子出发做个性化 PageRank 游走的无 LLM 段落—实体图里，哪些组件真正提升检索。作者先在 3,000 个已评估问题上调参固定配置并记录其哈希，再在 2WikiMultiHopQA、HotpotQA、MuSiQue 开发集各取 3,000 个新问题做一次评测。主题条件共现零模型在名义 FDR 0.10 下未能控制 FDR（实际 0.33；主题数误设 0.18–0.22；文档重复 0.95）。游走把 macro Recall@5 从 70.3 提到 80.4（+10.08 点，95% CI [9.23,10.92]），每个数据集都有增益，优于其后运行的 dense-BM25 混合与 LinearRAG；标题锚定贡献 +4.27 点，而实体-实体边只有 -0.16 点、近乎无效。7B 开放读者上 exact match 从 34.2 升到 40.6；但在非实体标题的 MultiHop-RAG 新闻语料上，游走使 Recall@5 降 3.32 点、BM25 最强。"
+    "quick_summary": "从 UMLS 构建 340 万概念、3420 万关系的大图，比较两种知识注入：把图文本化做继续预训练，与推理时用 GraphRAG 查图。",
+    "short": "Continual Pretraining vs. GraphRAG",
+    "problem": "向语言模型注入领域结构化知识有继续预训练与推理时检索两条路线，但两者在生物医学场景的收益与代价尚缺系统比较。",
+    "method": "从 UMLS 构建 340 万概念、3420 万关系 Neo4j 大图；导出的约 1 亿 token 文本用于继续预训练 BERT/BioBERT；同时用 GraphRAG 在推理时检索该图增强 LLaMA 3-8B。",
+    "contribution": "在同一份 UMLS 知识图来源上对照参数化注入（继续预训练）与检索式注入（GraphRAG），并公开处理后的图。",
+    "evidence": "六个 BLURB 基准上 BERTUMLS 优于 BERT、知识密集问答提升最大；BioBERT 收益递减；GraphRAG 增强 LLaMA 3-8B 无需再训练，PubMedQA 超 3 点、BioASQ 5 点。",
+    "limitations": "只覆盖 UMLS 和若干生物医学基准；继续预训练与 GraphRAG 的计算成本、更新维护和图质量影响需核对，DBLP 的题录年份也与 arXiv 首发时间不一致。",
+    "reading_order": "先看 UMLS 图如何构建、文本如何导出，再对照 BERT/BioBERT 的继续预训练结果；最后看 GraphRAG 增强 LLaMA 的零再训练收益。",
+    "reason": "向语言模型注入领域知识对生物医学等专业领域很关键。论文比较两种利用 UMLS Metathesaurus 结构化知识的策略：继续预训练把知识嵌入模型参数；GraphRAG 在推理时查询知识图谱。作者先从 UMLS 构建大规模生物医学知识图（340 万概念、3420 万关系），存于 Neo4j 以便查询；再从图中导出约 1 亿 token 的文本语料，继续预训练得到 BERTUMLS 与 BioBERTUMLS。六个 BLURB 生物医学基准上，BERTUMLS 比 BERT 好，知识密集问答提升最大；BioBERT 的提升则更复杂，说明基座模型已含大量生物医学知识时收益递减。用 GraphRAG 管线增强 LLaMA 3-8B 后，无需再训练，PubMedQA 准确率提升超过 3 点、BioASQ 提升 5 点，并提供透明、可多跳、易更新的知识访问。"
   },
   {
-    "id": "2612.36676",
-    "title": "GubRAG: Graph-Unified Bridge for Retrieval-Augmented Generation in Process Industry Settings",
-    "abstract": "Domain-specific chatbot applications have gained popularity since Retrieval-Augmented Generation (RAG) has enabled effective question answering over proprietary corpora. However, standard RAG struggles with queries requiring structured knowledge retrieval, such as traversing equipment hierarchies, identifying asset connections, or aggregating specifications across process streams. We present GubRAG, a hierarchical retrieval architecture that integrates a domain-specific knowledge graph as both a structured retrieval source and a search filter. We compare static and dynamic agentic workflows across four open-weight large language models. On GuBench, a benchmark of expert-validated question-answer pairs spanning five query categories, GubRAG achieves 91.7% overall accuracy with hierarchical hybrid retrieval contributing 23.4 percentage points on top of knowledge graph-integrated RAG. We additionally contribute a lightweight document processing pipeline with customized table extraction at significantly lower computational overhead. Our findings highlight that bridging structured knowledge graphs with RAG is highly beneficial for engineer-facing question answering in process industry settings.",
-    "summary": "标准 RAG 难以回答需要结构化知识检索的问题，比如遍历设备层级、识别资产连接或跨流程流聚合规格。GubRAG 是层次检索架构，把领域知识图谱同时当作结构化检索源和搜索过滤器；作者在四个开源权重 LLM 上比较静态与动态智能体工作流。在专家验证、覆盖五类查询的 GuBench 上，GubRAG 达到 91.7% 总体准确率，其中层次混合检索在知识图谱集成 RAG 之上贡献 23.4 个百分点；论文还给出轻量文档处理管线和定制表格抽取，计算开销显著更低。",
-    "date": "2026-12-22",
-    "published": "2026-12-22",
-    "updated": "2026-12-22",
+    "id": "2610.40971",
+    "title": "FieldGuideRAG: Image-Grounded GraphRAG for Fine-Grained Recognition with Vision-Language Models",
+    "abstract": "We present FieldGuideRAG, a training-free GraphRAG method in which a vision-language model, or VLM, recognizes fine-grained species by comparing the query with real photographs stored on the nodes of a knowledge graph. Multimodal GraphRAG systems describe each entity in text, and text conveys little of the visual detail that separates look-alike species. Our graph stores one photograph on every species node and links each species to its relatives, its geographic range and its ecological facts. A frozen VLM verifies the query against the photograph of each candidate node. FieldGuideRAG fuses the verification scores with the range edge and answers questions about the organism from the fact edges of the verified species. On CUB-200, a Wikidata graph and four iNaturalist domains, the node photograph improves verification over the species name on every graph, while text descriptions add little. Verification of the candidate pool exceeds a SigLIP retriever by up to 16 points, the range edge adds 7 to 19 points on iNaturalist, and answering from fact edges is correct on up to 89.5% of 28,820 ecological questions. The verification scores also detect queries whose species is missing from the graph. Graphs, prompts and code will be released.",
+    "summary": "多模态 GraphRAG 系统常用文本描述实体，但文本很难传递区分相似物种所需的视觉细节。FieldGuideRAG 是免训练 GraphRAG 方法：知识图谱每个物种节点存一张真实照片，并把物种连接到近亲、地理分布和生态事实；冻结的 VLM 把查询与每个候选节点的照片核验，作者将核验分数与分布边融合，并用通过核验物种的事实边回答问题。在 CUB-200、Wikidata 图和四个 iNaturalist 域上，节点照片在每个图上都比物种名称更能提升核验，文本描述几乎无增益；候选池核验比 SigLIP 检索器最多高 16 点，分布边在 iNaturalist 上再增 7–19 点，用事实边回答在 28,820 道生态问题中最高 89.5% 正确。核验分数还能检测图中缺物种的查询。",
+    "date": "2026-10-29",
+    "published": "2026-10-29",
+    "updated": "2026-10-29",
     "authors": [
-      "Zahra Bayramli",
-      "Elvin Mammadov",
-      "Ilhama Novruzova",
-      "Kamila Aliyeva",
-      "Mirakram Aghalarov"
+      "Jiacheng Ding",
+      "Yanliang Qi",
+      "Cong Guo",
+      "Peihua Mai"
     ],
     "categories": [
-      "cs.AI"
+      "cs.CV",
+      "cs.IR"
     ],
-    "url": "https://arxiv.org/abs/2612.36676",
-    "score": 6,
+    "url": "https://arxiv.org/abs/2610.40971",
+    "dblp": {
+      "url": "https://dblp.org/rec/journals/corr/abs-2610-40971",
+      "title": "FieldGuideRAG: Image-Grounded GraphRAG for Fine-Grained Recognition with Vision-Language Models",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2610.40971",
+      "arxiv_id": "2610.40971",
+      "authors": [
+        "Jiacheng Ding",
+        "Yanliang Qi",
+        "Cong Guo",
+        "Peihua Mai"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    "score": 13,
     "hits": [
-      "knowledge graph",
-      "rag"
+      "graphrag",
+      "knowledge graph"
     ],
-    "category": "流程工业应用",
-    "priority": "P2",
+    "category": "多模态图检索",
+    "priority": "P1",
     "keywords": [
-      "knowledge graph",
-      "rag"
+      "graphrag",
+      "knowledge graph"
     ],
-    "quick_summary": "流程工业的问题需要遍历设备层级、识别资产连接和跨流程聚合规格；GubRAG 把领域知识图谱同时用作结构化检索源和搜索过滤器，构建层次混合检索。",
-    "short": "GubRAG",
-    "problem": "标准 RAG 难以处理流程工业中需要遍历设备层级、识别资产连接、跨流程聚合规格的结构化知识查询。",
-    "method": "GubRAG 是层次检索架构：将领域知识图谱同时作为结构化检索源与搜索过滤器，并用层次混合检索；另提供轻量文档管线与定制表格抽取。",
-    "contribution": "在流程工业设置中把领域 KG 同时用于检索源和过滤器，并系统比较四个开源 LLM 上的静态与动态智能体工作流。",
-    "evidence": "专家验证的 GuBench（五类查询）上 91.7% 总体准确率；层次混合检索在 KG 集成 RAG 之上贡献 23.4 个百分点；文档处理与表格抽取开销显著更低。",
-    "limitations": "GuBench 是作者构建的专家验证集，泛化到其他工厂与设备体系仍需验证；知识图谱维护和抽取错误的影响需核对。",
-    "reading_order": "先看领域 KG 如何同时做检索源和过滤器，再看层次混合检索与智能体工作流比较；最后看 GuBench 与表格抽取开销。",
-    "reason": "标准 RAG 难以回答需要结构化知识检索的问题，比如遍历设备层级、识别资产连接或跨流程流聚合规格。GubRAG 是层次检索架构，把领域知识图谱同时当作结构化检索源和搜索过滤器；作者在四个开源权重 LLM 上比较静态与动态智能体工作流。在专家验证、覆盖五类查询的 GuBench 上，GubRAG 达到 91.7% 总体准确率，其中层次混合检索在知识图谱集成 RAG 之上贡献 23.4 个百分点；论文还给出轻量文档处理管线和定制表格抽取，计算开销显著更低。"
+    "quick_summary": "给每个物种节点存一张真实照片，用冻结 VLM 把查询与该节点照片逐一核验，再融合地理分布边并用事实边回答；文本描述几乎无增益。",
+    "short": "FieldGuideRAG",
+    "problem": "多模态 GraphRAG 常用文本描述实体，但文本几乎无法传递区分相似物种所需的视觉细节。",
+    "method": "每个物种节点存一张照片；冻结 VLM 将查询与候选照片核验，把核验分数与地理分布边融合；用被核验物种的事实边回答问题；免训练。",
+    "contribution": "把节点上的真实照片作为证据（而不是文本描述）接入图检索，并展示其用于物种识别、分布推理、生态问答和缺失物种检测。",
+    "evidence": "CUB-200、Wikidata 图和四个 iNaturalist 域：节点照片在每个图都优于物种名称，文本描述几乎无增益；核验候选池比 SigLIP 检索器最高高 16 点；分布边在 iNaturalist 上高 7–19 点；28,820 道生态问题最高 89.5% 正确。",
+    "limitations": "依赖每节点有照片的图；只在物种识别相关数据上评测，向其他视觉细粒度领域的迁移、照片版权与错误标注影响需核对。",
+    "reading_order": "先看物种节点如何存照片和边，再看 VLM 核验与分布融合；最后核对 CUB-200/iNaturalist 的对照和事实问答准确率。",
+    "reason": "多模态 GraphRAG 系统常用文本描述实体，但文本很难传递区分相似物种所需的视觉细节。FieldGuideRAG 是免训练 GraphRAG 方法：知识图谱每个物种节点存一张真实照片，并把物种连接到近亲、地理分布和生态事实；冻结的 VLM 把查询与每个候选节点的照片核验，作者将核验分数与分布边融合，并用通过核验物种的事实边回答问题。在 CUB-200、Wikidata 图和四个 iNaturalist 域上，节点照片在每个图上都比物种名称更能提升核验，文本描述几乎无增益；候选池核验比 SigLIP 检索器最多高 16 点，分布边在 iNaturalist 上再增 7–19 点，用事实边回答在 28,820 道生态问题中最高 89.5% 正确。核验分数还能检测图中缺物种的查询。"
   },
   {
-    "id": "2612.37853",
-    "title": "Multimodal Retrieval-Augmented Generation for Brazilian Regulatory Documents: A Case Study with Multi-Hop, Table and Image Questions",
-    "abstract": "Retrieval-augmented generation (RAG) is a natural approach for chatbots that answer questions about public regulations. Normative collections, however, constitute a particularly challenging domain because they usually combine running text with tables and figures, and their answers often depend on relations among acts spread across several documents. This paper investigates RAG for the regulatory documents of a Brazilian federal agency. We propose a pipeline that combines typed chunks with contextual descriptions, hybrid dense and sparse retrieval suited to the identifiers of normative acts, and an optional knowledge graph in which acronyms and full names of entities are unified. To evaluate the proposed pipeline, we developed a methodology to generate questions according to different user profiles and built a benchmark of 200 questions in Brazilian Portuguese, including multi-hop and multi-intent questions and questions that depend on tables and images. The proposed pipeline and RAG-Anything significantly outperformed four additional baselines in all metrics judged by an LLM, with the largest gaps on questions that depend on tables and on hard questions. Evidence from the knowledge graph did not significantly improve either pipeline.",
-    "summary": "公共监管文档问答是 RAG 的天然场景，但规范性文件常混合正文、表格和图片，答案还常依赖分散在多份文件中的法案之间的关系。论文研究巴西联邦机构监管文档的 RAG，提出结合带上下文描述的类型化 chunk、适配法规编号的稠密加稀疏混合检索，以及可选知识图谱（统一实体的缩写与全名）的管线；并开发按不同用户画像生成问题的方法，构建了 200 道巴西葡萄牙语问题的基准，含多跳、多意图和依赖表格或图片的问题。该管线与 RAG-Anything 在 LLM 评审的所有指标上均显著优于另外四个基线，在依赖表格和困难问题上差距最大；KG 证据对两条管线都没有显著提升。",
-    "date": "2026-12-22",
-    "published": "2026-12-22",
-    "updated": "2026-12-22",
+    "id": "2610.30710",
+    "title": "Automated Enrichment Analysis with GraphRAG: Efficient Multi-Database ORA Extraction and Biological Interpretation",
+    "abstract": "Over-representation analysis (ORA) is widely used to interpret gene-expression studies, but its outputs are often fragmented across gene-set databases and presented as flat term lists that obscure gene-level links among related enrichment signals. We propose Graph-Based Over-Representation Retrieval-Augmented Generation (GBOR-RAG), an integrated and traceable framework for ORA interpretation. GBOR-RAG represents heterogeneous gene-set databases as a unified term--gene knowledge graph, where shared genes connect related terms across sources. After graph-based ORA scoring, the framework retrieves a compact connected evidence subgraph that preserves both cross-database relationships and gene-level support. The subgraph conditions an LLM to generate biological interpretations, and we introduce a claim-level faithfulness metric to assess whether generated claims are supported by explicit evidence. Experiments show that graph-based ORA preserves conventional ORA results with high consistency (mean Pearson $r=0.997$) while reducing query time by a median of $37\\times$ (up to $48\\times$). The retrieved subgraphs average 36.8 nodes and achieve the highest overall integration score (4.12), and GBOR-RAG attains the highest claim-level faithfulness (0.90) among the compared systems. Adding a PubMed literature layer further improves the overall interpretation quality from 4.17 to 4.75.",
+    "summary": "过度代表性分析（ORA）常用于解释基因表达研究，但结果分散在多个基因集数据库，且以扁平的术语列表呈现，掩盖了相关富集信号之间的基因级联系。论文提出 Graph-Based Over-Representation Retrieval-Augmented Generation (GBOR-RAG)：把异构基因集数据库表示成统一的术语—基因知识图，共享基因连接不同来源的相关术语；在图上做 ORA 评分后，检索保留跨库关系和基因级支持的紧凑连通证据子图，用子图条件化 LLM 生成生物学解释，并提出 claim 级忠实度指标衡量生成陈述是否有明确证据支持。实验上，图版 ORA 与传统结果高度一致（平均 Pearson r = 0.997），同时查询时间中位减少 37 倍（最多 48 倍）；检索子图平均 36.8 个节点，整体整合分最高 4.12，claim 级忠实度最高 0.90；加入 PubMed 文献层后整体解读质量从 4.17 提升到 4.75。",
+    "date": "2026-10-22",
+    "published": "2026-10-22",
+    "updated": "2026-10-22",
     "authors": [
-      "Thiago B. Pereira",
-      "Maria Laura P. V. Lima",
-      "Frederico L. Strey",
-      "Elaine C. R. de Oliveira",
-      "Frederico G. A. Comério",
-      "Hilário T. A. de Oliveira",
-      "Thiago M. Paixão"
+      "Guangcan Li",
+      "Shuyuan Zheng",
+      "Jiayao Liu",
+      "Shigeto Seno",
+      "Makoto Onizuka"
     ],
     "categories": [
       "cs.IR",
-      "cs.CL"
+      "cs.DB"
     ],
-    "url": "https://arxiv.org/abs/2612.37853",
-    "score": 6,
+    "url": "https://arxiv.org/abs/2610.30710",
+    "dblp": {
+      "url": "https://dblp.org/rec/journals/corr/abs-2610-30710",
+      "title": "Automated Enrichment Analysis with GraphRAG: Efficient Multi-Database ORA Extraction and Biological Interpretation",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2610.30710",
+      "arxiv_id": "2610.30710",
+      "authors": [
+        "Guangcan Li",
+        "Shuyuan Zheng",
+        "Jiayao Liu",
+        "Shigeto Seno",
+        "Makoto Onizuka"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    "score": 14,
     "hits": [
+      "graphrag",
       "knowledge graph",
       "rag"
     ],
-    "category": "监管文档多模态 RAG",
+    "category": "生物信息学应用",
+    "priority": "P1",
+    "keywords": [
+      "graphrag",
+      "knowledge graph",
+      "rag"
+    ],
+    "quick_summary": "把异构基因集数据库建成统一的术语—基因知识图，做图上的 ORA 评分后取紧凑连通证据子图交给 LLM 解读，并引入 claim 级忠实度指标。",
+    "short": "GBOR-RAG",
+    "problem": "ORA 的结果分散在多个基因集数据库且是扁平术语列表，掩盖了相关富集信号间的基因级联系，也难追溯证据。",
+    "method": "GBOR-RAG 把异构基因集数据库建成统一术语—基因知识图，做图上的 ORA 评分，再取紧凑连通证据子图条件化 LLM 做解读，并加 claim 级忠实度指标。",
+    "contribution": "把 ORA 结果重组成带跨库关系与基因级证据的图检索问题，并给出可检验生成陈述是否有证据支持的忠实度度量。",
+    "evidence": "图版 ORA 与传统结果平均 Pearson r=0.997，查询时间中位快 37 倍（最多 48 倍）；子图平均 36.8 节点、整合分 4.12；claim 级忠实度 0.90；加 PubMed 层后解读质量 4.17→4.75。",
+    "limitations": "领域特定；LLM 解读质量与忠实度分数依赖评审方式，图构建和数据库更新成本、跨物种与跨数据类型泛化需核对。",
+    "reading_order": "先看术语—基因图和子图检索，再看 claim 级忠实度怎么算；最后检查 ORA 一致性、查询时间和 PubMed 层增益。",
+    "reason": "过度代表性分析（ORA）常用于解释基因表达研究，但结果分散在多个基因集数据库，且以扁平的术语列表呈现，掩盖了相关富集信号之间的基因级联系。论文提出 Graph-Based Over-Representation Retrieval-Augmented Generation (GBOR-RAG)：把异构基因集数据库表示成统一的术语—基因知识图，共享基因连接不同来源的相关术语；在图上做 ORA 评分后，检索保留跨库关系和基因级支持的紧凑连通证据子图，用子图条件化 LLM 生成生物学解释，并提出 claim 级忠实度指标衡量生成陈述是否有明确证据支持。实验上，图版 ORA 与传统结果高度一致（平均 Pearson r = 0.997），同时查询时间中位减少 37 倍（最多 48 倍）；检索子图平均 36.8 个节点，整体整合分最高 4.12，claim 级忠实度最高 0.90；加入 PubMed 文献层后整体解读质量从 4.17 提升到 4.75。"
+  },
+  {
+    "id": "2610.37237",
+    "title": "GraphRAGProv: GraphRAG Meets How-Provenance",
+    "abstract": "GraphRAG systems often use knowledge graphs to retrieve relevant context for an LLM that produces the final answer. That makes answers more inscrutable and therefore less appealing for domains where transparency is paramount. We present GraphRAGProv, an architecture that executes SPARQL queries over source-grounded RDF graphs to compute answers and their how-provenance polynomials. These polynomials record which statement occurrences were used and how they were combined. Because each occurrence is linked to its source text, users can follow these links to check whether the extracted statements reflect the text and whether the query combines them to answer the question. Querying thereby becomes a way to inspect and evaluate the text-to-graph transformation. Our interactive demo examines 400 cases from two multi-hop QA benchmarks, revealing extraction and query errors even when the final answer is correct.",
+    "summary": "GraphRAG 用知识图谱为 LLM 取上下文，最终答案因此更难审查，在对透明度要求高的领域不具吸引力。GraphRAGProv 是一个架构：在源文本落地的 RDF 图上执行 SPARQL 查询，计算答案及其 how-provenance 多项式；多项式记录使用了哪些语句出现以及如何组合。因为每个出现都链接到其来源文本，用户可以顺着链接检查抽取语句是否忠实于原文、查询如何组合它们回答原问题；查询因此成为检查和评估文本到图转换的一种方式。交互式演示在来自两个多跳 QA 基准的 400 个案例上发现，即使最终答案正确，也可能存在抽取和查询错误。",
+    "date": "2026-10-27",
+    "published": "2026-10-27",
+    "updated": "2026-10-27",
+    "authors": [
+      "Wadie El Amrani",
+      "Luis Galárraga"
+    ],
+    "categories": [
+      "cs.AI",
+      "cs.DB"
+    ],
+    "url": "https://arxiv.org/abs/2610.37237",
+    "dblp": {
+      "url": "https://dblp.org/rec/journals/corr/abs-2610-37237",
+      "title": "GraphRAGProv: GraphRAG Meets How-Provenance",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2610.37237",
+      "arxiv_id": "2610.37237",
+      "authors": [
+        "Wadie El Amrani",
+        "Luis Galárraga"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    "score": 9,
+    "hits": [
+      "graphrag"
+    ],
+    "category": "溯源与可解释性",
     "priority": "P2",
     "keywords": [
+      "graphrag"
+    ],
+    "quick_summary": "在源文本落地的 RDF 图上执行 SPARQL，计算答案的 how-provenance 多项式，从而追溯每条语句来自哪段原文、如何组合出回答。",
+    "short": "GraphRAGProv",
+    "problem": "GraphRAG 的知识图谱检索让最终答案更难审查，透明度要求高的领域无法确认答案用了哪些语句、它们是否忠实原文。",
+    "method": "在源文本落地的 RDF 图上执行 SPARQL，计算答案的 how-provenance 多项式；每个语句出现链接回原文，用户可追踪并审查抽取与查询过程。",
+    "contribution": "把 how-provenance 引入 GraphRAG，使最终答案可追踪到语句出现和原文，并支持对 text-to-graph 转换的检查。",
+    "evidence": "在来自两个多跳 QA 基准的 400 个案例上（交互式演示），发现即使最终答案正确也存在抽取和查询错误。",
+    "limitations": "需要 SPARQL 与源文本落地的 RDF 表达，依赖抽取质量；摘要未给端到端答题准确率或可扩展性评测。",
+    "reading_order": "先看 how-provenance 多项式记录什么，再看 SPARQL 如何计算与回溯；最后看 400 案例中的抽取、查询错误例子。",
+    "reason": "GraphRAG 用知识图谱为 LLM 取上下文，最终答案因此更难审查，在对透明度要求高的领域不具吸引力。GraphRAGProv 是一个架构：在源文本落地的 RDF 图上执行 SPARQL 查询，计算答案及其 how-provenance 多项式；多项式记录使用了哪些语句出现以及如何组合。因为每个出现都链接到其来源文本，用户可以顺着链接检查抽取语句是否忠实于原文、查询如何组合它们回答原问题；查询因此成为检查和评估文本到图转换的一种方式。交互式演示在来自两个多跳 QA 基准的 400 个案例上发现，即使最终答案正确，也可能存在抽取和查询错误。"
+  },
+  {
+    "id": "2610.28216",
+    "title": "A Multimodal Engineering GraphRAG Framework for Post-Wind-Event Building Assessment and Recovery Inference",
+    "abstract": "Post-event building assessment requires linking observed physical damage to its consequences for safety, habitability, functionality, and recovery. Yet post-disaster evidence is often heterogeneous, incomplete, and distributed across images and reconnaissance reports, while recovery models typically require structured engineering inputs. This study develops a multimodal engineering Graph Retrieval-Augmented Generation (GraphRAG) framework that connects post-wind-event damage evidence to physical consequences, building-condition states, recovery actions, and downtime. Image- and text-based evidence is transformed into a provenance-preserving, component-level representation distinguishing confirmed damage, explicit negative evidence, unresolved conditions, and temporary measures. Graph-aligned retrieval combines comparable building scenarios with explicit engineering relationships, while compatibility, contradiction, evidence-precedence, and abstention mechanisms constrain inference under partial observability. Recovery actions are derived from supported damage-consequence relationships, and downtime uncertainty is propagated through an action-dependency network using Monte Carlo simulation. The framework is demonstrated for tornado-affected low-rise residential buildings using reconnaissance and image-based evidence. Comparisons with BaselineRAG and Structured Baseline RAG show improved agreement for key building-condition and recovery outcomes, together with traceable engineering reasoning and preserved evidence provenance. Ablation analyses demonstrate the contributions of engineering context, evidence safeguards, and graph-path traversal. The results support transparent, recovery-oriented assessment from incomplete multimodal post-event evidence.",
+    "summary": "灾后建筑评估要把观察到的物理损伤与其对安全、可居住性、功能恢复的后果联系起来，但灾后证据常异质、不完整且分散在图像与勘察报告中，而恢复模型通常需要结构化工程输入。论文提出多模态工程 GraphRAG 框架：把图像与文本证据转成保留来源的组件级表示，区分已确认损伤、显式负面证据、未解决状况和临时措施；图对齐检索结合可比建筑场景与显式工程关系，并用相容性、矛盾、证据优先级和弃答机制约束在部分可观测下的推断。恢复行动由有支持的损伤—后果关系导出，停工时间的不确定性通过行动依赖网络用蒙特卡洛模拟传播。以受龙卷风影响的低层住宅为示例（勘察与图像证据），与 BaselineRAG、Structured Baseline RAG 比较，关键建筑状态与恢复结果的一致性更好，同时提供可追踪的工程推理和保留证据来源；消融显示工程上下文、证据保护机制和路径遍历的贡献。",
+    "date": "2026-10-20",
+    "published": "2026-10-20",
+    "updated": "2026-10-20",
+    "authors": [
+      "Seyedeh Fatemeh Mirfakhar",
+      "Reda Snaiki",
+      "Rocio Lilen Segura"
+    ],
+    "categories": [
+      "physics.app-ph",
+      "cs.SE"
+    ],
+    "url": "https://arxiv.org/abs/2610.28216",
+    "dblp": {
+      "url": "https://dblp.org/rec/journals/corr/abs-2610-28216",
+      "title": "A Multimodal Engineering GraphRAG Framework for Post-Wind-Event Building Assessment and Recovery Inference",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2610.28216",
+      "arxiv_id": "2610.28216",
+      "authors": [
+        "Seyedeh Fatemeh Mirfakhar",
+        "Reda Snaiki",
+        "Rocio L. Segura"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    "score": 9,
+    "hits": [
+      "graphrag",
+      "rag"
+    ],
+    "category": "灾后建筑评估",
+    "priority": "P2",
+    "keywords": [
+      "graphrag",
+      "rag"
+    ],
+    "quick_summary": "把风灾后的损伤图像与报告转成保留来源、组件级的证据表示，与工程关系一起检索；用相容性、矛盾、证据优先级和弃答约束推断恢复行动与停工时间。",
+    "short": "Multimodal Engineering GraphRAG",
+    "problem": "灾后证据异质、不完整且分散在图像与报告里，恢复模型却需要结构化工程输入；如何从不完整证据可靠地评估建筑状态和恢复行动。",
+    "method": "把图像与文本证据转成保留来源的组件级表示（确认损伤、显式负面证据、未解决、临时措施），做图对齐检索并加相容性、矛盾、证据优先级、弃答约束；从损伤—后果关系导出恢复行动，用蒙特卡洛在行动依赖网络上传播停工时间不确定性。",
+    "contribution": "将多模态工程 GraphRAG 用于灾后建筑评估，显式处理部分可观测与证据冲突，并给出可追踪的推理与不确定性传播。",
+    "evidence": "龙卷风低层住宅案例中，与 BaselineRAG 和 Structured Baseline RAG 比较，关键建筑状态和恢复结果一致性更好；消融显示工程上下文、证据保护机制与图路径遍历均有贡献；摘要未列具体数值。",
+    "limitations": "仅为龙卷风低层住宅的示例验证；其他灾种、地区与更多建筑类型的外推、专家验证和输入证据缺失程度的影响需核对。",
+    "reading_order": "先看组件级证据表示如何区分四类状态，再看带冲突、弃答约束的检索与推理；最后看恢复行动、停工时间和消融。",
+    "reason": "灾后建筑评估要把观察到的物理损伤与其对安全、可居住性、功能恢复的后果联系起来，但灾后证据常异质、不完整且分散在图像与勘察报告中，而恢复模型通常需要结构化工程输入。论文提出多模态工程 GraphRAG 框架：把图像与文本证据转成保留来源的组件级表示，区分已确认损伤、显式负面证据、未解决状况和临时措施；图对齐检索结合可比建筑场景与显式工程关系，并用相容性、矛盾、证据优先级和弃答机制约束在部分可观测下的推断。恢复行动由有支持的损伤—后果关系导出，停工时间的不确定性通过行动依赖网络用蒙特卡洛模拟传播。以受龙卷风影响的低层住宅为示例（勘察与图像证据），与 BaselineRAG、Structured Baseline RAG 比较，关键建筑状态与恢复结果的一致性更好，同时提供可追踪的工程推理和保留证据来源；消融显示工程上下文、证据保护机制和路径遍历的贡献。"
+  },
+  {
+    "id": "2612.33760",
+    "title": "ThreadAtlas: A Provenance-Preserving Knowledge Graph Framework for Retrieval-Augmented Generation",
+    "abstract": "Language model constructed knowledge graphs increasingly power retrieval-augmented generation (RAG), yet fact extraction, entity merging, and summarization frequently sever claims from their supporting evidence, obstructing model and human verification. We present ThreadAtlas, a provenance-preserving graph architecture where individual documents retain ownership of their entities, narratives, and verbatim facts, with every quotation programmatically anchored in the source text. Claim-free parent nodes link coreferent entities across documents without detaching assertions from their origin. Retrieval fuses dense and keyword search across graph records and raw text, expanding via identity and structural links to pack records with their source passages into the reader context. Rendering the store as a wiki further allows users to audit any entity or claim directly against its source. At a 2,000-token budget on LongMemEval, ThreadAtlas outperforms standard RAG by 3.8 points on isolated histories and by 11.6 points (45.2% vs. 33.6%) across 24,071 pooled documents, exceeding standard RAG even at six times the context budget, while hybrid text search gives no gain and multi-hop traversal adds 0.2 points. Under public OmniMemEval and GraphRAG-Bench protocols, ThreadAtlas scores 88.90% (LoCoMo), 87.00% (LongMemEval), 64.34 (Novel), and 74.37 (Medical), demonstrating that RAG graph efficacy stems primarily from auditable evidence representation rather than traversal depth.",
+    "summary": "语言模型构建的知识图在 RAG 中日益常见，但事实抽取、实体合并和摘要常把主张与支持证据割裂，阻碍模型和人工核验。ThreadAtlas 是保留来源的图架构：每份文档保留对其实体、叙述和逐字事实的所有权，每条引用都程序化锚定在源文本；无主张的父节点链接跨文档的同指实体，而不断言从其来源脱离。检索融合对图记录与原文的稠密和关键词搜索，通过 identity 与结构链接扩展，把记录连同源段落放进读者上下文；还能把存储渲染成 wiki 供用户直接对照原文审计任一实体或主张。2,000-token 预算的 LongMemEval 上，比标准 RAG 在隔离历史高 3.8 点，在 24,071 篇池化文档上高 11.6 点（45.2% vs 33.6%），甚至在标准 RAG 六倍上下文预算时仍超过它；但混合文本搜索无增益、多跳遍历仅加 0.2 点。公开 OmniMemEval 与 GraphRAG-Bench 协议下得分 88.90%（LoCoMo）、87.00%（LongMemEval）、64.34（Novel）、74.37（Medical）。",
+    "date": "2026-12-21",
+    "published": "2026-12-21",
+    "updated": "2026-12-21",
+    "authors": [
+      "Justin Hoffman",
+      "Xing Fang"
+    ],
+    "categories": [
+      "cs.AI",
+      "cs.IR"
+    ],
+    "url": "https://arxiv.org/abs/2612.33760",
+    "score": 14,
+    "hits": [
+      "graphrag",
       "knowledge graph",
       "rag"
     ],
-    "quick_summary": "巴西联邦机构监管文档混合正文、表格和图片，且答案需跨文件关联法案；论文用类型化 chunk + 混合检索 + 可选 KG 做流水线，并构建 200 题葡萄牙语基准。",
-    "short": "Brazilian Regulatory RAG",
-    "problem": "监管文档混合正文、表格和图片，且答案依赖跨文档法案关系，常规 RAG 和其他基线难以处理多跳、表格与图片问题。",
-    "method": "带上下文描述的类型化 chunk、适配法规编号的稠密加稀疏混合检索、可选知识图谱（统一缩写与全名）；用不同用户画像生成问题并构建 200 题葡萄牙语基准。",
-    "contribution": "给出面向巴西监管文档的多模态 RAG 管线，并贡献覆盖多跳、多意图、表格与图片问题的评测基准。",
-    "evidence": "200 题基准上，所提管线与 RAG-Anything 在 LLM 评判的所有指标上显著优于另外四个基线；表格依赖与难问题差距最大；KG 证据无显著提升。",
-    "limitations": "仅一个巴西联邦机构；LLM 评审指标可能带偏差，KG 无显著增益也说明图结构未必适用所有监管语料，需复核。",
-    "reading_order": "先看类型化 chunk 与混合检索如何处理法规编号和表格，再看 200 题基准的设置；最后核对 KG 消融和评审结果。",
-    "reason": "公共监管文档问答是 RAG 的天然场景，但规范性文件常混合正文、表格和图片，答案还常依赖分散在多份文件中的法案之间的关系。论文研究巴西联邦机构监管文档的 RAG，提出结合带上下文描述的类型化 chunk、适配法规编号的稠密加稀疏混合检索，以及可选知识图谱（统一实体的缩写与全名）的管线；并开发按不同用户画像生成问题的方法，构建了 200 道巴西葡萄牙语问题的基准，含多跳、多意图和依赖表格或图片的问题。该管线与 RAG-Anything 在 LLM 评审的所有指标上均显著优于另外四个基线，在依赖表格和困难问题上差距最大；KG 证据对两条管线都没有显著提升。"
+    "category": "溯源知识图",
+    "priority": "P1",
+    "keywords": [
+      "graphrag",
+      "knowledge graph",
+      "rag"
+    ],
+    "quick_summary": "让每份文档拥有自己的实体与逐字事实、引用程序化锚回原文；跨文档的实体链接挂在无主张的父节点上。评测显示增益主要来自可审计的证据表示，而非遍历深度。",
+    "short": "ThreadAtlas",
+    "problem": "语言模型构建知识图时的抽取、实体合并和摘要常把主张与支持证据割裂，模型和人都难以核验。",
+    "method": "ThreadAtlas 让文档保留实体、叙述、逐字事实所有权，引用程序化锚定原文；无主张父节点跨文档链接同指实体；检索融合稠密与关键词、用 identity 与结构链接扩展，记录带源段落入上下文；可渲染成 wiki 审计。",
+    "contribution": "提出保留来源的图架构，并用评测说明 RAG 图有效性的主要来源是可审计的证据表示，而非图遍历深度。",
+    "evidence": "2,000-token 预算 LongMemEval：隔离历史较标准 RAG 高 3.8 点，24,071 篇池化高 11.6 点（45.2% vs 33.6%），超过六倍上下文的 RAG；混合文本搜索与多跳遍历几乎无增益（+0.2）；OmniMemEval/GraphRAG-Bench 得分 88.90/87.00/64.34/74.37。",
+    "limitations": "架构需要维护逐字引用锚点和跨文档实体链接的准确性；基准集中在记忆与长上下文 QA，多跳遍历收益有限，真实语料更新和规模成本需核对。",
+    "reading_order": "先看文档所有权与引用锚定的设计，再对照“加与不加多跳遍历”和混合检索的消融；最后看不同协议的结果。",
+    "reason": "语言模型构建的知识图在 RAG 中日益常见，但事实抽取、实体合并和摘要常把主张与支持证据割裂，阻碍模型和人工核验。ThreadAtlas 是保留来源的图架构：每份文档保留对其实体、叙述和逐字事实的所有权，每条引用都程序化锚定在源文本；无主张的父节点链接跨文档的同指实体，而不断言从其来源脱离。检索融合对图记录与原文的稠密和关键词搜索，通过 identity 与结构链接扩展，把记录连同源段落放进读者上下文；还能把存储渲染成 wiki 供用户直接对照原文审计任一实体或主张。2,000-token 预算的 LongMemEval 上，比标准 RAG 在隔离历史高 3.8 点，在 24,071 篇池化文档上高 11.6 点（45.2% vs 33.6%），甚至在标准 RAG 六倍上下文预算时仍超过它；但混合文本搜索无增益、多跳遍历仅加 0.2 点。公开 OmniMemEval 与 GraphRAG-Bench 协议下得分 88.90%（LoCoMo）、87.00%（LongMemEval）、64.34（Novel）、74.37（Medical）。"
+  },
+  {
+    "id": "2612.31845",
+    "title": "PocketGraph: Just-in-Time Knowledge Graphs for Efficient RAG",
+    "abstract": "Graph retrieval-augmented generation (GraphRAG) has emerged as a powerful paradigm for equipping large language models with relational knowledge stored in graphs to support multi-hop reasoning. A central challenge is how to construct these knowledge graphs efficiently. Most methods build the graph upfront, before observing a single user query, incurring substantial costs to extract and store knowledge that subsequent queries may never use. We present PocketGraph, a lightweight GraphRAG method that requires no upfront graph construction and builds a lean graph on the fly, deciding when to build, use, and adapt it based on the query demand. To do so, a query router inspired by online caching, together with a simple rule that grows the graph around its most central entities, maintains a compact memory of highly reusable knowledge and controls the cumulative cost across graph construction, retrieval, and query answering. On query streams derived from diverse multi-hop question-answering benchmarks and real-world timestamped search logs, PocketGraph maintains competitive answer quality while storing at least 71% fewer relations than established graph construction methods and reduces total tokens for answering, retrieval, and online graph construction combined by up to 23% relative to standard RAG. Its savings grow as queries concentrate on recurring topics and adapt as user interests shift, enabling progressively more token-efficient GraphRAG over time with a small, slowly growing storage overhead.",
+    "summary": "GraphRAG 的关键挑战是如何高效建图；多数方法在观察第一条用户查询前就预先构图，为后续可能从不使用的知识付出抽取与存储成本。PocketGraph 是轻量 GraphRAG 方法，不预先构图，而是在需要时即时建一张精简图：用受在线缓存启发的查询路由，加一条围绕最中心实体长图的简单规则，决定何时构建、使用和调整图；它维持对高度可复用知识的紧凑记忆，并控制构图、检索与答题的累计成本。在来自多个多跳 QA 基准的查询流和真实带时间戳搜索日志上，PocketGraph 保持有竞争力的回答质量，同时比已有构图方法少存至少 71% 的关系，并把答题、检索与在线构图的总 token 相对标准 RAG 最多减少 23%。查询越集中于常出现的话题，节省越大；兴趣转移时也能适应，存储增长缓慢。",
+    "date": "2026-12-19",
+    "published": "2026-12-19",
+    "updated": "2026-12-19",
+    "authors": [
+      "Senem Işık",
+      "Nina Mishra",
+      "Supriya Nagesh",
+      "Amin Saberi",
+      "Tal Wagner"
+    ],
+    "categories": [
+      "cs.IR"
+    ],
+    "url": "https://arxiv.org/abs/2612.31845",
+    "score": 10,
+    "hits": [
+      "graphrag",
+      "rag"
+    ],
+    "category": "即时构图与效率",
+    "priority": "P1",
+    "keywords": [
+      "graphrag",
+      "rag"
+    ],
+    "quick_summary": "没有预先建图：用网页缓存式的查询路由决定何时构建、使用和调整一张精简图，只在查询需求出现时围绕最中心实体长图，维持高复用知识的小记忆。",
+    "short": "PocketGraph",
+    "problem": "多数 GraphRAG 方法在查询到来前预先构图，为后续可能永远不会被使用的知识付出抽取和存储成本。",
+    "method": "PocketGraph 不预构图：在线缓存启发的查询路由决定何时构建、使用、调整图；一条简单规则围绕最中心实体增长一张精简图；维护高复用知识的小记忆并控制累计成本。",
+    "contribution": "把 GraphRAG 构图从一次性预建变成按查询需求驱动的增量、可复用过程，在质量与 token、存储成本间取得更好平衡。",
+    "evidence": "多个多跳 QA 基准查询流与真实带时间戳搜索日志上，质量有竞争力；比已有构图方法少存至少 71% 关系；相对标准 RAG 总 token（答题、检索、在线构图）最多减 23%。",
+    "limitations": "依赖查询流的重复性与兴趣局部性；单条查询需在线构图可能增延迟，冷启动与兴趣突变下的表现和健康性需核对。",
+    "reading_order": "先看查询路由的缓存类比与何时构图的规则，再看图如何围绕中心实体增长；最后对照存储量、总 token 与质量。",
+    "reason": "GraphRAG 的关键挑战是如何高效建图；多数方法在观察第一条用户查询前就预先构图，为后续可能从不使用的知识付出抽取与存储成本。PocketGraph 是轻量 GraphRAG 方法，不预先构图，而是在需要时即时建一张精简图：用受在线缓存启发的查询路由，加一条围绕最中心实体长图的简单规则，决定何时构建、使用和调整图；它维持对高度可复用知识的紧凑记忆，并控制构图、检索与答题的累计成本。在来自多个多跳 QA 基准的查询流和真实带时间戳搜索日志上，PocketGraph 保持有竞争力的回答质量，同时比已有构图方法少存至少 71% 的关系，并把答题、检索与在线构图的总 token 相对标准 RAG 最多减少 23%。查询越集中于常出现的话题，节省越大；兴趣转移时也能适应，存储增长缓慢。"
+  },
+  {
+    "id": "2612.22469",
+    "title": "QuERA: LLM-Augmented Selective Noise Detection for Cost-Aware Knowledge Graph Quality Assurance",
+    "abstract": "Knowledge graphs (KGs) support many applications, such as question answering, recommendation systems, and retrieval-augmented generation. However, they often contain semantic noise, which refers to incorrect but seemingly reasonable facts (triples). Detecting these errors at scale is difficult because manual verification requires significant time. Although tri-embedding ensembles such as TREND (Tri-embedding Noise Detection) improve automated detection, they have various limitations: (i) they rely only on structural embedding signals and overlook the world knowledge captured by large language models (LLMs); (ii) they produce uncalibrated scores and cannot express uncertainty; and (iii) they require manual review of all flagged triples, keeping review costs proportional to the number of flagged triples. This study introduces QuERA, a neuro-symbolic detector that combines LLMs with KG reasoning. QuERA (a) combines KG embeddings with a retrieval-augmented LLM-based evidence verifier, (b) estimates the probability of noise and the level of uncertainty using a deep ensemble, and (c) uses a selective-routing strategy to forward only uncertain triples for further review. QuERA is evaluated on FB13 and WN11 using 10%, 20%, and 40% injected semantic noise. It achieves an average detection accuracy of 90.7%, outperforming TREND (87.1%) and KG-BERT (86.4%), with greater improvements at higher noise levels. It also reduces the Expected Reliability Error from 8.7% to 2.3%, nearly halves the Area Under the Risk-Coverage Curve (AURC) from 0.062 to 0.030 compared with a confidence-based approach, and reduces the number of triples requiring review by 60-68% while maintaining high KG accuracy after review. QuERA thus advances cost-aware, trustworthy KG quality assurance and operationalizes the LLM-based validation direction that prior work identified as future research.",
+    "summary": "知识图谱常含语义噪声——不正确但看似合理的事实三元组，规模化检测困难。三嵌入集成 TREND 等自动检测已有改进，但只用结构嵌入、忽略 LLM 的世界知识；分数未校准、无法表达不确定性；所有被标记三元组都需人工复核，成本与标记数成正比。QuERA 是神经符号检测器：结合 KG 嵌入与检索增强的 LLM 证据核验器；用深度集成估计噪声概率与不确定性水平；采用选择性路由只把不确定的三元组送去进一步人工复核。在 FB13 与 WN11 上分别注入 10%、20%、40% 语义噪声，QuERA 平均检测准确率 90.7%，高于 TREND 的 87.1% 与 KG-BERT 的 86.4%，噪声注入越高提升越大；同时把 Expected Reliability Error 从 8.7% 降至 2.3%，AURC 从 0.062 降至 0.030，需复核的三元组数减少 60–68%，复核后仍保持高 KG 准确率。",
+    "date": "2026-12-14",
+    "published": "2026-12-14",
+    "updated": "2026-12-14",
+    "authors": [
+      "Haji Gul",
+      "Piotr Koniusz"
+    ],
+    "categories": [
+      "cs.LG",
+      "cs.AI"
+    ],
+    "url": "https://arxiv.org/abs/2612.22469",
+    "score": 5,
+    "hits": [
+      "knowledge graph"
+    ],
+    "category": "知识图谱质量",
+    "priority": "P2",
+    "keywords": [
+      "knowledge graph"
+    ],
+    "quick_summary": "把 KG 嵌入与检索增强的 LLM 证据核验器结合，用深度集成估计噪声概率与不确定性，只把不确定的三元组送人工复核。",
+    "short": "QuERA",
+    "problem": "KG 含大量语义噪声但人工检测贵；现有三嵌入集成只用结构信号、分数未校准无法表达不确定性，且要复核所有被标记三元组。",
+    "method": "QuERA 结合 KG 嵌入与检索增强 LLM 证据核验器，用深度集成估计噪声概率与不确定性，并用选择性路由只把不确定三元组送人工复核。",
+    "contribution": "把 LLM 证据核验引入 KG 噪声检测，并用不确定性驱动选择性复核，实现成本感知的知识图谱质量保障。",
+    "evidence": "FB13/WN11 注入 10/20/40% 语义噪声：平均检测准确率 90.7% 对 TREND 87.1%、KG-BERT 86.4%，高噪声下提升更大；Expected Reliability Error 8.7%→2.3%；AURC 0.062→0.030；复核三元组数减少 60–68% 且复核后 KG 准确率仍高。",
+    "limitations": "在两个 KG 基准上做人工注入噪声评测；真实噪声分布、检索增强核验的 LLM 成本与延迟、跨 KG 结构泛化需核对。",
+    "reading_order": "先看 QuERA 如何组合 KG 嵌入与 LLM 证据核验，再看不确定性估计与选择性路由；最后核对噪声检测指标和复核成本。",
+    "reason": "知识图谱常含语义噪声——不正确但看似合理的事实三元组，规模化检测困难。三嵌入集成 TREND 等自动检测已有改进，但只用结构嵌入、忽略 LLM 的世界知识；分数未校准、无法表达不确定性；所有被标记三元组都需人工复核，成本与标记数成正比。QuERA 是神经符号检测器：结合 KG 嵌入与检索增强的 LLM 证据核验器；用深度集成估计噪声概率与不确定性水平；采用选择性路由只把不确定的三元组送去进一步人工复核。在 FB13 与 WN11 上分别注入 10%、20%、40% 语义噪声，QuERA 平均检测准确率 90.7%，高于 TREND 的 87.1% 与 KG-BERT 的 86.4%，噪声注入越高提升越大；同时把 Expected Reliability Error 从 8.7% 降至 2.3%，AURC 从 0.062 降至 0.030，需复核的三元组数减少 60–68%，复核后仍保持高 KG 准确率。"
   },
   {
     "id": "2404.16130",
