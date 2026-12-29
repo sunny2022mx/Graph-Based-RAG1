@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beyond Vector Search: Comparing Classical RAG with Hybrid GraphRAG for Climate Science Q\&amp;A · GraphRAG 研究速递</title>
+<meta name="description" content="跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/graphrag.css"></head>
+<body><header class="masthead">
+<div class="masthead-kicker">A research digest for Graph-Based Retrieval-Augmented Generation</div>
+<div class="masthead-row"><a class="brand" href="../index.html">GraphRAG 研究速递</a>
+<div class="masthead-meta"><span>第 2026-12-29 期</span><span>每日更新 · 北京时间 09:00 启动检索</span></div></div>
+</header><nav class="site-nav" aria-label="主导航"><a class="nav-link" href="../index.html">头版</a><a class="nav-link" href="../issues/2026-12-29.html">本期速递</a><a class="nav-link" href="../pages/catalog.html">论文目录</a><a class="nav-link" href="../pages/dblp.html">DBLP 论文库</a><a class="nav-link" href="../pages/timeline.html">时间线</a><span class="nav-streak">◆ 连续追踪 <b data-streak>0</b> 天</span></nav>
+<main><article class="detail-wrap" data-pid="2608.28766"><div class="detail">
+<div class="kicker">气候科学应用 · P2 · arXiv 2026-08-28</div>
+<h1>Beyond Vector Search: Comparing Classical RAG with Hybrid GraphRAG for Climate Science Q\&amp;A</h1><p class="meta">Daniel Naiff, Ronnie Alves, Gustavo Pinto</p>
+<div class="paper-actions"><a href="https://arxiv.org/abs/2608.28766">arXiv 原文</a><a href="https://dblp.org/rec/journals/corr/abs-2608-28766">DBLP · CoRR 2026</a> <a href="https://doi.org/10.48550/ARXIV.2608.28766">DOI ↗</a></div>
+<h2>快速摘要</h2><p>传统 RAG 把文档孤立处理，无法捕捉复杂科学语料中概念间的层次关系，在气候学这类概念依赖常跨多篇文章的领域会损害答案质量。论文提出混合架构，把向量检索与 GraphRAG、Leiden 社区发现和交叉编码器重排结合起来；作者报告相对经典 RAG 在上下文相关性上提升 160%、上下文召回率上提升 177%，认为统一局部与全局检索显著优于孤立文本片段的方式。</p><h2>核心问题</h2><p>传统 RAG 将文档孤立处理，无法捕捉气候学概念间跨多篇文章的层次依赖。</p><h2>方法怎么做</h2><p>向量检索、GraphRAG、Leiden 社区发现与 cross-encoder 重排的混合架构，统一局部与全局检索。</p><h2>主要贡献</h2><p>给出气候科学问答的混合 GraphRAG 架构并报告相对经典 RAG 的上下文相关性和召回增益。</p><h2>证据和实验</h2><p>作者报告相对经典 RAG，上下文相关性提升 160%、上下文召回率提升 177%。</p><h2>边界与风险</h2><p>摘要仅四句且未列数据集、基线配置与端到端答案评测；160% 与 177% 是相对指标，需核对统计与是否只评了上下文。</p><h2>建议阅读顺序</h2><p>先看混合管线如何结合向量与图社区，再看上下文相关性、召回率的定义与基线口径。</p><details><summary>查看作者摘要原文</summary><p lang="en">Traditional Retrieval-Augmented Generation (RAG) systems treat documents in isolation, failing to capture hierarchical relationships between concepts in complex scientific corpora. This limitation compromises answer quality in specialized domains such as climatology, where conceptual dependencies frequently traverse multiple articles. We propose a hybrid architecture that integrates vector search with GraphRAG, Leiden community detection, and cross-encoder re-ranking, achieving gains of 160\% in contextual relevance and 177\% in contextual recall compared to classical RAG. These results demonstrate that unifying local and global retrieval significantly outperforms text-span isolation, paving the way for more effective question-answering systems over dispersed scientific literature.</p></details><div class="paper-actions"><a href="../issues/2026-12-29.html">返回 2026-12-29 速递</a><a href="../pages/catalog.html">论文目录 →</a></div>
+</div><aside class="detail-side"><button class="readbtn" type="button" data-read-toggle="2608.28766" title="标记已读" aria-label="标记已读">✓</button> 标记已读<dl>
+<dt>一句话导读</dt><dd>把向量检索、GraphRAG、Leiden 社区发现和交叉编码器重排组合成混合架构，在气候科学问答上补齐跨文概念依赖。</dd>
+<dt>选编日期</dt><dd>2026-12-29</dd><dt>关键词</dt><dd>graphrag, rag</dd></dl>
+<a href="../pages/dblp.html">浏览 DBLP 论文库 →</a></aside></article></main><footer class="footer"><div>跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。</div><div>阅读进度保存在当前浏览器</div></footer>
+<script src="../assets/graphrag.js"></script></body></html>

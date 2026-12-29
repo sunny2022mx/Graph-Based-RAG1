@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PAGORAG: Provenance-Aware Graph RAG with Test-Time Adaptation for Telecommunications · GraphRAG 研究速递</title>
+<meta name="description" content="跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/graphrag.css"></head>
+<body><header class="masthead">
+<div class="masthead-kicker">A research digest for Graph-Based Retrieval-Augmented Generation</div>
+<div class="masthead-row"><a class="brand" href="../index.html">GraphRAG 研究速递</a>
+<div class="masthead-meta"><span>第 2026-12-29 期</span><span>每日更新 · 北京时间 09:00 启动检索</span></div></div>
+</header><nav class="site-nav" aria-label="主导航"><a class="nav-link" href="../index.html">头版</a><a class="nav-link" href="../issues/2026-12-29.html">本期速递</a><a class="nav-link" href="../pages/catalog.html">论文目录</a><a class="nav-link" href="../pages/dblp.html">DBLP 论文库</a><a class="nav-link" href="../pages/timeline.html">时间线</a><span class="nav-streak">◆ 连续追踪 <b data-streak>0</b> 天</span></nav>
+<main><article class="detail-wrap" data-pid="2612.08561"><div class="detail">
+<div class="kicker">电信标准问答 · P1 · arXiv 2026-12-05</div>
+<h1>PAGORAG: Provenance-Aware Graph RAG with Test-Time Adaptation for Telecommunications</h1><p class="meta">Dun Yuan, Di Wu, Xue Liu</p>
+<div class="paper-actions"><a href="https://arxiv.org/abs/2612.08561">arXiv 原文</a></div>
+<h2>快速摘要</h2><p>电信应用越来越依赖问答来解读标准、排障与运营支持，答案必须正确、可归因并符合披露政策。PAGORAG 是面向电信语料的 provenance-grounded QA 框架：构建保留来源的知识图，检索策略允许的查询子图并对齐证据跨度，生成可追溯到具体来源的答案；它支持直接问答与数据集构建，把问题、答案、引用、图路径和难度元数据打包成可审计记录。框架还采用测试时自适应推理（TTAR），根据不确定性、预测的证据覆盖率与图结构信号调整推理与检索深度，不更新模型权重。在固定、确定性、文档不重叠的协议下，PAGORAG 的答案、归因与引用分数高于所报告的文本与图基线；与固定预算变体相比，用相似 exact-match 点估计返回更短的答案。</p><h2>核心问题</h2><p>电信标准解读、排障与运营支持的问答必须正确、可归因且符合披露政策；普通 RAG 难以追踪来源与按需调整检索深度。</p><h2>方法怎么做</h2><p>PAGORAG 构建保留来源的电信知识图，检索策略允许的查询子图并对其证据跨度，生成可追溯答案并可打包成带引用、图路径与难度的审计记录；TTAR 根据不确定性、预测证据覆盖与图结构信号在测试时调整推理与检索深度。</p><h2>主要贡献</h2><p>把 provenance、策略合规与测试时自适应推理结合到电信 GraphRAG 问答中，并给出可审计的数据构造记录。</p><h2>证据和实验</h2><p>固定、确定性、文档不重叠协议下，答案、归因与引用分数高于所报告的文本与图基线；相对固定预算变体在相似 exact-match 下返回更短答案。</p><h2>边界与风险</h2><p>摘要未列具体分数、数据集细节与电信政策范围；TTAR 的额外推理成本与自适应阈值敏感性需核对。</p><h2>建议阅读顺序</h2><p>先看 provenance 图与策略允许子图的检索，再看 TTAR 如何调深度；最后看固定协议下的答案、归因、引用与长度对照。</p><details><summary>查看作者摘要原文</summary><p lang="en">Telecommunications applications increasingly rely on question answering (QA) for standards interpretation, troubleshooting, and operational support. In these settings, answers must be correct, attributable, and compliant with disclosure policy. We present Provenance-Aware Graph-Oriented Retrieval-Augmented Generation (PAGORAG), a framework for provenance-grounded QA from telecom corpora. PAGORAG constructs a provenance-rich knowledge graph, retrieves policy-valid query subgraphs with aligned evidence spans, and generates answers traceable to concrete sources. It supports direct answering and dataset construction by packaging questions, answers, citations, graph paths, and difficulty metadata into auditable records. The framework further adopts test-time adaptive reasoning (TTAR), which adjusts reasoning and retrieval depth from uncertainty, predicted evidence coverage, and graph-structure signals without updating model weights. Under a fixed, deterministic, document-disjoint protocol, PAGORAG achieves higher observed answer, attribution, and citation scores than the reported text and graph baselines. Compared with the fixed-budget variant, PAGORAG returns shorter responses with a similar exact-match point estimate.</p></details><div class="paper-actions"><a href="../issues/2026-12-29.html">返回 2026-12-29 速递</a><a href="../pages/catalog.html">论文目录 →</a></div>
+</div><aside class="detail-side"><button class="readbtn" type="button" data-read-toggle="2612.08561" title="标记已读" aria-label="标记已读">✓</button> 标记已读<dl>
+<dt>一句话导读</dt><dd>为电信标准解读与排障建保留来源的知识图，检索策略允许的查询子图并对齐证据跨度；测试时按不确定性和图结构信号自适应调整推理与检索深度。</dd>
+<dt>选编日期</dt><dd>2026-12-29</dd><dt>关键词</dt><dd>graph rag, knowledge graph, rag</dd></dl>
+<a href="../pages/dblp.html">浏览 DBLP 论文库 →</a></aside></article></main><footer class="footer"><div>跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。</div><div>阅读进度保存在当前浏览器</div></footer>
+<script src="../assets/graphrag.js"></script></body></html>

@@ -1,8 +1,8 @@
 {
   "query": "GraphRAG",
-  "checked": "2026-12-28",
-  "records": 244,
-  "publications": 240,
+  "checked": "2026-12-29",
+  "records": 248,
+  "publications": 244,
   "papers": [
     {
       "url": "https://dblp.org/rec/journals/csi/SalehpourSZL27",
@@ -45,6 +45,18 @@
         "Javier Serrano"
       ],
       "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/icadl/ZhuangY26",
+      "title": "SinoArchRAG: A GraphRAG-Enhanced Question-Answering System for Chinese Ancient Architecture",
+      "year": "2027",
+      "venue": "ICADL",
+      "doi": "https://doi.org/10.1007/978-981-92-8487-0_47",
+      "authors": [
+        "Jiayu Zhuang",
+        "Luolin Yan"
+      ],
+      "first_seen": "2026-12-29"
     },
     {
       "url": "https://dblp.org/rec/conf/icann/YangC26",
@@ -99,6 +111,17 @@
         "Ran Xing"
       ],
       "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/icsoc/Yuan26",
+      "title": "Topo-Agent: A Topology-Aware GraphRAG Framework for Verifiable Root Cause Analysis in Cloud-Native Service Networks",
+      "year": "2027",
+      "venue": "ICSOC (2)",
+      "doi": "https://doi.org/10.1007/978-981-92-8609-6_24",
+      "authors": [
+        "Zhu Yuan"
+      ],
+      "first_seen": "2026-12-29"
     },
     {
       "url": "https://dblp.org/rec/journals/ipm/NoughabiZD27",
@@ -157,6 +180,24 @@
         "Luis Andres Moran Alvarado"
       ],
       "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/journals/nca/MucciacciaNZMPSBO27",
+      "title": "Automatic multi-hop question generation based on GraphRAG",
+      "year": "2027",
+      "venue": "Neural Comput. Appl.",
+      "doi": "https://doi.org/10.1007/S00521-026-12736-2",
+      "authors": [
+        "Sérgio Silva Mucciaccia",
+        "Letícia C. Navarro",
+        "Guilherme Goes Zanetti",
+        "Filipe Mutz",
+        "Thiago M. Paixão",
+        "Alberto F. De Souza",
+        "Claudine Santos Badue",
+        "Thiago Oliveira-Santos"
+      ],
+      "first_seen": "2026-12-29"
     },
     {
       "url": "https://dblp.org/rec/conf/raid/FeiFWGSZ26",
@@ -1635,6 +1676,20 @@
         "Andrzej Cichocki"
       ],
       "first_seen": "2026-12-21"
+    },
+    {
+      "url": "https://dblp.org/rec/conf/indin/ZaydieLLW26",
+      "title": "RAG vs. GraphRAG for Industrial Technical Documentation: A Controlled Evaluation on Laser Manufacturing Manuals",
+      "year": "2026",
+      "venue": "INDIN",
+      "doi": "https://doi.org/10.1109/INDIN68935.2026.11802587",
+      "authors": [
+        "Abdul Hady Bin Zaydie",
+        "Malcolm Yoke Hean Low",
+        "David Weidong Lin",
+        "Pei Wang"
+      ],
+      "first_seen": "2026-12-29"
     },
     {
       "url": "https://dblp.org/rec/conf/iscc/NapoliCVF26",
