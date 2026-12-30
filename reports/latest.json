@@ -1,98 +1,216 @@
 [
   {
-    "id": "2609.11065",
-    "title": "MOSAIC: Query-Aware Exploration Policy Adaptation for GraphRAG",
-    "abstract": "Graph Retrieval-Augmented Generation (GraphRAG) can connect evidence distributed across a corpus graph, but most systems use largely shared exploration procedures across queries. This creates a structural mismatch: direct facts may need compact local neighborhoods, comparisons need balanced coverage of multiple targets, and mediated questions may require deeper paths through weakly related connectors. We present Mosaic, a training-free framework that formulates GraphRAG retrieval as a per-query control problem. An LLM analyzer converts query-specific evidence requirements into a bounded policy over seed selection, graph traversal, stopping, and evidence selection, while the corpus graph, indexes, scoring functions, grounding procedure, and answer generator remain shared. On GraphRAG-Bench, Mosaic achieves query-weighted Answer Correctness of 76.97 on Medical and 64.33 on Novel, improving over the strongest previously reported overall results by 5.13 and 4.43 points. On Medical, it reaches 95.1 Evidence Recall and 86.1 Context Relevancy. Controlled comparisons on an identical graph and generator show that no fixed narrow, medium, or wide policy is consistently optimal; Mosaic improves by 9.96 points over the strongest canonical fixed policy. Relative to Fixed Wide, it evaluates 81.9% fewer paths and retains 47.2% fewer evidence items. Transfer experiments on HotpotQA, MuSiQue, and 2WikiMultiHopQA further show that the policy interface can be applied without benchmark-specific retriever training.",
-    "summary": "GraphRAG 能连接语料图中分散的证据，但多数系统对所有查询采用大致相同的探索过程，造成结构性不匹配：直接事实可能需要紧凑局部邻域，比较题需要平衡覆盖多个目标，中介类问题需要穿过弱关联连接子的更深路径。Mosaic 是免训练框架，把 GraphRAG 检索形式化为逐查询的控制问题：LLM 分析器将查询特定的证据需求转成对种子选择、图遍历、停止和证据选择的有界策略，而语料图、索引、打分函数、grounding 过程与答案生成器保持共享。GraphRAG-Bench 上 Mosaic 的 query-weighted Answer Correctness 在 Medical 为 76.97、Novel 为 64.33，比先前报告的最强总体结果高 5.13 与 4.43 点；Medical 上 Evidence Recall 95.1、Context Relevancy 86.1。相同图与生成器下，没有固定窄、中、宽策略持续最优，Mosaic 比最强标准固定策略高 9.96 点；相对 Fixed Wide 少评估 81.9% 路径、少保留 47.2% 证据。HotpotQA、MuSiQue、2WikiMultiHopQA 的迁移实验显示策略接口无需基准特定的检索器训练。",
-    "date": "2026-09-10",
-    "published": "2026-09-10",
-    "updated": "2026-09-10",
+    "id": "2612.01979",
+    "title": "How to Guide Relation-Free Graphs? Coverage-Aware Graph Retrieval-Augmented Generation via Syntax-Constrained Propagation",
+    "abstract": "Relation-free graph-based retrieval-augmented generation avoids complex relationship extraction and is crucial for improving large language model performance. However, while existing methods reduce offline indexing costs, they are prone to relation mismatch during graph propagation and overlook the diverse coverage of evidence across query relationships. To address these issues, we propose SynCoRAG, a lightweight graph retrieval method that integrates Syntactic constraints and evidence Coverage awareness. Specifically, we first construct a relation-free syntactic hierarchical graph that incorporates syntactic knowledge in the offline indexing stage and use syntactic relation matching as a complementary constraint beyond semantic similarity in the online propagation stage, which achieves relation-aware entity activation while maintaining linear scalability. Furthermore, we design a coverage-aware evidence retrieval mechanism that uses Personalized PageRank to recall globally relevant passages and then evaluates the marginal coverage gain of candidate passages for different query relations in the local context, thereby balancing retrieval relevance and relation completeness. We conduct large-scale experiments on 4 multi-hop question answering benchmark datasets. Experimental results show that SynCoRAG improves performance under a limited budget and provides a competitive solution for multi-hop retrieval on relation-free graphs.",
+    "summary": "无关系图（relation-free graph）的 GraphRAG 避免复杂的关系抽取，对提升 LLM 表现很重要；但现有方法虽降低离线索引成本，传播时却易发生关系错配，也忽视证据在查询不同关系上的覆盖差异。作者提出 SynCoRAG：在离线索引阶段构建融入句法知识的无关系句法层次图；在线传播时把句法关系匹配作为语义相似度之外的互补约束，实现保持线性可扩展性的关系感知实体激活。另设计覆盖感知的证据检索：先用个性化 PageRank 召回全局相关段落，再在局部上下文中评估候选段落对不同查询关系的边际覆盖增益，以平衡检索相关性与关系完整性。在四个多跳问答基准上做大规模实验，报告在有限预算下有性能提升，是无关系图上多跳检索的一个有竞争力方案。",
+    "date": "2026-12-01",
+    "published": "2026-12-01",
+    "updated": "2026-12-01",
     "authors": [
-      "EunKyeong Lee",
-      "Kyeong-Jin Oh",
-      "Jinwon Kim",
-      "Hye Woo Lee",
-      "Minsang Song",
-      "Hyeongjun Jang",
-      "Junyoung Youn"
+      "Jiyu Tian",
+      "Liming Chen"
     ],
     "categories": [
       "cs.AI"
     ],
-    "url": "https://arxiv.org/abs/2609.11065",
+    "url": "https://arxiv.org/abs/2612.01979",
+    "score": 10,
+    "hits": [
+      "graph-based retrieval",
+      "multi-hop retrieval"
+    ],
+    "category": "句法约束图检索",
+    "priority": "P1",
+    "keywords": [
+      "graph-based retrieval",
+      "multi-hop retrieval"
+    ],
+    "quick_summary": "无关系图省去关系抽取，却容易在传播时关系错配；SynCoRAG 用句法关系匹配做语义相似之外的约束，并按查询关系评估证据的边际覆盖。",
+    "short": "SynCoRAG",
+    "problem": "现有 relation-free 图 RAG 虽降低离线索引成本，但图传播时容易关系错配，且忽视证据在查询不同关系上的覆盖差异。",
+    "method": "SynCoRAG 在离线索引构建融合句法知识的无关系句法层次图；在线用句法关系匹配做语义相似之外的互补约束进行关系感知实体激活；再用覆盖感知证据检索（PPR 全局召回加局部对查询关系的边际覆盖增益评估）。",
+    "contribution": "在保持线性可扩展性的前提下，把句法关系与覆盖度引入无关系图检索，同时缓解关系错配和关系覆盖不全。",
+    "evidence": "四个多跳 QA 基准上做大规模实验，报告有限预算下性能提升、是无关系图上多跳检索的有竞争力方案；摘要未列具体数值。",
+    "limitations": "依赖句法分析器质量与语言覆盖；句法图构建、边际覆盖计算的成本，及跨语言、非规范文本的可迁移性需核对。",
+    "reading_order": "先看为什么无关系图会关系错配、覆盖为何重要，再看句法约束传播与覆盖感知检索；最后检查四个基准的结果与预算设置。",
+    "reason": "无关系图（relation-free graph）的 GraphRAG 避免复杂的关系抽取，对提升 LLM 表现很重要；但现有方法虽降低离线索引成本，传播时却易发生关系错配，也忽视证据在查询不同关系上的覆盖差异。作者提出 SynCoRAG：在离线索引阶段构建融入句法知识的无关系句法层次图；在线传播时把句法关系匹配作为语义相似度之外的互补约束，实现保持线性可扩展性的关系感知实体激活。另设计覆盖感知的证据检索：先用个性化 PageRank 召回全局相关段落，再在局部上下文中评估候选段落对不同查询关系的边际覆盖增益，以平衡检索相关性与关系完整性。在四个多跳问答基准上做大规模实验，报告在有限预算下有性能提升，是无关系图上多跳检索的一个有竞争力方案。"
+  },
+  {
+    "id": "2611.30588",
+    "title": "SuSi-RAG: A Hybrid Graph RAG for Equipment Maintenance",
+    "abstract": "In the manufacturing domain, equipment maintenance tasks depend on expert knowledge. Their documentation is often stored in heterogeneous formats and sources. The enhancement of LLMs with Retrieval-Augmented Generation (RAG) is promising for bridging the scattered knowledge, but traditional vector-based RAG shows weaknesses with two characteristics which are common in real maintenance queries: complex causal chains and cross-domain synthesis. To address this, we propose SuSi-RAG, a hybrid Graph RAG solution, that matches a user query and each maintenance record using subgraph similarity. This work shows an in-use system: SuSi-RAG has run on an active Bosch production line for more than eight months, handling 10,664 question-answer interactions and demonstrates upper bound answer accuracy of 96.25% (confirmed error rate 3.75%). In a proof-of-concept, SuSi-RAG improves top-1 retrieval accuracy from 61.5% to 96.2% and expert-rated answer quality from 44.9% to 84.1% against a vector-based baseline. We present an integrated operational feedback loop to update SuSi-RAG.",
+    "summary": "制造业设备维护依赖专家知识，而这些文档常来自异构格式与来源。RAG 有助弥合分散知识，但传统向量 RAG 在维护查询常见的复杂因果链和跨域综合上表现弱。论文提出 SuSi-RAG，一个用子图相似度匹配用户查询与每条维护记录的混合 Graph RAG 方案。这是已投入使用的系统：SuSi-RAG 在活跃的 Bosch 产线上运行超过八个月，处理 10,664 次问答交互，展示出 96.25% 的回答准确率上界（已确认错误率 3.75%）。在一个概念验证中，相对向量基线，SuSi-RAG 把 top-1 检索准确率从 61.5% 提升到 96.2%，专家评分答案质量从 44.9% 提升到 84.1%；论文还介绍用于更新 SuSi-RAG 的集成运维反馈回路。",
+    "date": "2026-11-23",
+    "published": "2026-11-23",
+    "updated": "2026-11-23",
+    "authors": [
+      "Hansi Zhang",
+      "Wilma Johanna Schmidt",
+      "Wanlin Yang",
+      "Xiaozhi Shen",
+      "Adrian Paschke",
+      "Evgeny Kharlamov"
+    ],
+    "categories": [
+      "cs.IR",
+      "cs.AI",
+      "cs.DB"
+    ],
+    "url": "https://arxiv.org/abs/2611.30588",
+    "score": 10,
+    "hits": [
+      "graph rag",
+      "rag"
+    ],
+    "category": "工业设备维护",
+    "priority": "P1",
+    "keywords": [
+      "graph rag",
+      "rag"
+    ],
+    "quick_summary": "用子图相似度匹配查询与维护记录，组成混合 Graph RAG；已在 Bosch 产线运行 8 个多月、处理 10,664 次问答，POC 中 top-1 检索 61.5%→96.2%。",
+    "short": "SuSi-RAG",
+    "problem": "制造业设备维护文档异构分散，而传统向量 RAG 对维护查询常含的复杂因果链和跨域综合能力弱。",
+    "method": "SuSi-RAG 用子图相似度把用户查询与每条维护记录匹配，形成混合 Graph RAG，并加入集成运维反馈回路来更新系统。",
+    "contribution": "给出在真实 Bosch 产线长期运行的混合 Graph RAG 系统，展示实际问答与检索准确率的大幅提升。",
+    "evidence": "Bosch 产线运行 8 个多月、处理 10,664 次问答，回答准确率上界 96.25%（确认错误率 3.75%）；POC 中 top-1 检索 61.5%→96.2%、专家评分答案质量 44.9%→84.1%。",
+    "limitations": "单一制造商与领域、作者报告的准确率上界；在实际部署中的维护成本、知识更新质量及对其他工厂的迁移需核对。",
+    "reading_order": "先看子图相似度如何匹配查询与维护记录，再看运营反馈闭环；最后核对在线指标与 POC 对照。",
+    "reason": "制造业设备维护依赖专家知识，而这些文档常来自异构格式与来源。RAG 有助弥合分散知识，但传统向量 RAG 在维护查询常见的复杂因果链和跨域综合上表现弱。论文提出 SuSi-RAG，一个用子图相似度匹配用户查询与每条维护记录的混合 Graph RAG 方案。这是已投入使用的系统：SuSi-RAG 在活跃的 Bosch 产线上运行超过八个月，处理 10,664 次问答交互，展示出 96.25% 的回答准确率上界（已确认错误率 3.75%）。在一个概念验证中，相对向量基线，SuSi-RAG 把 top-1 检索准确率从 61.5% 提升到 96.2%，专家评分答案质量从 44.9% 提升到 84.1%；论文还介绍用于更新 SuSi-RAG 的集成运维反馈回路。"
+  },
+  {
+    "id": "2611.25229",
+    "title": "LSP-RAG: Latent Scoring Perspectives for Knowledge Graph Retrieval-Augmented Generation",
+    "abstract": "Large Language Models (LLMs) have demonstrated strong capabilities in open-domain question answering, but often struggle with factual accuracy and multi-hop reasoning due to the incompleteness of the training corpora. A promising solution is Knowledge Graph Retrieval-Augmented Generation (KG-RAG), which supplements LLMs with structured knowledge retrieved from external knowledge graphs (KGs). However, existing KG-RAG methods either rely on large-scale language models (e.g., ChatGPT) to guide the retrieval process, which leads to high computational costs, or suffer from limited retrieval quality when using lightweight language models, particularly under multi-hop scenarios. We propose LSP-RAG (Latent Scoring Perspectives for Retrieval-Augmented Generation over Knowledge Graphs), a novel KG-RAG framework that enhances hop-wise KG knowledge retrieval through multi-perspective prompted scoring. Each latent scoring perspective is guided by a combination of two types of soft prompts: a perspective-specific soft prompt induces a distinct prompt-conditioned scoring function over candidate triplets, while a contextual soft prompt evolves with each reasoning hop by encoding the query and previously explored KG triplets, enabling the model to preserve consistency and relevance across multi-hop retrieval. Rather than assuming manually defined semantic roles, these latent perspectives are adaptively aggregated to capture heterogeneous relevance signals during retrieval. This design allows LSP-RAG to perform accurate and robust retrieval using lightweight language models. LSP-RAG achieves superior performance across multiple KG-based Question Answering benchmarks compared to existing retrieval systems, including those that rely on much larger language models, demonstrating its effectiveness under limited computational budgets.",
+    "summary": "LLM 在开放域问答上很强，但训练语料不完整会让事实准确性与多跳推理受损；知识图谱 RAG（KG-RAG）用外部知识图谱的结构化知识补足。但现有 KG-RAG 要么依赖 ChatGPT 等大模型引导检索、成本高，要么用轻量模型时检索质量受限，多跳场景尤甚。LSP-RAG 是 KG-RAG 框架，通过多视角提示打分增强逐跳 KG 检索：每个潜变量打分视角由两类软提示组合引导——视角特定的软提示诱导出对候选三元组的独特打分函数；上下文软提示随每个推理跳演化，编码查询和已探索的 KG 三元组，使多跳检索在一致性与相关性上保持连贯；这些潜变量视角是自适应聚合的，而非手动指定语义角色。该设计让小模型也能做准而稳的检索。摘要称在多个 KG 问答基准上优于既有检索系统，包括依赖大得多的 LLM 的系统。",
+    "date": "2026-11-18",
+    "published": "2026-11-18",
+    "updated": "2026-11-18",
+    "authors": [
+      "Haochen Liu",
+      "Guanghui Min",
+      "Song Wang",
+      "Yada Zhu",
+      "Chen Chen",
+      "Jundong Li"
+    ],
+    "categories": [
+      "cs.IR"
+    ],
+    "url": "https://arxiv.org/abs/2611.25229",
+    "score": 10,
+    "hits": [
+      "knowledge graph",
+      "multi-hop retrieval",
+      "rag"
+    ],
+    "category": "知识图谱潜变量检索",
+    "priority": "P2",
+    "keywords": [
+      "knowledge graph",
+      "multi-hop retrieval",
+      "rag"
+    ],
+    "quick_summary": "用多视角潜变量打分替代昂贵的大模型检索引导：每个视角由特定软提示诱导，上下文软提示随每一跳编码查询和已探索三元组。",
+    "short": "LSP-RAG",
+    "problem": "现有 KG-RAG 要么依赖大模型引导检索导致成本高，要么用轻量模型时检索质量受限，多跳场景尤其明显。",
+    "method": "LSP-RAG 的多视角提示打分：每视角由视角特定软提示诱导对候选三元组的打分函数，上下文软提示随每跳编码查询与已探索三元组；再自适应聚合各潜变量视角，用于轻量模型。",
+    "contribution": "用潜变量视角与软提示替代大模型引导的 KG 检索控制，在有限算力下获得跨跳一致且相关的检索。",
+    "evidence": "多个 KG 问答基准上摘要报告优于既有检索系统，包括依赖大得多 LLM 的系统；摘要未列具体数值。",
+    "limitations": "依赖软提示与潜变量视角的训练设置；相比大模型引导的成本节省幅度、跨 KG 泛化与视角数敏感性需核对。",
+    "reading_order": "先看两类软提示的角色，再看逐跳上下文如何演化与多视角聚合；最后看与重量级 LLM 引导方法的对照。",
+    "reason": "LLM 在开放域问答上很强，但训练语料不完整会让事实准确性与多跳推理受损；知识图谱 RAG（KG-RAG）用外部知识图谱的结构化知识补足。但现有 KG-RAG 要么依赖 ChatGPT 等大模型引导检索、成本高，要么用轻量模型时检索质量受限，多跳场景尤甚。LSP-RAG 是 KG-RAG 框架，通过多视角提示打分增强逐跳 KG 检索：每个潜变量打分视角由两类软提示组合引导——视角特定的软提示诱导出对候选三元组的独特打分函数；上下文软提示随每个推理跳演化，编码查询和已探索的 KG 三元组，使多跳检索在一致性与相关性上保持连贯；这些潜变量视角是自适应聚合的，而非手动指定语义角色。该设计让小模型也能做准而稳的检索。摘要称在多个 KG 问答基准上优于既有检索系统，包括依赖大得多的 LLM 的系统。"
+  },
+  {
+    "id": "2608.16004",
+    "title": "LineageRAG: Harnessing GraphRAG by Constructing Evidence Lineages with Source Grounding",
+    "abstract": "Graph-based Retrieval-Augmented Generation (GraphRAG) retrieves evidence for multi-hop questions over structured cor- pus graphs. Existing GraphRAG methods leave the connection between evidence discovery and source grounding implicit. We propose LineageRAG, which constructs one evidence lin- eage for each query-derived evidence demand and completes it with a verbatim source span when the selected evidence supports that demand. LineageRAG first initializes the evi- dence demands. It then expands each lineage through demand- conditioned retrieval over the corpus graph while retaining the demand associated with every candidate. Lineage completion uses this provenance to select complementary passages and grounds supported demands in verbatim source text. Experi- ments on HotpotQA, 2WikiMultiHopQA, and MuSiQue show that LineageRAG improves R@5, EM, and F1 by 3.51, 5.96, and 5.22 points on average over leading GraphRAG baselines.",
+    "summary": "图式 RAG（GraphRAG）在结构化语料图上为多跳问题找证据，但现有方法把证据发现与来源落地之间的联系留在隐处。LineageRAG 为每个由查询派生的证据需求构造一条证据谱系：先初始化证据需求，再在语料图上按需求条件检索扩展每条谱系，同时保留每个候选对应的需求；谱系补全利用这些来源信息选择互补段落，并在需求得到支持时用逐字的源文本跨度把它落地。HotpotQA、2WikiMultiHopQA 与 MuSiQue 上，作者报告相对领先 GraphRAG 基线，R@5、EM、F1 平均提升 3.51、5.96、5.22 点。",
+    "date": "2026-08-17",
+    "published": "2026-08-17",
+    "updated": "2026-08-17",
+    "authors": [
+      "Linyao Zheng",
+      "Xuhang Shi",
+      "Zhifang Mao",
+      "Sai Zhou",
+      "Shuaixian An",
+      "Xiuquan Hou",
+      "Jinze Li"
+    ],
+    "categories": [
+      "cs.IR"
+    ],
+    "url": "https://arxiv.org/abs/2608.16004",
     "dblp": {
-      "url": "https://dblp.org/rec/journals/corr/abs-2609-11065",
-      "title": "MOSAIC: Query-Aware Exploration Policy Adaptation for GraphRAG",
+      "url": "https://dblp.org/rec/journals/corr/abs-2608-16004",
+      "title": "LineageRAG: Harnessing GraphRAG by Constructing Evidence Lineages with Source Grounding",
       "year": "2026",
       "venue": "CoRR",
-      "doi": "https://doi.org/10.48550/ARXIV.2609.11065",
-      "arxiv_id": "2609.11065",
+      "doi": "https://doi.org/10.48550/ARXIV.2608.16004",
+      "arxiv_id": "2608.16004",
       "authors": [
-        "EunKyeong Lee",
-        "Kyeong-Jin Oh",
-        "Jinwon Kim",
-        "Hye Woo Lee",
-        "Minsang Song",
-        "Hyeongjun Jang",
-        "Junyoung Youn"
+        "Linyao Zheng",
+        "Xuhang Shi",
+        "Zhifang Mao",
+        "Sai Zhou",
+        "Shuaixian An",
+        "Xiuquan Hou",
+        "Jinze Li"
       ],
       "first_seen": "2026-12-21"
     },
-    "score": 9,
+    "score": 14,
     "hits": [
-      "graphrag"
+      "graphrag",
+      "graph-based retrieval"
     ],
-    "category": "查询自适应检索",
+    "category": "证据谱系与溯源",
     "priority": "P1",
     "keywords": [
-      "graphrag"
+      "graphrag",
+      "graph-based retrieval"
     ],
-    "quick_summary": "不同问题需要不同的探索方式；MOSAIC 让 LLM 分析器把查询的证据需求转成对种子、遍历、停止与证据选择的有界策略，其余图与生成器共享。",
-    "short": "MOSAIC",
-    "problem": "多数 GraphRAG 对所有查询用共享的探索流程：直接事实、比较、需中介的深层问题所需探索方式不同，导致结构性不匹配。",
-    "method": "Mosaic 把检索作为逐查询控制问题：LLM 分析器生成对种子选择、图遍历、停止、证据选择的有界策略，其余语料图、索引、打分、grounding 与生成器共享；免训练。",
-    "contribution": "把每题用多宽多深的策略从固定超参变成查询条件的可迁移控制接口，同时提高质量并减少路径评估与证据冗余。",
-    "evidence": "GraphRAG-Bench Medical 76.97、Novel 64.33 Answer Correctness（较先前最强 +5.13/+4.43）；Medical Evidence Recall 95.1、Context Relevancy 86.1；较最强标准固定策略 +9.96 点；比 Fixed Wide 少 81.9% 路径、少 47.2% 证据；三个多跳基准可迁移。",
-    "limitations": "把查询分析交给 LLM 会带来延迟与额外调用；策略的边界是否覆盖开放域和嘈杂图，以及跨领域安全性等需核对。",
-    "reading_order": "先看逐查询控制问题与四类检索动作，再看同图同生成器的固定策略对照；最后看 GraphRAG-Bench 与三个多跳基准的迁移。",
-    "reason": "GraphRAG 能连接语料图中分散的证据，但多数系统对所有查询采用大致相同的探索过程，造成结构性不匹配：直接事实可能需要紧凑局部邻域，比较题需要平衡覆盖多个目标，中介类问题需要穿过弱关联连接子的更深路径。Mosaic 是免训练框架，把 GraphRAG 检索形式化为逐查询的控制问题：LLM 分析器将查询特定的证据需求转成对种子选择、图遍历、停止和证据选择的有界策略，而语料图、索引、打分函数、grounding 过程与答案生成器保持共享。GraphRAG-Bench 上 Mosaic 的 query-weighted Answer Correctness 在 Medical 为 76.97、Novel 为 64.33，比先前报告的最强总体结果高 5.13 与 4.43 点；Medical 上 Evidence Recall 95.1、Context Relevancy 86.1。相同图与生成器下，没有固定窄、中、宽策略持续最优，Mosaic 比最强标准固定策略高 9.96 点；相对 Fixed Wide 少评估 81.9% 路径、少保留 47.2% 证据。HotpotQA、MuSiQue、2WikiMultiHopQA 的迁移实验显示策略接口无需基准特定的检索器训练。"
+    "quick_summary": "为每个查询派生的证据需求建一条证据谱系：沿图按需求条件检索、保留候选对应的需求，需求被支持时用原文逐字跨度完成谱系。",
+    "short": "LineageRAG",
+    "problem": "现有 GraphRAG 把证据发现与来源落地之间的联系隐式化，难以确认哪些证据支持了哪个查询需求并逐字溯源。",
+    "method": "LineageRAG 为每个查询派生证据需求初始化并维护一条谱系：按需求条件在图上游走、保留候选的具体需求，互补选取段落，需求被支持时用 verbatim source span 补全。",
+    "contribution": "把多跳证据组织成以需求为单位、带逐字来源落地的证据谱系，让发现与溯源同构。",
+    "evidence": "HotpotQA、2WikiMultiHopQA、MuSiQue 上相对领先 GraphRAG 基线，R@5、EM、F1 平均提升 3.51、5.96、5.22 点。",
+    "limitations": "摘要未给调用成本、需求初始化方式与错误传播分析；对答案正确但来源片段不匹配的情形处理需核对。",
+    "reading_order": "先看证据需求如何初始化和条件化扩展，再看谱系补全如何选互补段落并绑定逐字跨度；最后看三个基准结果。",
+    "reason": "图式 RAG（GraphRAG）在结构化语料图上为多跳问题找证据，但现有方法把证据发现与来源落地之间的联系留在隐处。LineageRAG 为每个由查询派生的证据需求构造一条证据谱系：先初始化证据需求，再在语料图上按需求条件检索扩展每条谱系，同时保留每个候选对应的需求；谱系补全利用这些来源信息选择互补段落，并在需求得到支持时用逐字的源文本跨度把它落地。HotpotQA、2WikiMultiHopQA 与 MuSiQue 上，作者报告相对领先 GraphRAG 基线，R@5、EM、F1 平均提升 3.51、5.96、5.22 点。"
   },
   {
-    "id": "2608.22062",
-    "title": "Search Broadly, Seek Evidence on Both Sides, Decide Narrowly: Evidence-Admissible GraphRAG for Longitudinal Clinical Event Verification",
-    "abstract": "Longitudinal clinical event-relation verification determines whether a patient record supports a specified relation among two or more clinical events. This task is challenging because evidence is distributed across structured records, notes, laboratory trajectories, encounters, and time, while negation, temporal mismatch, repeated documentation, and conflicting findings can make retrieved information appear relevant without establishing the relation. We present MedEventGraph-RAG, an evidence-admissible framework that represents event occurrences in a patient-specific graph and links each occurrence to source evidence, including structured rows, note spans, timestamps, and numerical trajectories. Given a verification query specifying events, relation, and clinical scope, the graph guides discovery of candidate event chains and retrieves evidence from both supporting and contradicting sides. A query-specific evidence contract filters information by patient identity, scope, occurrence binding, and source traceability before a separate assessor determines supported, conflicting, refuted, or insufficient outcomes. Across ten protocols on i2b2, n2c2, MIMIC-IV, and LUNGUAGE, MedEventGraph-RAG achieves balanced accuracies of 78.6, 67.3, and 96.8 on temporal, medication-adverse-event, and recorded-order verification, improving over the strongest matched baselines by 26.9, 4.9, and 30.4 points. Under evidence masking, it reaches 92.2 balanced accuracy with no false-support predictions. When intermediate events are hidden, it recovers complete source-traceable event chains in 57.9% of i2b2 and 70.0% of LUNGUAGE cases. These results show that separating broad evidence discovery from narrow evidence-admissible assessment improves longitudinal clinical verification and reduces unsupported conclusions.",
-    "summary": "纵向临床事件关系核验要判断患者记录是否支持两个或多个临床事件之间的指定关系；证据分散在结构化记录、病程笔记、化验轨迹、就诊和时间里，而否定、时间错配、重复记录与冲突发现都会让检索信息看似相关却不足以确立关系。MedEventGraph-RAG 是 evidence-admissible 框架：把事件出现次数表示成患者特定图，并把每个出现链接到来源证据（结构化行、笔记片段、时间戳、数值轨迹）；给定含事件、关系和临床范围的核验查询，图引导候选事件链的发现，并从支持与反对两侧检索证据；查询特定的 evidence contract 先按患者身份、范围、发生绑定与来源可追踪性过滤，再由独立评估器判定 supported、conflicting、refuted 或 insufficient。在 i2b2、n2c2、MIMIC-IV、LUNGUAGE 上的十个协议中，时间、药物不良事件、记录顺序核验的 balanced accuracy 分别为 78.6、67.3、96.8，比最强匹配基线高 26.9、4.9、30.4 点；证据掩码下 92.2 且无误支持；隐藏中间事件时仍能在 i2b2 57.9%、LUNGUAGE 70.0% 案例恢复完整可追溯事件链。",
-    "date": "2026-08-22",
-    "published": "2026-08-22",
-    "updated": "2026-08-22",
+    "id": "2608.13050",
+    "title": "Operationalizing Cyber Threat Intelligence with GraphRAG",
+    "abstract": "When a security researcher publishes a report on a cyberattack, detection engineers are supposed to turn it into working detection rules. In practice, most automated attempts at this only extract the simplest clues from the report --- bad IP addresses, domain names, and file hashes --- and turn them into block lists. This is a weak strategy, because attackers can change these simple clues within hours or days, so the resulting detections stop working almost as soon as they are deployed. Security teams describe this idea with the Pyramid of Pain. This project asks whether feeding a report into a knowledge-graph retrieval system, Microsoft GraphRAG, rather than a standard vector-similarity retrieval system (Naive RAG), produces detection plans that rely more on these durable, top-of-pyramid clues. Both systems are given the same report, the same generation instructions, and the same language model to write the final plan; only the retrieval step differs. In a detailed case study of one APT28 report, the GraphRAG plan kept firing at 100\\% of its detections after every IP address, domain, and file hash in the report was rotated, while the Naive RAG plan kept firing at only 29\\%. Repeating the comparison across nine real CTI reports from four vendors confirms the same pattern: GraphRAG plans consistently reach higher, harder-to-evade levels of the pyramid, even when the two systems end up close on total score. The results support treating knowledge-graph-aware retrieval as the architecturally correct foundation for automatically generating SOC-deployable hunting plans, while showing that the wording of the generation prompt matters almost as much as the retrieval back-end itself.",
+    "summary": "安全研究员发布网络攻击报告后，检测工程师本应把它转成可用的检测规则；实践中自动化尝试大多只抽取最简单的线索——IP、域名、文件哈希——做成黑名单。但攻击者可在数小时或数天内更换这些线索，检测很快失效；安全团队用 Pyramid of Pain 描述这一点。论文问：把报告喂给知识图检索系统 Microsoft GraphRAG，而不是标准向量相似度 RAG，是否会产生更依赖金字塔顶端、难以规避的持久线索的检测计划。两系统拿到同一报告、同一生成指令、同一语言模型，只差检索步骤。在一个 APT28 报告案例中，轮换报告里所有 IP、域名和文件哈希后，GraphRAG 计划的检测仍命中最高的 100%，Naive RAG 计划仅 29%；在来自四家供应商的九份真实 CTI 报告上重复比较，GraphRAG 计划一致达到金字塔中更高、更难规避的层级，即使两者总分接近。作者据此认为知识图检索是自动生成可部署狩猎计划的正确架构基础，同时提示生成提示的措辞几乎与检索后端同等重要。",
+    "date": "2026-08-13",
+    "published": "2026-08-13",
+    "updated": "2026-08-13",
     "authors": [
-      "Xingtao Lin",
-      "Yubo Feng",
-      "Weixin Liu",
-      "Hangqi Ren",
-      "Junchao Zhou",
-      "Caiwan Sun",
-      "You Chen"
+      "Atul Kabra",
+      "Prakhar Paliwal",
+      "Manjesh K. Hanawal"
     ],
     "categories": [
+      "cs.CR",
       "cs.AI"
     ],
-    "url": "https://arxiv.org/abs/2608.22062",
+    "url": "https://arxiv.org/abs/2608.13050",
     "dblp": {
-      "url": "https://dblp.org/rec/journals/corr/abs-2608-22062",
-      "title": "Search Broadly, Seek Evidence on Both Sides, Decide Narrowly: Evidence-Admissible GraphRAG for Longitudinal Clinical Event Verification",
+      "url": "https://dblp.org/rec/journals/corr/abs-2608-13050",
+      "title": "Operationalizing Cyber Threat Intelligence with GraphRAG",
       "year": "2026",
       "venue": "CoRR",
-      "doi": "https://doi.org/10.48550/ARXIV.2608.22062",
-      "arxiv_id": "2608.22062",
+      "doi": "https://doi.org/10.48550/ARXIV.2608.13050",
+      "arxiv_id": "2608.13050",
       "authors": [
-        "Xingtao Lin",
-        "Yubo Feng",
-        "Weixin Liu",
-        "Hangqi Ren",
-        "Junchao Zhou",
-        "Caiwan Sun",
-        "You Chen"
+        "Atul Kabra",
+        "Prakhar Paliwal",
+        "Manjesh K. Hanawal"
       ],
       "first_seen": "2026-12-21"
     },
@@ -101,336 +219,243 @@
       "graphrag",
       "rag"
     ],
-    "category": "临床事件核验",
+    "category": "威胁情报应用",
     "priority": "P1",
     "keywords": [
       "graphrag",
       "rag"
     ],
-    "quick_summary": "把患者事件做成图并链接每条证据来源，查询时同时找支持与反证，先用可采纳性契约筛证据，再由独立评估器判定支持、冲突、反驳或证据不足。",
-    "short": "MedEventGraph-RAG",
-    "problem": "纵向临床事件关系核验的证据分散且存在否定、时间错配、重复记录与冲突；检索到看似相关的内容不等于证据足以确立关系。",
-    "method": "MedEventGraph-RAG 用患者特定事件图并链接来源证据；图引导候选事件链并检索支持与反证两侧；query-specific evidence contract 过滤身份、范围、发生绑定、来源可追踪性后由独立评估器给四类判定。",
-    "contribution": "把广泛发现证据与严格判定证据是否可采纳分开，用 evidence contract 与独立评估器降低无支持结论。",
-    "evidence": "i2b2、n2c2、MIMIC-IV、LUNGUAGE 十个协议，时间/药害/记录顺序 balanced accuracy 78.6/67.3/96.8，较最强匹配基线 +26.9/+4.9/+30.4 点；证据掩码 92.2 且零误支持；隐藏中间事件时完整链恢复 57.9%/70.0%。",
-    "limitations": "多数据集回顾性评测，摘要未给注释噪声与真实部署成本；evidence contract 依赖可靠的患者、时间绑定与来源元数据。",
-    "reading_order": "先看事件图与来源链接，再看支持与反证两侧检索与 evidence contract；最后核对四数据集指标、掩码与链恢复。",
-    "reason": "纵向临床事件关系核验要判断患者记录是否支持两个或多个临床事件之间的指定关系；证据分散在结构化记录、病程笔记、化验轨迹、就诊和时间里，而否定、时间错配、重复记录与冲突发现都会让检索信息看似相关却不足以确立关系。MedEventGraph-RAG 是 evidence-admissible 框架：把事件出现次数表示成患者特定图，并把每个出现链接到来源证据（结构化行、笔记片段、时间戳、数值轨迹）；给定含事件、关系和临床范围的核验查询，图引导候选事件链的发现，并从支持与反对两侧检索证据；查询特定的 evidence contract 先按患者身份、范围、发生绑定与来源可追踪性过滤，再由独立评估器判定 supported、conflicting、refuted 或 insufficient。在 i2b2、n2c2、MIMIC-IV、LUNGUAGE 上的十个协议中，时间、药物不良事件、记录顺序核验的 balanced accuracy 分别为 78.6、67.3、96.8，比最强匹配基线高 26.9、4.9、30.4 点；证据掩码下 92.2 且无误支持；隐藏中间事件时仍能在 i2b2 57.9%、LUNGUAGE 70.0% 案例恢复完整可追溯事件链。"
+    "quick_summary": "把安全报告交给 Microsoft GraphRAG 而不是普通向量 RAG 来生成检测计划：轮换报告中所有 IP、域名和哈希后，GraphRAG 的计划 100% 仍有效，Naive RAG 仅 29%。",
+    "short": "GraphRAG for Cyber Threat Intelligence",
+    "problem": "自动化把 CTI 报告转成检测计划时常只抽取易变的 IP、域名和文件哈希，攻击者很快轮换导致检测失效；需要看知识图检索是否更偏向难以规避的线索。",
+    "method": "同一报告、同一生成指令、同一 LLM，比较 Microsoft GraphRAG 与 Naive 向量 RAG 生成的检测计划；在 APT28 案例中轮换 IP、域名、哈希后测检测存活，并在四家厂商的九份 CTI 报告上重复。",
+    "contribution": "用真实 CTI 案例与轮换实验展示 GraphRAG 生成的检测计划更依赖 Pyramid of Pain 顶端的持久线索，并强调提示措辞同样重要。",
+    "evidence": "APT28 案例：轮换所有 IP、域名、文件哈希后，GraphRAG 计划检测仍 100% 命中，Naive RAG 仅 29%；九份真实 CTI 报告、四家厂商上 GraphRAG 一致达到更高金字塔层级，总分有时接近。",
+    "limitations": "案例研究规模有限、作者构造的检测计划评分；真实 SOC 部署与误报率、提示措辞敏感性需进一步验证。",
+    "reading_order": "先看 Pyramid of Pain 与“轮换所有易变线索”的实验设计，再看 APT28 案例和九份报告；最后看作者对提示与检索的讨论。",
+    "reason": "安全研究员发布网络攻击报告后，检测工程师本应把它转成可用的检测规则；实践中自动化尝试大多只抽取最简单的线索——IP、域名、文件哈希——做成黑名单。但攻击者可在数小时或数天内更换这些线索，检测很快失效；安全团队用 Pyramid of Pain 描述这一点。论文问：把报告喂给知识图检索系统 Microsoft GraphRAG，而不是标准向量相似度 RAG，是否会产生更依赖金字塔顶端、难以规避的持久线索的检测计划。两系统拿到同一报告、同一生成指令、同一语言模型，只差检索步骤。在一个 APT28 报告案例中，轮换报告里所有 IP、域名和文件哈希后，GraphRAG 计划的检测仍命中最高的 100%，Naive RAG 计划仅 29%；在来自四家供应商的九份真实 CTI 报告上重复比较，GraphRAG 计划一致达到金字塔中更高、更难规避的层级，即使两者总分接近。作者据此认为知识图检索是自动生成可部署狩猎计划的正确架构基础，同时提示生成提示的措辞几乎与检索后端同等重要。"
   },
   {
-    "id": "2609.26237",
-    "title": "ABAI at COLIEE 2026 Task 1: Multi-Stage Retrieval with GraphRAG-Enhanced Meta-Learning, and a Post-Hoc Study of the Cross-Validation-to-Test Gap",
-    "abstract": "We present the ABAI submission to COLIEE 2026 Task 1, case law retrieval, together with a controlled study of why it underperformed. The task suppresses the cited passages themselves, which removes much of the lexical overlap a retriever would rely on. Our pipeline answers this with four independently trained stages: multi-view BM25 over citation-context windows with reciprocal rank fusion, neural reranking, graph-based features from entity communities and a graph attention network, and a LightGBM meta-learner over 34 features. Our best run reached F1=0.177 on the official test set, against a cross-validated 0.311, and we attributed that gap to a recall ceiling, temporal distribution shift, and threshold miscalibration. We then tested all three. Under leakage-free protocols threshold transfer costs 0.007 F1, decision quality is flat across chronological quartiles, and the official test queries are not measurably farther from the training manifold than training queries are from each other, in two independent embedding spaces. Decomposing the misses instead splits them exactly evenly between candidates never retrieved and candidates retrieved but ranked below the cut. Measuring the remedies for each half, BM25 length-normalisation tuning, an event-triple view, and full-content dense fusion lift top-200 recall by three to seven points, and citation-graph features add 0.014 F1 over eight seeds once own-citation leakage is removed, while per-query cutoff rules, a zero-shot reranker swap, and a date filter do not help. We also document four evaluation artifacts, each of which reversed a result once the protocol was corrected.",
-    "summary": "论文是 ABAI 提交给 COLIEE 2026 Task 1（判例检索）的系统与受控复盘。任务隐藏被引用的段落，去掉了检索器赖以为生的很多词面重叠。系统由四个独立训练的部件组成：在引文上下文窗口上做多视角 BM25 并用 reciprocal rank fusion 融合；神经重排；来自实体社区与图注意力网络的图特征；以及在 34 个特征上训练的 LightGBM 元学习器。最佳运行在官方测试集 F1 为 0.177，而交叉验证为 0.311。作者归因于召回上限、时间分布漂移与阈值失准并逐一检验：在无泄漏协议下阈值迁移只损失 0.007 F1，决策质量按时间四分位基本持平，官方测试查询在两个独立嵌入空间里并不比训练查询彼此更远离训练流形。把漏检拆开，从未被召回的候选与召回但排在 cutoff 以下的候选正好各半；调 BM25 长度归一化、加事件三元组视图、全内容稠密融合可把 top-200 召回提高 3–7 点；去掉自引用泄漏后引用图特征在八个种子上加 0.014 F1，而 per-query cutoff 规则、零样本重排器替换和日期过滤无效。论文还记录了四个评估假象。",
-    "date": "2026-08-12",
-    "published": "2026-08-12",
-    "updated": "2026-08-12",
+    "id": "2608.01269",
+    "title": "ACE-GraphRAG: Agentic Context Engineering for Hierarchical GraphRAG",
+    "abstract": "Hierarchical Graph Retrieval-Augmented Generation (GraphRAG) organizes corpus knowledge at multiple levels of granularity, yet fixed context construction may fail to translate these multi-resolution representations into a context suited to the current query. We identify this mismatch as the representation--inference gap. We propose Agentic Context Engineering for Hierarchical GraphRAG (ACE-GraphRAG), an inference-time context policy layer that supplements and adapts the initial context for generation. ACE-GraphRAG formulates context construction as a policy over gap-aware refinement, retrieval branches, and task-conditioned adaptation. Parallel Differential Retrieval acquires supplementary evidence from depth-oriented factual and breadth-oriented semantic branches. These evidence increments are consolidated with the initial context while preserving provenance and abstraction levels. Full-ACE applies the full policy uniformly within each task family, whereas Adaptive-ACE selects task- and topology-specific policies for individual queries. We evaluate ACE-GraphRAG on HotpotQA, 2WikiMultiHopQA, and four UltraDomain subsets across multi-hop QA and query-focused summarization. Full-ACE outperforms the evaluated RAG and GraphRAG baselines across both task families, while Adaptive-ACE further improves multi-hop QA and is preferred over Full-ACE on all four UltraDomain subsets. Ablation and topology analyses support treating context construction as a query- and task-dependent inference policy rather than a fixed procedure.",
+    "summary": "层次 GraphRAG 把语料知识组织成多粒度层级，但固定的上下文构造可能无法把这些多分辨率表示转成适合当前查询的上下文；作者把这种错位称为 representation-inference gap。ACE-GraphRAG 是推理时的上下文策略层，用来补充并调整初始上下文供生成使用。它把上下文构造表述为对 gap-aware refinement（间隙感知精炼）、检索分支和任务条件适配的策略；Parallel Differential Retrieval 从深度导向的事实分支和广度导向的语义分支取得补充证据，这些证据增量与初始上下文合并时保留来源与抽象层级。Full-ACE 在任务族内统一用完整策略；Adaptive-ACE 针对单个查询选任务与拓扑特定的策略。在 HotpotQA、2WikiMultiHopQA 与四个 UltraDomain 子集的多跳 QA、查询聚焦摘要上评测：Full-ACE 在两个任务族上优于所评 RAG 与 GraphRAG 基线，Adaptive-ACE 进一步提升多跳 QA，并在四个 UltraDomain 子集都被偏好；消融与拓扑分析支持把上下文构造视为依赖查询与任务的推理策略，而非固定流程。",
+    "date": "2026-08-02",
+    "published": "2026-08-02",
+    "updated": "2026-08-04",
     "authors": [
-      "Minhan Cho",
-      "Soyoung Park",
-      "Daejin Choi",
-      "Jinyoung Han"
-    ],
-    "categories": [
-      "cs.IR",
-      "cs.AI",
-      "cs.CL"
-    ],
-    "url": "https://arxiv.org/abs/2609.26237",
-    "dblp": {
-      "url": "https://dblp.org/rec/journals/corr/abs-2609-26237",
-      "title": "ABAI at COLIEE 2026 Task 1: Multi-Stage Retrieval with GraphRAG-Enhanced Meta-Learning, and a Post-Hoc Study of the Cross-Validation-to-Test Gap",
-      "year": "2026",
-      "venue": "CoRR",
-      "doi": "https://doi.org/10.48550/ARXIV.2609.26237",
-      "arxiv_id": "2609.26237",
-      "authors": [
-        "Minhan Cho",
-        "Soyoung Park",
-        "Daejin Choi",
-        "Jinyoung Han"
-      ],
-      "first_seen": "2026-12-21"
-    },
-    "score": 9,
-    "hits": [
-      "graphrag"
-    ],
-    "category": "法律检索评测",
-    "priority": "P2",
-    "keywords": [
-      "graphrag"
-    ],
-    "quick_summary": "在引文段落被隐藏的判例检索任务上，用四阶段 BM25、神经重排、图特征与 LightGBM 元学习；官方 F1 0.177 远低于交叉验证 0.311，并逐项检验差距来源。",
-    "short": "ABAI COLIEE 2026",
-    "problem": "COLIEE 2026 Task 1 隐藏被引用段落，削弱了词面重叠，判例检索难度大；作者的系统交叉验证 F1 0.311 但在官方测试仅 0.177，需要解释这种差距。",
-    "method": "四阶段：引文上下文窗口上的多视角 BM25 加 RRF、神经重排、实体社区与图注意力网络特征、34 特征 LightGBM 元学习器；随后对召回上限、时间漂移、阈值失准做受控检验与补救实验。",
-    "contribution": "给出 GraphRAG 增强的法律检索比赛系统，并把官方与交叉验证的差距拆成可检验的假设，记录会翻转结论的评测假象。",
-    "evidence": "官方测试 F1 0.177 vs 交叉验证 0.311；阈值迁移仅 -0.007 F1；决策质量跨时间四分位持平；漏检两半各占一半；BM25 长度归一化、事件三元组、全内容稠密融合使 top-200 召回 +3–7 点；去泄漏后引用图特征 +0.014 F1（8 种子）。",
-    "limitations": "单一法律检索任务与比赛数据；补救多数是召回层面的，对最终 F1 的联合效果未完全展示；评测假象的具体影响需读正文。",
-    "reading_order": "先看四阶段管线，再看对 0.177 对 0.311 差距的三个假设检验与漏检分解；最后看补救实验和评测假象清单。",
-    "reason": "论文是 ABAI 提交给 COLIEE 2026 Task 1（判例检索）的系统与受控复盘。任务隐藏被引用的段落，去掉了检索器赖以为生的很多词面重叠。系统由四个独立训练的部件组成：在引文上下文窗口上做多视角 BM25 并用 reciprocal rank fusion 融合；神经重排；来自实体社区与图注意力网络的图特征；以及在 34 个特征上训练的 LightGBM 元学习器。最佳运行在官方测试集 F1 为 0.177，而交叉验证为 0.311。作者归因于召回上限、时间分布漂移与阈值失准并逐一检验：在无泄漏协议下阈值迁移只损失 0.007 F1，决策质量按时间四分位基本持平，官方测试查询在两个独立嵌入空间里并不比训练查询彼此更远离训练流形。把漏检拆开，从未被召回的候选与召回但排在 cutoff 以下的候选正好各半；调 BM25 长度归一化、加事件三元组视图、全内容稠密融合可把 top-200 召回提高 3–7 点；去掉自引用泄漏后引用图特征在八个种子上加 0.014 F1，而 per-query cutoff 规则、零样本重排器替换和日期过滤无效。论文还记录了四个评估假象。"
-  },
-  {
-    "id": "2609.05139",
-    "title": "NS-ST-GraphRAG: Neuro-Symbolic Spatio-Temporal GraphRAG for Literary Knowledge Processing",
-    "abstract": "Long-form literary narratives pose a distinctive information-processing challenge for retrieval-augmented generation: relevant evidence is distributed across chapters, relations evolve over narrative time, and correct answers may depend jointly on temporal, spatial, and relational constraints. We propose NS-ST-GraphRAG, a neuro-symbolic spatio-temporal GraphRAG framework that integrates ontology-guided extraction, deterministic constraint checking, dual temporal coordinates, spatial scene attributes, and dynamic sub-graph retrieval. Instead of retrieving from a single corpus-level graph, the framework selects the graph state valid for the temporal and spatial scope of a query and grounds generated answers in traceable evidence. We further introduce Red-Chamber-QA, to our knowledge the first open multi-hop question-answering benchmark for classical Chinese literature, with time-, space-, and general-question categories, per-part evidence spans, and deterministic shortcut controls. On a 120-question held-out split, NS-ST-GraphRAG achieves mechanical answer reproduction of 0.733 versus 0.675 for the frozen window baseline and 0.083 for a closed-book model (McNemar exact p = 0.092, directionally favorable but not significant); semantic-judge accuracy is 0.866 versus 0.850. The pre-specified constrained-category condition of H2 is not supported by the delivered comparison. These results show how temporal graph representation, constrained extraction, and auditable evaluation integrate into a unified framework for verifiable knowledge processing over long-form narrative.",
-    "summary": "长篇文学叙事给 RAG 带来特殊难点：证据分布在章节之间，关系随叙事时间演化，正确答案可能同时依赖时间、空间和关系约束。论文提出神经符号时空 GraphRAG 框架 NS-ST-GraphRAG，整合本体引导抽取、确定性约束检查、双时间坐标、空间场景属性和动态子图检索；它不从单一的语料级图检索，而是选取对查询的时间与空间范围有效的图状态，并把答案落在可追踪的证据上。作者还提出 Red-Chamber-QA（据称首个古典中文多跳开放问答基准），包括时间、空间和一般问题，带分部证据跨度与确定性捷径控制。120 题留出划分上，机械答案复现率 0.733，对照 frozen window 基线 0.675、闭卷模型 0.083（McNemar 精确 p=0.092，方向有利但不显著）；语义裁判准确率 0.866 对 0.850。预注册的 H2 约束类别条件没有得到所交付比较的支持。",
-    "date": "2026-09-04",
-    "published": "2026-09-04",
-    "updated": "2026-09-04",
-    "authors": [
-      "Zheng Kui Lin"
-    ],
-    "categories": [
-      "cs.CL"
-    ],
-    "url": "https://arxiv.org/abs/2609.05139",
-    "dblp": {
-      "url": "https://dblp.org/rec/journals/corr/abs-2609-05139",
-      "title": "NS-ST-GraphRAG: Neuro-Symbolic Spatio-Temporal GraphRAG for Literary Knowledge Processing",
-      "year": "2026",
-      "venue": "CoRR",
-      "doi": "https://doi.org/10.48550/ARXIV.2609.05139",
-      "arxiv_id": "2609.05139",
-      "authors": [
-        "Zheng Kui Lin"
-      ],
-      "first_seen": "2026-12-21"
-    },
-    "score": 9,
-    "hits": [
-      "graphrag"
-    ],
-    "category": "文学知识图谱",
-    "priority": "P2",
-    "keywords": [
-      "graphrag"
-    ],
-    "quick_summary": "为长篇古典文学叙事加入本体引导抽取、确定性约束检查、双时间坐标、空间场景属性和动态子图检索，并发布古典中文多跳基准 Red-Chamber-QA。",
-    "short": "NS-ST-GraphRAG",
-    "problem": "文学作品中的证据跨章节分布、关系随叙事时间变化且答案受时空和关系约束；普通 GraphRAG 用单一语料级图难以处理。",
-    "method": "NS-ST-GraphRAG：本体引导抽取、确定性约束检查、双时间坐标、空间场景属性与动态子图检索，按查询时空范围选有效图状态并落到可追踪证据；构建 Red-Chamber-QA 基准。",
-    "contribution": "把时空约束与神经符号检查引入文学 GraphRAG，并贡献带捷径控制和分部证据跨度的古典中文多跳问答基准。",
-    "evidence": "120 题留出集：机械答案复现 0.733 vs frozen window 0.675、闭卷 0.083（p=0.092，不显著）；语义裁判 0.866 vs 0.850；预注册 H2 约束类别条件未获支持。",
-    "limitations": "主要结果未达统计显著且 H2 未支持；单一作品、120 题小样本，基准与方法的通用性仍需验证。",
-    "reading_order": "先看双时间坐标与时空图状态如何选择，再看 Red-Chamber-QA 的捷径控制；最后核对显著性与未获支持的原假设。",
-    "reason": "长篇文学叙事给 RAG 带来特殊难点：证据分布在章节之间，关系随叙事时间演化，正确答案可能同时依赖时间、空间和关系约束。论文提出神经符号时空 GraphRAG 框架 NS-ST-GraphRAG，整合本体引导抽取、确定性约束检查、双时间坐标、空间场景属性和动态子图检索；它不从单一的语料级图检索，而是选取对查询的时间与空间范围有效的图状态，并把答案落在可追踪的证据上。作者还提出 Red-Chamber-QA（据称首个古典中文多跳开放问答基准），包括时间、空间和一般问题，带分部证据跨度与确定性捷径控制。120 题留出划分上，机械答案复现率 0.733，对照 frozen window 基线 0.675、闭卷模型 0.083（McNemar 精确 p=0.092，方向有利但不显著）；语义裁判准确率 0.866 对 0.850。预注册的 H2 约束类别条件没有得到所交付比较的支持。"
-  },
-  {
-    "id": "2608.28766",
-    "title": "Beyond Vector Search: Comparing Classical RAG with Hybrid GraphRAG for Climate Science Q\\&A",
-    "abstract": "Traditional Retrieval-Augmented Generation (RAG) systems treat documents in isolation, failing to capture hierarchical relationships between concepts in complex scientific corpora. This limitation compromises answer quality in specialized domains such as climatology, where conceptual dependencies frequently traverse multiple articles. We propose a hybrid architecture that integrates vector search with GraphRAG, Leiden community detection, and cross-encoder re-ranking, achieving gains of 160\\% in contextual relevance and 177\\% in contextual recall compared to classical RAG. These results demonstrate that unifying local and global retrieval significantly outperforms text-span isolation, paving the way for more effective question-answering systems over dispersed scientific literature.",
-    "summary": "传统 RAG 把文档孤立处理，无法捕捉复杂科学语料中概念间的层次关系，在气候学这类概念依赖常跨多篇文章的领域会损害答案质量。论文提出混合架构，把向量检索与 GraphRAG、Leiden 社区发现和交叉编码器重排结合起来；作者报告相对经典 RAG 在上下文相关性上提升 160%、上下文召回率上提升 177%，认为统一局部与全局检索显著优于孤立文本片段的方式。",
-    "date": "2026-08-28",
-    "published": "2026-08-28",
-    "updated": "2026-08-28",
-    "authors": [
-      "Daniel Naiff",
-      "Ronnie Alves",
-      "Gustavo Pinto"
-    ],
-    "categories": [
-      "cs.SE"
-    ],
-    "url": "https://arxiv.org/abs/2608.28766",
-    "dblp": {
-      "url": "https://dblp.org/rec/journals/corr/abs-2608-28766",
-      "title": "Beyond Vector Search: Comparing Classical RAG with Hybrid GraphRAG for Climate Science Q\\&A",
-      "year": "2026",
-      "venue": "CoRR",
-      "doi": "https://doi.org/10.48550/ARXIV.2608.28766",
-      "arxiv_id": "2608.28766",
-      "authors": [
-        "Daniel Naiff",
-        "Ronnie Alves",
-        "Gustavo Pinto"
-      ],
-      "first_seen": "2026-12-21"
-    },
-    "score": 9,
-    "hits": [
-      "graphrag",
-      "rag"
-    ],
-    "category": "气候科学应用",
-    "priority": "P2",
-    "keywords": [
-      "graphrag",
-      "rag"
-    ],
-    "quick_summary": "把向量检索、GraphRAG、Leiden 社区发现和交叉编码器重排组合成混合架构，在气候科学问答上补齐跨文概念依赖。",
-    "short": "Hybrid GraphRAG for Climate QA",
-    "problem": "传统 RAG 将文档孤立处理，无法捕捉气候学概念间跨多篇文章的层次依赖。",
-    "method": "向量检索、GraphRAG、Leiden 社区发现与 cross-encoder 重排的混合架构，统一局部与全局检索。",
-    "contribution": "给出气候科学问答的混合 GraphRAG 架构并报告相对经典 RAG 的上下文相关性和召回增益。",
-    "evidence": "作者报告相对经典 RAG，上下文相关性提升 160%、上下文召回率提升 177%。",
-    "limitations": "摘要仅四句且未列数据集、基线配置与端到端答案评测；160% 与 177% 是相对指标，需核对统计与是否只评了上下文。",
-    "reading_order": "先看混合管线如何结合向量与图社区，再看上下文相关性、召回率的定义与基线口径。",
-    "reason": "传统 RAG 把文档孤立处理，无法捕捉复杂科学语料中概念间的层次关系，在气候学这类概念依赖常跨多篇文章的领域会损害答案质量。论文提出混合架构，把向量检索与 GraphRAG、Leiden 社区发现和交叉编码器重排结合起来；作者报告相对经典 RAG 在上下文相关性上提升 160%、上下文召回率上提升 177%，认为统一局部与全局检索显著优于孤立文本片段的方式。"
-  },
-  {
-    "id": "2608.25123",
-    "title": "SelfGraphRAG: Bridging the Supervision Gap in Graph-Based RAG with Synthetic QA Generation",
-    "abstract": "Retrieval-augmented generation (RAG) improves large language models by incorporating external knowledge without retraining, but existing methods often underuse the relational structure encoded in knowledge graphs. Graph-based RAG can capture entity relationships, yet supervised graph retrieval typically requires labeled question-answer data that may not be available for newly constructed graphs. We address this limitation with SelfGraphRAG, a framework that generates question-answer pairs directly from knowledge graph structure and uses them to train a query-conditioned graph retriever. The generated questions capture multi-hop paths and local neighborhoods, providing relational supervision without manual annotation. Experiments on multi-hop question answering and classification benchmarks show that SelfGraphRAG improves retrieval precision and downstream reasoning performance over embedding-based baselines. These results suggest that knowledge graph structure can provide useful supervision for training graph retrievers when labeled data are unavailable.",
-    "summary": "RAG 通过外部知识增强 LLM 而不重训，但现有方法常未充分利用知识图中的关系结构；基于图的 RAG 能捕捉实体关系，但监督式图检索通常需要标注问答数据，而新构造的图可能没有。SelfGraphRAG 从知识图结构直接生成问答对，用来训练查询条件的图检索器；生成的问题覆盖多跳路径与局部邻域，提供无需人工标注的关系监督。多跳问答与分类基准上的实验显示，相比基于嵌入的基线，它提高了检索精度与下游推理表现；作者认为当标注数据不足时，图结构本身可以提供有用的监督。",
-    "date": "2026-08-25",
-    "published": "2026-08-25",
-    "updated": "2026-08-25",
-    "authors": [
-      "Ben Lagnese",
-      "Manas Gaur"
+      "Yongfeng Huang",
+      "Yuren Lai",
+      "Ruiying Chen",
+      "Haoyu Huang",
+      "Mingming Zhao",
+      "James Cheng"
     ],
     "categories": [
       "cs.CL",
       "cs.AI"
     ],
-    "url": "https://arxiv.org/abs/2608.25123",
+    "url": "https://arxiv.org/abs/2608.01269",
     "dblp": {
-      "url": "https://dblp.org/rec/journals/corr/abs-2608-25123",
-      "title": "SelfGraphRAG: Bridging the Supervision Gap in Graph-Based RAG with Synthetic QA Generation",
+      "url": "https://dblp.org/rec/journals/corr/abs-2608-01269",
+      "title": "ACE-GraphRAG: Agentic Context Engineering for Hierarchical GraphRAG",
       "year": "2026",
       "venue": "CoRR",
-      "doi": "https://doi.org/10.48550/ARXIV.2608.25123",
-      "arxiv_id": "2608.25123",
-      "authors": [
-        "Ben Lagnese",
-        "Manas Gaur"
-      ],
+      "doi": "https://doi.org/10.48550/ARXIV.2608.01269",
+      "arxiv_id": "2608.01269",
+      "authors": [],
       "first_seen": "2026-12-21"
     },
-    "score": 6,
+    "score": 10,
     "hits": [
-      "knowledge graph",
+      "graphrag",
       "rag"
     ],
-    "category": "合成监督图检索",
+    "category": "层次图上下文工程",
     "priority": "P2",
     "keywords": [
-      "knowledge graph",
+      "graphrag",
       "rag"
     ],
-    "quick_summary": "新建知识图缺少标注问答时，可从图结构自造覆盖多跳路径和局部邻域的 QA，训练查询条件图检索器。",
-    "short": "SelfGraphRAG",
-    "problem": "监督图检索需要标注问答，新构造的知识图往往没有；现有方法也没有充分利用图里的关系结构。",
-    "method": "SelfGraphRAG 直接从图结构生成覆盖多跳路径和局部邻域的问题—答案对，用来训练查询条件的图检索器，无需人工标注。",
-    "contribution": "把图结构本身变成训练信号，为缺少标注的新图提供自监督的图检索器训练方式。",
-    "evidence": "多跳问答和分类基准上，相比 embedding-based 基线提高检索精度与下游推理表现；摘要未列具体数值。",
-    "limitations": "合成问题的覆盖与难度分布可能偏离真实用户问题；需核对多跳 QA 具体增益、生成成本与对错误图结构的敏感性。",
-    "reading_order": "先看如何从图结构生成多跳 QA，再看它如何训练查询条件检索器；最后看检索与下游结果的消融。",
-    "reason": "RAG 通过外部知识增强 LLM 而不重训，但现有方法常未充分利用知识图中的关系结构；基于图的 RAG 能捕捉实体关系，但监督式图检索通常需要标注问答数据，而新构造的图可能没有。SelfGraphRAG 从知识图结构直接生成问答对，用来训练查询条件的图检索器；生成的问题覆盖多跳路径与局部邻域，提供无需人工标注的关系监督。多跳问答与分类基准上的实验显示，相比基于嵌入的基线，它提高了检索精度与下游推理表现；作者认为当标注数据不足时，图结构本身可以提供有用的监督。"
+    "quick_summary": "层次 GraphRAG 有多粒度知识却用固定上下文；ACE-GraphRAG 在推理时做间隙感知的上下文策略，从深度事实和广度语义两条检索分支补证据并保留来源与抽象层级。",
+    "short": "ACE-GraphRAG",
+    "problem": "层次 GraphRAG 的多粒度表示与当前查询所需上下文之间错位（representation–inference gap），固定上下文构造无法按查询适配。",
+    "method": "ACE-GraphRAG 推理时上下文策略层：对 gap-aware 精炼、检索分支、任务条件适配做策略；Parallel Differential Retrieval 从深度事实与广度语义两分支补证据并与初始上下文合并保留来源和抽象层级；Full-ACE 与 Adaptive-ACE 两种策略。",
+    "contribution": "把层次 GraphRAG 的上下文构造从固定流程变成查询与任务依赖的推理策略，并区分统一策略与逐查询自适应策略。",
+    "evidence": "HotpotQA、2WikiMultiHopQA 与四个 UltraDomain 上，Full-ACE 在多跳 QA 和查询聚焦摘要两类任务都优于所评 RAG/GraphRAG；Adaptive-ACE 进一步提升多跳 QA 且四个 UltraDomain 子集都被偏好。",
+    "limitations": "摘要未列具体分数与运行成本；Adaptive-ACE 需要任务、拓扑判断，在线策略选择的代价、泛化与流程复杂度需核对。",
+    "reading_order": "先看 representation–inference gap 与上下文策略的动作空间，再看两条并行检索分支与 Full/Adaptive 的区别；最后看多跳 QA 和摘要结果。",
+    "reason": "层次 GraphRAG 把语料知识组织成多粒度层级，但固定的上下文构造可能无法把这些多分辨率表示转成适合当前查询的上下文；作者把这种错位称为 representation-inference gap。ACE-GraphRAG 是推理时的上下文策略层，用来补充并调整初始上下文供生成使用。它把上下文构造表述为对 gap-aware refinement（间隙感知精炼）、检索分支和任务条件适配的策略；Parallel Differential Retrieval 从深度导向的事实分支和广度导向的语义分支取得补充证据，这些证据增量与初始上下文合并时保留来源与抽象层级。Full-ACE 在任务族内统一用完整策略；Adaptive-ACE 针对单个查询选任务与拓扑特定的策略。在 HotpotQA、2WikiMultiHopQA 与四个 UltraDomain 子集的多跳 QA、查询聚焦摘要上评测：Full-ACE 在两个任务族上优于所评 RAG 与 GraphRAG 基线，Adaptive-ACE 进一步提升多跳 QA，并在四个 UltraDomain 子集都被偏好；消融与拓扑分析支持把上下文构造视为依赖查询与任务的推理策略，而非固定流程。"
   },
   {
-    "id": "2612.14093",
-    "title": "Living, Governed Agent Memory in PostgreSQL (post-graph-rag) - Continuous-Time Decaying Signals, Concept Overlays, and Self-Auditing Ontologies",
-    "abstract": "Long-lived agent memory fails after indexing, not only during retrieval: sources go stale or get retracted, shared entities bridge conflicting eras, flat entity graphs lose thematic structure, and schemas drift unchecked. Destructive overwrites erase historical recall, while SQL DELETE breaks least-privilege audit databases. post-graph-rag (v1.23-v1.27) adds three strictly additive lifecycle layers inside one PostgreSQL database. Continuous-time Signals store unbounded latent direct and propagated accumulators with exact half-life decay, bounded tanh readout, bi-temporal and hub-safe ripples, and zero-residual retraction. A three-layer Concept overlay builds acyclic taxonomic DAGs and risk-tiered self-auditing ontologies. UPDATE-only tombstoning and batched provenance enforce least-privilege governance. Across seven paired PostgreSQL 18 suites (frontier gemini-3.6-flash with an independent three-judge panel plus local models), we isolate each mechanism on fixed graphs. On all 78 LongMemEval knowledge-update instances, relation signals reach 97.44 percent accuracy with 100 percent rank neutrality, while hard chunk filtering reveals a destructive-overwrite cliff on historical/comparative queries (100.0 percent to 28.6 percent, McNemar p = 0.0020). Across five Boeing 10-K filings, naive retraction poisons 63.9 percent of shared hubs and cuts relations by 91.0 percent; hub-safe protection spares 36/36 hubs, and pre-top-k UPDATE-only tombstoning reaches 100.0 percent unanimous accuracy with 1.0000 provenance accuracy and zero deletes. Concept overlays add +12.5 points on thematic synthesis (64.9 percent blind pairwise win rate) with 100 percent dossier suppression, safe-tier ontology promotion flags 12 signature violations, and six-partition retrieval sustains 14.62 QPS with 0.0 percent leakage. Code: https://github.com/crajah/post-graph-rag, https://github.com/crajah/post-graph",
-    "summary": "长期智能体记忆在索引之后也会失效，不仅在检索时：来源过期或被撤回、共享实体连接冲突时代、扁平实体图丢失主题结构、模式漂移却无检查。破坏性覆写会抹掉历史召回，而 SQL DELETE 又与最小权限的审计库冲突。post-graph-rag（v1.23–v1.27）在一个 PostgreSQL 数据库里增加三个严格增量的生命周期层：Continuous-time Signals 存无界潜在的直接与传播累加器，带精确半衰期衰减、有界 tanh 读出、双时间与 hub-safe ripple、零残差撤回；三层 Concept 覆盖构建无环分类 DAG 与风险分级的自审计本体；仅 UPDATE 的墓碑与批量 provenance 实现最小权限治理。在七组配对的 PostgreSQL 18 套件上（gemini-3.6-flash 与独立三位评委、本地模型），作者把每个机制隔离在固定图上：78 个 LongMemEval 知识更新实例上，关系信号达 97.44% 准确率、100% 排名中性，而硬 chunk 过滤暴露了历史与比较查询上的破坏性覆写悬崖（100.0%→28.6%，McNemar p=0.0020）；五份 Boeing 10-K 上，朴素撤回污染 63.9% 的共享 hub 并让关系减少 91.0%，hub-safe 保护保住 36/36 hub，pre-top-k UPDATE-only 墓碑达到 100.0% 一致准确率、1.0000 来源准确率且零删除。概念覆盖在主题综合上加 12.5 点（64.9% 盲测成对胜率），并有 100% dossier 抑制；安全级本体晋升标出 12 个签名违规；六分区检索维持 14.62 QPS 且 0.0% 泄漏。",
-    "date": "2026-12-08",
-    "published": "2026-12-08",
-    "updated": "2026-12-08",
+    "id": "2607.24861",
+    "title": "HVM-GraphRAG: Holistic-View Multimodal Graph Retrieval-Augmented Generation on Complex Document",
+    "abstract": "Question answering (QA) over complex documents requires models to retrieve and integrate evidence distributed across distant document regions and modalities. Multimodal GraphRAG provides a promising direction by organizing document evidence with graph structures. However, existing methods often suffer from unreliable cross-modal evidence indexing and expensive graph traversal. To address these issues, we propose HVM-GraphRAG, a holistic-view multimodal GraphRAG framework on complex document. HVM-GraphRAG uses a holistic view to guide graph construction, thereby reducing noisy and conflicting graph updates and building reliable indices between concept-level graph nodes and supporting multimodal chunks. During retrieval, HVM-GraphRAG searches over a compact concept-level graph and directly accesses supporting evidence through the constructed index, avoiding costly traversal over dense entity-level graphs. After obtaining the retrieved evidence, HVM-GraphRAG further reorganizes chunks into modality-specific groups, enabling the answering model to better integrate heterogeneous evidence. Experiments on three datasets show that HVM-GraphRAG achieves the best answer performance in most evaluated settings while substantially improving online retrieval efficiency over representative graph-based baselines.",
+    "summary": "复杂文档上的问答要从相隔很远的区域和模态中检索并整合证据。多模态 GraphRAG 用图结构组织文档证据很有前景，但现有方法常有不可靠的跨模态证据索引与昂贵图遍历。HVM-GraphRAG 是面向复杂文档的整体视角（holistic-view）多模态 GraphRAG 框架：用整体视角指导图构建，减少带噪和冲突的图更新，并在概念级图节点与支撑的多模态 chunk 之间建立可靠索引；检索时在紧凑的概念级图上搜索，并通过建立的索引直接访问支撑证据，避免在稠密实体级图上昂贵遍历；拿到证据后把 chunk 重组成模态特定的组，帮助回答模型更好整合异质证据。作者在三个数据集上报告多数评测设置下最佳答案表现，并相对代表性图基线大幅提高在线检索效率。",
+    "date": "2026-07-26",
+    "published": "2026-07-26",
+    "updated": "2026-07-26",
     "authors": [
-      "Chandan Rajah"
-    ],
-    "categories": [
-      "cs.AI"
-    ],
-    "url": "https://arxiv.org/abs/2612.14093",
-    "score": 2,
-    "hits": [
-      "rag"
-    ],
-    "category": "长期记忆工程",
-    "priority": "P2",
-    "keywords": [
-      "rag"
-    ],
-    "quick_summary": "在单个 PostgreSQL 里为长期智能体记忆增加严格增量的生命周期层：会衰减的信号、三层概念覆盖与仅更新式墓碑审计，处理索引后的过期与撤回。",
-    "short": "post-graph-rag",
-    "problem": "长期智能体记忆在索引后仍会失效：来源过期或被撤回、共享实体跨冲突时代、扁平实体图丢失主题结构、schema 漂移无人检查；破坏性覆写抹掉历史，SQL DELETE 又破坏最小权限审计。",
-    "method": "post-graph-rag 在单个 PostgreSQL 内加三层：连续时间信号（半衰期衰减、有界读出、双时间 hub-safe ripple、零残差撤回）、三层概念覆盖（无环分类 DAG、自审计本体）、仅 UPDATE 墓碑与批量 provenance。",
-    "contribution": "把 GraphRAG 式长期记忆的治理从事后清理改成全生命周期增量机制，并用配对套件隔离每个机制的效果。",
-    "evidence": "78 个 LongMemEval 知识更新实例：97.44% 准确率、100% 排名中性；硬 chunk 过滤 100.0%→28.6%（p=0.0020）；5 份 10-K 上朴素撤回污染 63.9% hub、hub-safe 保住 36/36；pre-top-k 墓碑 100.0% 一致准确率、1.0000 来源准确率、零删除；概念层主题综合 +12.5 点；六分区 14.62 QPS、0.0% 泄漏。",
-    "limitations": "单一 PostgreSQL 实现、作者自建七组配对测试；真实生产更新频率、多租户与隐私合规下的有效性需核对。",
-    "reading_order": "先看时间信号与撤回、hub-safe ripple 如何防污染；再看概念覆盖和仅 UPDATE 墓碑；最后看 LongMemEval 与 10-K 的配对实验。",
-    "reason": "长期智能体记忆在索引之后也会失效，不仅在检索时：来源过期或被撤回、共享实体连接冲突时代、扁平实体图丢失主题结构、模式漂移却无检查。破坏性覆写会抹掉历史召回，而 SQL DELETE 又与最小权限的审计库冲突。post-graph-rag（v1.23–v1.27）在一个 PostgreSQL 数据库里增加三个严格增量的生命周期层：Continuous-time Signals 存无界潜在的直接与传播累加器，带精确半衰期衰减、有界 tanh 读出、双时间与 hub-safe ripple、零残差撤回；三层 Concept 覆盖构建无环分类 DAG 与风险分级的自审计本体；仅 UPDATE 的墓碑与批量 provenance 实现最小权限治理。在七组配对的 PostgreSQL 18 套件上（gemini-3.6-flash 与独立三位评委、本地模型），作者把每个机制隔离在固定图上：78 个 LongMemEval 知识更新实例上，关系信号达 97.44% 准确率、100% 排名中性，而硬 chunk 过滤暴露了历史与比较查询上的破坏性覆写悬崖（100.0%→28.6%，McNemar p=0.0020）；五份 Boeing 10-K 上，朴素撤回污染 63.9% 的共享 hub 并让关系减少 91.0%，hub-safe 保护保住 36/36 hub，pre-top-k UPDATE-only 墓碑达到 100.0% 一致准确率、1.0000 来源准确率且零删除。概念覆盖在主题综合上加 12.5 点（64.9% 盲测成对胜率），并有 100% dossier 抑制；安全级本体晋升标出 12 个签名违规；六分区检索维持 14.62 QPS 且 0.0% 泄漏。"
-  },
-  {
-    "id": "2612.08561",
-    "title": "PAGORAG: Provenance-Aware Graph RAG with Test-Time Adaptation for Telecommunications",
-    "abstract": "Telecommunications applications increasingly rely on question answering (QA) for standards interpretation, troubleshooting, and operational support. In these settings, answers must be correct, attributable, and compliant with disclosure policy. We present Provenance-Aware Graph-Oriented Retrieval-Augmented Generation (PAGORAG), a framework for provenance-grounded QA from telecom corpora. PAGORAG constructs a provenance-rich knowledge graph, retrieves policy-valid query subgraphs with aligned evidence spans, and generates answers traceable to concrete sources. It supports direct answering and dataset construction by packaging questions, answers, citations, graph paths, and difficulty metadata into auditable records. The framework further adopts test-time adaptive reasoning (TTAR), which adjusts reasoning and retrieval depth from uncertainty, predicted evidence coverage, and graph-structure signals without updating model weights. Under a fixed, deterministic, document-disjoint protocol, PAGORAG achieves higher observed answer, attribution, and citation scores than the reported text and graph baselines. Compared with the fixed-budget variant, PAGORAG returns shorter responses with a similar exact-match point estimate.",
-    "summary": "电信应用越来越依赖问答来解读标准、排障与运营支持，答案必须正确、可归因并符合披露政策。PAGORAG 是面向电信语料的 provenance-grounded QA 框架：构建保留来源的知识图，检索策略允许的查询子图并对齐证据跨度，生成可追溯到具体来源的答案；它支持直接问答与数据集构建，把问题、答案、引用、图路径和难度元数据打包成可审计记录。框架还采用测试时自适应推理（TTAR），根据不确定性、预测的证据覆盖率与图结构信号调整推理与检索深度，不更新模型权重。在固定、确定性、文档不重叠的协议下，PAGORAG 的答案、归因与引用分数高于所报告的文本与图基线；与固定预算变体相比，用相似 exact-match 点估计返回更短的答案。",
-    "date": "2026-12-05",
-    "published": "2026-12-05",
-    "updated": "2026-12-05",
-    "authors": [
-      "Dun Yuan",
-      "Di Wu",
-      "Xue Liu"
-    ],
-    "categories": [
-      "cs.CL"
-    ],
-    "url": "https://arxiv.org/abs/2612.08561",
-    "score": 14,
-    "hits": [
-      "graph rag",
-      "knowledge graph",
-      "rag"
-    ],
-    "category": "电信标准问答",
-    "priority": "P1",
-    "keywords": [
-      "graph rag",
-      "knowledge graph",
-      "rag"
-    ],
-    "quick_summary": "为电信标准解读与排障建保留来源的知识图，检索策略允许的查询子图并对齐证据跨度；测试时按不确定性和图结构信号自适应调整推理与检索深度。",
-    "short": "PAGORAG",
-    "problem": "电信标准解读、排障与运营支持的问答必须正确、可归因且符合披露政策；普通 RAG 难以追踪来源与按需调整检索深度。",
-    "method": "PAGORAG 构建保留来源的电信知识图，检索策略允许的查询子图并对其证据跨度，生成可追溯答案并可打包成带引用、图路径与难度的审计记录；TTAR 根据不确定性、预测证据覆盖与图结构信号在测试时调整推理与检索深度。",
-    "contribution": "把 provenance、策略合规与测试时自适应推理结合到电信 GraphRAG 问答中，并给出可审计的数据构造记录。",
-    "evidence": "固定、确定性、文档不重叠协议下，答案、归因与引用分数高于所报告的文本与图基线；相对固定预算变体在相似 exact-match 下返回更短答案。",
-    "limitations": "摘要未列具体分数、数据集细节与电信政策范围；TTAR 的额外推理成本与自适应阈值敏感性需核对。",
-    "reading_order": "先看 provenance 图与策略允许子图的检索，再看 TTAR 如何调深度；最后看固定协议下的答案、归因、引用与长度对照。",
-    "reason": "电信应用越来越依赖问答来解读标准、排障与运营支持，答案必须正确、可归因并符合披露政策。PAGORAG 是面向电信语料的 provenance-grounded QA 框架：构建保留来源的知识图，检索策略允许的查询子图并对齐证据跨度，生成可追溯到具体来源的答案；它支持直接问答与数据集构建，把问题、答案、引用、图路径和难度元数据打包成可审计记录。框架还采用测试时自适应推理（TTAR），根据不确定性、预测的证据覆盖率与图结构信号调整推理与检索深度，不更新模型权重。在固定、确定性、文档不重叠的协议下，PAGORAG 的答案、归因与引用分数高于所报告的文本与图基线；与固定预算变体相比，用相似 exact-match 点估计返回更短的答案。"
-  },
-  {
-    "id": "2612.05414",
-    "title": "Ontology-RAG: Zero-LLM-Index Subject-Document Ontologies and Receiver-Typed VirtualSet Traversal for Multi-Hop Reasoning",
-    "abstract": "Multi-hop retrieval-augmented generation confronts a sharp cost-accuracy dilemma: flat retrieval misses cross-document bridges, OpenIE Graph-RAG invokes tens of thousands of indexing LLM calls, parent-boosted containment trees monopolize single documents, and standard cross-encoders demote unstated second-hop passages. We present Ontology-RAG, a generic retrieval architecture built purely on Entitir's executable OntologyWorld and receiver-typed Outline VirtualSet algebra. With zero offline LLM calls, raw repositories compile into a normalized 12-definition subject-document ontology whose sentence-scoped SubjectMention incidences raise complete gold-chain connectivity to 88.1%, 69.1%, and 88.9% on MuSiQue, 2WikiMultiHopQA, and HotpotQA. Over this single ontology, Ontology-RAG exposes two modes: Light Mode evaluates one fixed VirtualSet expression across every corpus with zero query LLM calls via residual-gated bipartite propagation and lazy edge-sentence provenance in VirtualSet.rerank; Heavy Mode performs multi-round receiver-typed VirtualSet traversal with pre-execution Generic Constraints Projection (GCP) self-type (~this) inference and member-guided repair. Across 3,000 Wikipedia queries, Light Mode reaches 87.32% macro Recall@5 (+13.97 pp EM / +15.60 F1 in same-reader QA) and Heavy Mode reaches 94.23% Recall@5 (72.02 F1, 1,000 queries); on 2,255 MultiHop-RAG news queries, unmodified Light Mode transfers zero-shot at 82.66% Hits@4 -- surpassing both 1-LLM Multi-Meta-RAG (79.20%) and ontology-free Hybrid+Rerank+Div. (80.71%) -- while Heavy Mode reaches 93.00% Hits@4 (n=300).",
-    "summary": "多跳 RAG 面临尖锐的成本—准确抉择：扁平分块检索漏掉跨文档桥接，OpenIE Graph-RAG 要数万次索引 LLM 调用，parent-boosted 包含树只覆盖单文档，标准交叉编码器会压低未明说的第二跳段落。论文提出 Ontology-RAG，是建立在 Entitir 可执行 OntologyWorld 与 receiver-typed Outline VirtualSet 代数上的通用检索架构，零离线 LLM 调用：原始语料编译为归一化的 12 定义主语—文档本体，句级 SubjectMention 将 MuSiQue、2WikiMultiHopQA、HotpotQA 的完整金标链连通率提升到 88.1%、69.1%、88.9%。在同一本体上，Light Mode 用一个固定 VirtualSet 表达式在零 query LLM 调用下计算 residual-gated 二分传播与惰性边—句溯源；Heavy Mode 做多轮接收者类型 VirtualSet 遍历，带执行前 Generic Constraints Projection 自身类型（~this）推断与成员引导修复。在 3,000 条 Wikipedia 查询上，Light Mode 达到 87.32% macro Recall@5（同 reader QA 下 +13.97 pp EM、+15.60 F1），Heavy Mode 94.23% Recall@5（72.02 F1，1,000 条）；在 2,255 条 MultiHop-RAG 新闻查询上，未改动的 Light Mode 零样本迁移 82.66% Hits@4，超过 1-LLM Multi-Meta-RAG 的 79.20% 与无本体 Hybrid+Rerank+Div. 的 80.71%，Heavy Mode 达 93.00% Hits@4（n=300）。",
-    "date": "2026-12-03",
-    "published": "2026-12-03",
-    "updated": "2026-12-14",
-    "authors": [
-      "Qunhui Zhang"
+      "Xin He",
+      "Yili Wang",
+      "Wenqi Fan",
+      "Qing Li",
+      "Qinggang Zhang",
+      "Yi Chang",
+      "Xin Wang"
     ],
     "categories": [
       "cs.IR",
+      "cs.AI"
+    ],
+    "url": "https://arxiv.org/abs/2607.24861",
+    "dblp": {
+      "url": "https://dblp.org/rec/journals/corr/abs-2607-24861",
+      "title": "HVM-GraphRAG: Holistic-View Multimodal Graph Retrieval-Augmented Generation on Complex Document",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2607.24861",
+      "arxiv_id": "2607.24861",
+      "authors": [
+        "Xin He",
+        "Yili Wang",
+        "Wenqi Fan",
+        "Qing Li",
+        "Qinggang Zhang",
+        "Yi Chang",
+        "Xin Wang"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    "score": 9,
+    "hits": [
+      "graphrag"
+    ],
+    "category": "多模态文档图检索",
+    "priority": "P2",
+    "keywords": [
+      "graphrag"
+    ],
+    "quick_summary": "用整体视角指导图构建，减少噪声和冲突更新，在概念级节点与支撑多模态 chunk 之间建索引；检索只在紧凑概念图上搜索并直取证据，避免遍历稠密实体图。",
+    "short": "HVM-GraphRAG",
+    "problem": "现有多模态 GraphRAG 存在不可靠的跨模态证据索引和昂贵图遍历，影响复杂文档问答。",
+    "method": "HVM-GraphRAG 以 holistic view 指导构图，减少噪声与冲突更新，并在概念级图节点与支撑多模态 chunk 间建可靠索引；检索在紧凑概念图上搜索并直接索引取证据，避免实体级稠密遍历；之后把 chunk 按模态分组。",
+    "contribution": "把多模态文档的图检索从昂贵的实体级遍历转到紧凑概念级图加索引直取，并重组模态组帮助答案生成。",
+    "evidence": "三个数据集上报告在多数评测设置下最佳答案表现，并相对代表性图基线显著提高在线检索效率；摘要未列具体数值。",
+    "limitations": "摘要未给数据集细节、延迟数字与基线；整体视角构图的成本、概念粒度选择和模态缺失时的表现需核对。",
+    "reading_order": "先看整体视角构图与概念级索引如何建立，再看检索如何跳过实体级遍历并重组模态；最后看三个数据集的性能与效率结果。",
+    "reason": "复杂文档上的问答要从相隔很远的区域和模态中检索并整合证据。多模态 GraphRAG 用图结构组织文档证据很有前景，但现有方法常有不可靠的跨模态证据索引与昂贵图遍历。HVM-GraphRAG 是面向复杂文档的整体视角（holistic-view）多模态 GraphRAG 框架：用整体视角指导图构建，减少带噪和冲突的图更新，并在概念级图节点与支撑的多模态 chunk 之间建立可靠索引；检索时在紧凑的概念级图上搜索，并通过建立的索引直接访问支撑证据，避免在稠密实体级图上昂贵遍历；拿到证据后把 chunk 重组成模态特定的组，帮助回答模型更好整合异质证据。作者在三个数据集上报告多数评测设置下最佳答案表现，并相对代表性图基线大幅提高在线检索效率。"
+  },
+  {
+    "id": "2607.16208",
+    "title": "ColGraphRAG: Late-Interaction Evidence Retrieval for Multimodal GraphRAG",
+    "abstract": "Graph-grounded multimodal question answering organizes text, tables, and images in a structured evidence graph, yet end-to-end accuracy depends on which multimodal assets are ranked highly enough to enter downstream reasoning; for graph-linked images, single-vector bi-encoder similarity can discard patch- and token-level structure needed for fine-grained alignment. We evaluate replacing the visual candidate-ranking operator over graph-linked image nodes with late-interaction MaxSim-style multi-vector scoring in the ColBERT/ColPali lineage, while keeping offline graph construction, text- and table-side retrieval, structured extraction, and downstream reasoning unchanged. On MultimodalQA, this change is associated with improved retrieval-stage point estimates for graph-linked image candidates and downstream QA gains, with larger movement where visual evidence matters most and mixed trends on text-dominant questions; we interpret the pattern as mechanism-level evidence for graph-linked visual evidence inclusion, while broader validation and finer graph-level diagnostics remain important future work.",
+    "summary": "以图为支撑的多模态问答把文本、表格、图像组织成结构化证据图，但端到端准确率取决于哪些多模态资产被排到足够靠前进入后面的推理；对图链接的图像，单向量双编码器相似度可能丢掉细粒度对齐所需的 patch 和 token 级结构。论文评估一种替换：对图链接图像节点，把视觉候选排序算子换成 ColBERT、ColPali 系谱的 late-interaction MaxSim 式多向量打分；离线构图、文本和表格侧检索、结构化抽取以及下游推理都保持不变。在 MultimodalQA 上，这一改动与图链接图像候选的检索阶段点估计提升及下游 QA 增益相关，在视觉证据最重要的题目上变动更大，而在文本主导的题目上趋势不一。作者把它解释为图链接视觉证据被纳入的机制级证据，并指出仍需更广验证与更细的图级诊断。",
+    "date": "2026-05-09",
+    "published": "2026-05-09",
+    "updated": "2026-05-09",
+    "authors": [
+      "Seonok Kim"
+    ],
+    "categories": [
       "cs.AI",
       "cs.CL"
     ],
-    "url": "https://arxiv.org/abs/2612.05414",
-    "score": 6,
+    "url": "https://arxiv.org/abs/2607.16208",
+    "dblp": {
+      "url": "https://dblp.org/rec/journals/corr/abs-2607-16208",
+      "title": "ColGraphRAG: Late-Interaction Evidence Retrieval for Multimodal GraphRAG",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2607.16208",
+      "arxiv_id": "2607.16208",
+      "authors": [
+        "Seonok Kim"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    "score": 9,
     "hits": [
-      "multi-hop retrieval",
-      "rag"
+      "graphrag"
     ],
-    "category": "零 LLM 索引本体检索",
-    "priority": "P1",
+    "category": "多模态后交互检索",
+    "priority": "P2",
     "keywords": [
-      "multi-hop retrieval",
+      "graphrag"
+    ],
+    "quick_summary": "把图上关联图像的排序算子从单向量双编码器换成 ColBERT、ColPali 式的 MaxSim 后交互多向量打分，其他构图、文本与表检索和下游推理保持不变。",
+    "short": "ColGraphRAG",
+    "problem": "多模态 GraphRAG 的端到端准确率受哪些多模态资产被排得足够高影响；图链接图像用单向量双编码器相似度可能丢失细粒度对齐所需的 patch、token 级结构。",
+    "method": "只替换图链接图像节点的视觉排序算子：用 ColBERT、ColPali 式 late-interaction MaxSim 多向量打分，其余构图、文本和表格检索、结构化抽取与下游推理保持不变。",
+    "contribution": "提供机制级证据，说明对图链接视觉证据采用 token 级后交互打分能改善检索并带动下游 QA，且影响集中在视觉证据关键的题目。",
+    "evidence": "MultimodalQA 上图链接图像候选检索阶段点估计提升、下游 QA 有增益；视觉证据重要的题目变动更大，文本主导题趋势不一；仍需更广验证。",
+    "limitations": "单作者、主要 MultimodalQA 单基准的初步结果；作者也指出需要更广验证与更细图级诊断，效应量与开销需核对。",
+    "reading_order": "先看它只改了哪一排序算子，再看 MultimodalQA 上按题型的变化；最后看作者自述的局限与后续诊断。",
+    "reason": "以图为支撑的多模态问答把文本、表格、图像组织成结构化证据图，但端到端准确率取决于哪些多模态资产被排到足够靠前进入后面的推理；对图链接的图像，单向量双编码器相似度可能丢掉细粒度对齐所需的 patch 和 token 级结构。论文评估一种替换：对图链接图像节点，把视觉候选排序算子换成 ColBERT、ColPali 系谱的 late-interaction MaxSim 式多向量打分；离线构图、文本和表格侧检索、结构化抽取以及下游推理都保持不变。在 MultimodalQA 上，这一改动与图链接图像候选的检索阶段点估计提升及下游 QA 增益相关，在视觉证据最重要的题目上变动更大，而在文本主导的题目上趋势不一。作者把它解释为图链接视觉证据被纳入的机制级证据，并指出仍需更广验证与更细的图级诊断。"
+  },
+  {
+    "id": "2606.25656",
+    "title": "Is GraphRAG Needed? From Basic RAG to Graph-/Agentic Solutions with Context Optimization",
+    "abstract": "As advanced RAG variants like GraphRAG and Agentic RAG emerge, one leading question is when and how to use them. Here, we introduce a framework for different RAG scenarios evaluation and comparison on semi-structured knowledge bases, including regular RAG, GraphRAG, Modular RAG and Agentic RAG. We provide implementation for 9 standardized RAG scenarios, and conduct experiments for a comprehensive comparison. These scenarios are designed for real use cases regarding data and domain restrictions, spanning from simple document-based retrieval to advanced features such as hybrid text-graph retrieval, integration with computed or pre-defined domain knowledge graphs, agentic multi-step planning, and agent-graph integration. Besides, we present a novel context engineering method for GraphRAG and Agentic RAG, addressing the context/memory overflow issues, efficiently managing text and graph retrievals with new representations and agentic loop design, leading to 19%-53% reduction on token usage. Moreover, further analysis identifies a retrieval-generation gap where expanded retrieval does not proportionally improve generation quality, suggesting retrieval-oriented metrics overstate advanced retrieval benefits. This work provides data-driven insights on when and how to use them for building production-ready intelligent RAG systems.",
+    "summary": "随着 GraphRAG、Agentic RAG 等高级 RAG 变体出现，核心问题是什么时候、怎么使用它们。论文提出一套针对半结构化知识库的 RAG 场景评测比较框架，覆盖普通 RAG、GraphRAG、Modular RAG 与 Agentic RAG，并实现 9 个标准化 RAG 场景：从简单文档检索到混合文本—图检索、接入计算或预定义领域知识图、智能体多步规划、agent-graph 集成，设计对应数据与领域限制的真实用例。作者还提出面向 GraphRAG 与 Agentic RAG 的新上下文工程方法，用新表示与 agentic 循环设计管理文本与图检索，缓解上下文与记忆溢出，让 token 用量降低 19–53%；进一步分析识别出 retrieval-generation gap：扩大检索并不按比例提高生成质量，说明以检索为中心的指标会高估高级检索的收益。工作为构建生产就绪的 RAG 系统提供数据驱动的何时用、怎么用洞见。",
+    "date": "2026-06-24",
+    "published": "2026-06-24",
+    "updated": "2026-06-24",
+    "authors": [
+      "Long Chen",
+      "Ryan Razkenari",
+      "Yuxuan Zhou",
+      "Yuan Tian",
+      "Rahul Ghosh",
+      "Venkatesh Pappakrishnan",
+      "Disha Ahuja",
+      "Vidya Sagar Ravipati"
+    ],
+    "categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.IR"
+    ],
+    "url": "https://arxiv.org/abs/2606.25656",
+    "dblp": {
+      "url": "https://dblp.org/rec/journals/corr/abs-2606-25656",
+      "title": "Is GraphRAG Needed? From Basic RAG to Graph-/Agentic Solutions with Context Optimization",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2606.25656",
+      "arxiv_id": "2606.25656",
+      "authors": [
+        "Long Chen",
+        "Ryan Razkenari",
+        "Yuxuan Zhou",
+        "Yuan Tian",
+        "Rahul Ghosh",
+        "Venkatesh Pappakrishnan",
+        "Disha Ahuja",
+        "Vidya Sagar Ravipati"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    "score": 10,
+    "hits": [
+      "graphrag",
       "rag"
     ],
-    "quick_summary": "不调用离线 LLM：把原始语料编译成 12 定义的主语—文档本体，用接收者类型 Outline VirtualSet 代数做轻量或重量检索，多跳召回很强。",
-    "short": "Ontology-RAG",
-    "problem": "多跳 RAG 在成本与准确之间两难：扁平分块漏桥接，OpenIE 图 RAG 要数万次 LLM 索引调用，包含树只顾单文档，交叉编码器压低第二跳段落。",
-    "method": "Ontology-RAG：零离线 LLM 调用，把原始语料编译成 12 定义主语—文档本体；Light Mode 用固定 VirtualSet 表达式、residual-gated 二分传播与惰性边—句溯源；Heavy Mode 做多轮接收者类型 VirtualSet 遍历、GCP 自身类型推断与成员引导修复。",
-    "contribution": "在完全不调用索引 LLM 的条件下，用可执行本体和类型化 VirtualSet 代数把多跳检索的连通性与效率同时推高，并零样本迁移到新闻语料。",
-    "evidence": "三数据集金标链连通 88.1%/69.1%/88.9%；3,000 Wikipedia 查询 Light Mode 87.32% macro Recall@5、同 reader EM +13.97 pp、F1 +15.60；Heavy 94.23% Recall@5、72.02 F1；2,255 新闻查询零样本 Light 82.66% Hits@4 超过 Multi-Meta-RAG 79.20% 与 Hybrid+Rerank+Div. 80.71%，Heavy 93.00%。",
-    "limitations": "依赖 Entitir 的 OntologyWorld 与 VirtualSet 特定实现；本体构建与更新成本、对非英语与噪声语料的适用性需核对。",
-    "reading_order": "先看主语—文档本体与 SubjectMention 如何提高链连通，再看 Light 与 Heavy 两种 VirtualSet 模式；最后对照三数据集与新闻迁移结果。",
-    "reason": "多跳 RAG 面临尖锐的成本—准确抉择：扁平分块检索漏掉跨文档桥接，OpenIE Graph-RAG 要数万次索引 LLM 调用，parent-boosted 包含树只覆盖单文档，标准交叉编码器会压低未明说的第二跳段落。论文提出 Ontology-RAG，是建立在 Entitir 可执行 OntologyWorld 与 receiver-typed Outline VirtualSet 代数上的通用检索架构，零离线 LLM 调用：原始语料编译为归一化的 12 定义主语—文档本体，句级 SubjectMention 将 MuSiQue、2WikiMultiHopQA、HotpotQA 的完整金标链连通率提升到 88.1%、69.1%、88.9%。在同一本体上，Light Mode 用一个固定 VirtualSet 表达式在零 query LLM 调用下计算 residual-gated 二分传播与惰性边—句溯源；Heavy Mode 做多轮接收者类型 VirtualSet 遍历，带执行前 Generic Constraints Projection 自身类型（~this）推断与成员引导修复。在 3,000 条 Wikipedia 查询上，Light Mode 达到 87.32% macro Recall@5（同 reader QA 下 +13.97 pp EM、+15.60 F1），Heavy Mode 94.23% Recall@5（72.02 F1，1,000 条）；在 2,255 条 MultiHop-RAG 新闻查询上，未改动的 Light Mode 零样本迁移 82.66% Hits@4，超过 1-LLM Multi-Meta-RAG 的 79.20% 与无本体 Hybrid+Rerank+Div. 的 80.71%，Heavy Mode 达 93.00% Hits@4（n=300）。"
+    "category": "RAG 选型评测",
+    "priority": "P2",
+    "keywords": [
+      "graphrag",
+      "rag"
+    ],
+    "quick_summary": "在 9 个标准化 RAG 场景上比较普通 RAG、GraphRAG、模块化 RAG 与 Agentic RAG，提出上下文工程把 token 降 19–53%，并发现扩展检索未必按比例提升生成的检索—生成间隙。",
+    "short": "Is GraphRAG Needed?",
+    "problem": "高级 RAG 变体（GraphRAG、Agentic RAG 等）涌现后，缺少在半结构化知识库上系统比较它们、判断何时该用以及如何控制成本的依据。",
+    "method": "提出覆盖 9 个标准化 RAG 场景的评测比较框架（普通、Graph、Modular、Agentic、混合文本图、领域 KG、agent-graph 等）；提出用新表示和 agentic 循环做上下文工程，管理文本与图检索并缓解上下文、记忆溢出。",
+    "contribution": "给出跨 9 场景的实证比较与成本可控的上下文工程方法，并指出检索—生成间隙，提醒不要用检索指标高估高级检索收益。",
+    "evidence": "9 个标准化 RAG 场景的系统比较；上下文工程使 token 用量降低 19–53%；分析发现扩大检索并不按比例提升生成质量（retrieval-generation gap）。",
+    "limitations": "场景基于半结构化知识库与作者设定，可能不覆盖开放网页；摘要未列具体任务分数与模型，上下文工程在不同生产栈的复现性需核对。",
+    "reading_order": "先看 9 个场景如何定义、比较哪些 RAG 变体，再看上下文工程与 token 降幅；最后读 retrieval-generation gap 的含义。",
+    "reason": "随着 GraphRAG、Agentic RAG 等高级 RAG 变体出现，核心问题是什么时候、怎么使用它们。论文提出一套针对半结构化知识库的 RAG 场景评测比较框架，覆盖普通 RAG、GraphRAG、Modular RAG 与 Agentic RAG，并实现 9 个标准化 RAG 场景：从简单文档检索到混合文本—图检索、接入计算或预定义领域知识图、智能体多步规划、agent-graph 集成，设计对应数据与领域限制的真实用例。作者还提出面向 GraphRAG 与 Agentic RAG 的新上下文工程方法，用新表示与 agentic 循环设计管理文本与图检索，缓解上下文与记忆溢出，让 token 用量降低 19–53%；进一步分析识别出 retrieval-generation gap：扩大检索并不按比例提高生成质量，说明以检索为中心的指标会高估高级检索的收益。工作为构建生产就绪的 RAG 系统提供数据驱动的何时用、怎么用洞见。"
   },
   {
     "id": "2404.16130",
