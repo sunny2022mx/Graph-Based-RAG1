@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evidential Graph Reasoning for LLM Factuality: A Belief-Function Fusion of Retrieved Triples · GraphRAG 研究速递</title>
+<meta name="description" content="跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/graphrag.css"></head>
+<body><header class="masthead">
+<div class="masthead-kicker">A research digest for Graph-Based Retrieval-Augmented Generation</div>
+<div class="masthead-row"><a class="brand" href="../index.html">GraphRAG 研究速递</a>
+<div class="masthead-meta"><span>第 2027-01-01 期</span><span>每日更新 · 北京时间 09:00 启动检索</span></div></div>
+</header><nav class="site-nav" aria-label="主导航"><a class="nav-link" href="../index.html">头版</a><a class="nav-link" href="../issues/2027-01-01.html">本期速递</a><a class="nav-link" href="../pages/catalog.html">论文目录</a><a class="nav-link" href="../pages/dblp.html">DBLP 论文库</a><a class="nav-link" href="../pages/timeline.html">时间线</a><span class="nav-streak">◆ 连续追踪 <b data-streak>0</b> 天</span></nav>
+<main><article class="detail-wrap" data-pid="2612.06456"><div class="detail">
+<div class="kicker">GraphRAG / RAG · P2 · arXiv 2026-12-03</div>
+<h1>Evidential Graph Reasoning for LLM Factuality: A Belief-Function Fusion of Retrieved Triples</h1><p class="meta">Afshin Sadeghi, Sebastian Schmidt, Sujan Sai Gannamaneni, Michael Mock</p>
+<div class="paper-actions"><a href="https://arxiv.org/abs/2612.06456">arXiv 原文</a></div>
+<h2>作者摘要原文</h2><p lang="en">In claim verification, retrieval-augmented generation (RAG) reduces hallucination by supplying external context, but the retrieved evidence is combined inside the model&#x27;s generation, so each fact&#x27;s influence on the verdict is not represented, and a verdict is returned even when the evidence is weak or conflicting. We study whether structuring that evidence as a knowledge graph (KG) of atomic facts and explicitly modeling each fact&#x27;s contribution can improve the factual consistency of large language models (LLMs). We propose Evidential Graph Reasoning, a Dempster-Shafer reasoner over knowledge-graph triples that (i) attributes graded support and refutation to each fact, (ii) fuses them through compositional soft-logic operators, and (iii) abstains and defers when the fused mass supports no verdict. The aggregation is an explicit computation, so each fact&#x27;s contribution to the outcome is inspectable rather than inferred. Across AVeriTeC and PubHealth, with three language models, we find a retrieval-binding boundary: symbolic fusion improves accuracy over a strong no-retrieval baseline only when retrieved triples carry directional signal. High neutral-triple rates and, retrospectively, wrong-signed evidence explain when this advantage disappears.</p><div class="paper-actions"><a href="../issues/2027-01-01.html">返回 2027-01-01 速递</a><a href="../pages/catalog.html">论文目录 →</a></div>
+</div><aside class="detail-side"><button class="readbtn" type="button" data-read-toggle="2612.06456" title="标记已读" aria-label="标记已读">✓</button> 标记已读<dl>
+<dt>作者摘要节选</dt><dd>In claim verification, retrieval-augmented generation (RAG) reduces hallucination by supplying external context, but the retrieved evidence is combined inside the model&#x27;s generation, so each fact&#x27;s influence on the verdict is not represented, and a verdict is returned even when the evidence is weak or conflicting.</dd>
+<dt>选编日期</dt><dd>2027-01-01</dd><dt>关键词</dt><dd>knowledge graph, rag</dd></dl>
+<a href="../pages/dblp.html">浏览 DBLP 论文库 →</a></aside></article></main><footer class="footer"><div>跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。</div><div>阅读进度保存在当前浏览器</div></footer>
+<script src="../assets/graphrag.js"></script></body></html>

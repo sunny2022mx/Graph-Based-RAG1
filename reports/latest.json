@@ -1,133 +1,34 @@
 [
   {
-    "id": "2605.21994",
-    "title": "Ex-GraphRAG: Interpretable Evidence Routing for Graph-Augmented LLMs",
-    "abstract": "GraphRAG conditions language models on subgraphs retrieved from knowledge graphs, encoded via message-passing GNNs. Because these encoders entangle node contributions through iterated neighborhood aggregation, there is no closed-form way to determine how much each retrieved entity influenced the encoder's output, and therefore no way to faithfully audit what structural evidence actually reached the model. We introduce Ex-GraphRAG, which replaces the GNN encoder with a Multivariate Graph Neural Additive Network (M-GNAN), an extension of additive graph models to high-dimensional embedding spaces that yields an exact decomposition of the encoder's output across individual nodes and feature groups, without post-hoc approximation. On STaRK-Prime, this auditable encoder matches black-box performance. Using it to audit evidence routing, we uncover a semantic-structural mismatch: the nodes that dominate the encoder's output are structurally disconnected in the retrieved subgraph, held together by low-attribution intermediaries whose removal degrades multi-hop QA by up to 28%. This mismatch, invisible to any opaque encoder, reveals that semantic importance and structural connectivity are governed by disjoint sets of nodes, with direct implications for retrieval pruning, context construction, and failure diagnosis in graph-augmented LLMs.",
-    "summary": "GraphRAG conditions language models on subgraphs retrieved from knowledge graphs, encoded via message-passing GNNs. Because these encoders entangle node contributions through iterated neighborhood aggregation, there is no closed-form way to determine how much each retrieved entity influenced the encoder's output, and therefore no way to faithfully audit what structural evidence actually reached the model. […] Using it to audit evidence routing, we uncover a semantic-structural mismatch: the nodes that dominate the encoder's output are structurally disconnected in the retrieved subgraph, held together by low-attribution intermediaries whose removal degrades multi-hop QA by up to 28%. This mismatch, invisible to any opaque encoder, reveals that semantic importance and structural connectivity are governed by disjoint sets of nodes, with direct implications for retrieval pruning, context construction, and failure diagnosis in graph-augmented LLMs.",
-    "date": "2026-05-21",
-    "published": "2026-05-21",
-    "updated": "2026-05-21",
+    "id": "2604.19128",
+    "title": "GraphRAG-IRL: Personalized Recommendation with Graph-Grounded Inverse Reinforcement Learning and LLM Re-ranking",
+    "abstract": "Personalized recommendation requires models that capture sequential user preferences while remaining robust to sparse feedback and semantic ambiguity. Recent work has explored large language models (LLMs) as recommenders and re-rankers, but pure prompt-based ranking often suffers from poor calibration, sensitivity to candidate ordering, and popularity bias. These limitations make LLMs useful semantic reasoners, but unreliable as standalone ranking engines. We present \\textbf{GraphRAG-IRL}, a hybrid recommendation framework that combines graph-grounded feature construction, inverse reinforcement learning (IRL), and persona-guided LLM re-ranking. Our method constructs a heterogeneous knowledge graph over items, categories, and concepts, retrieves both individual and community preference context, and uses these signals to train a Maximum Entropy IRL model for calibrated pre-ranking. An LLM is then applied only to a short candidate list, where persona-guided prompts provide complementary semantic judgments that are fused with IRL rankings. Experiments show that GraphRAG-IRL is a strong standalone recommender: IRL-MLP with GraphRAG improves NDCG@10 by 15.7\\% on MovieLens and 16.6\\% on KuaiRand over supervised baselines. The results also show that IRL and GraphRAG are superadditive, with the combined gain exceeding the sum of their individual improvements. Persona-guided LLM fusion further improves ranking quality, yielding up to 16.8\\% NDCG@10 improvement over the IRL-only baseline on MovieLens ml-1m, while score fusion on KuaiRand provides consistent gains of 4--6\\% across LLM providers.",
+    "summary": "Personalized recommendation requires models that capture sequential user preferences while remaining robust to sparse feedback and semantic ambiguity. Recent work has explored large language models (LLMs) as recommenders and re-rankers, but pure prompt-based ranking often suffers from poor calibration, sensitivity to candidate ordering, and popularity bias. […] The results also show that IRL and GraphRAG are superadditive, with the combined gain exceeding the sum of their individual improvements. Persona-guided LLM fusion further improves ranking quality, yielding up to 16.8\\% NDCG@10 improvement over the IRL-only baseline on MovieLens ml-1m, while score fusion on KuaiRand provides consistent gains of 4--6\\% across LLM providers.",
+    "date": "2026-04-21",
+    "published": "2026-04-21",
+    "updated": "2026-04-21",
     "authors": [
-      "Yoav Kor Sade",
-      "Arvindh Arun",
-      "Rishi Puri",
-      "Steffen Staab",
-      "Maya Bechler-Speicher"
+      "Siqi Liang",
+      "Xiawei Wang",
+      "Yudi Zhang",
+      "Jiaying Zhou"
     ],
     "categories": [
-      "cs.LG",
-      "cs.AI"
+      "cs.IR"
     ],
-    "url": "https://arxiv.org/abs/2605.21994",
+    "url": "https://arxiv.org/abs/2604.19128",
     "dblp": {
-      "url": "https://dblp.org/rec/journals/corr/abs-2605-21994",
-      "title": "Ex-GraphRAG: Interpretable Evidence Routing for Graph-Augmented LLMs",
+      "url": "https://dblp.org/rec/journals/corr/abs-2604-19128",
+      "title": "GraphRAG-IRL: Personalized Recommendation with Graph-Grounded Inverse Reinforcement Learning and LLM Re-ranking",
       "year": "2026",
       "venue": "CoRR",
-      "doi": "https://doi.org/10.48550/ARXIV.2605.21994",
-      "arxiv_id": "2605.21994",
+      "doi": "https://doi.org/10.48550/ARXIV.2604.19128",
+      "arxiv_id": "2604.19128",
       "authors": [
-        "Yoav Kor Sade",
-        "Arvindh Arun",
-        "Rishi Puri",
-        "Steffen Staab",
-        "Maya Bechler-Speicher"
-      ],
-      "first_seen": "2026-12-21"
-    },
-    "score": 11,
-    "hits": [
-      "graphrag",
-      "graph neural"
-    ],
-    "category": "GraphRAG / RAG",
-    "priority": "P2",
-    "keywords": [
-      "graphrag",
-      "graph neural"
-    ],
-    "quick_summary": "GraphRAG conditions language models on subgraphs retrieved from knowledge graphs, encoded via message-passing GNNs.",
-    "excerpt": true,
-    "reason": "GraphRAG conditions language models on subgraphs retrieved from knowledge graphs, encoded via message-passing GNNs. Because these encoders entangle node contributions through iterated neighborhood aggregation, there is no closed-form way to determine how much each retrieved entity influenced the encoder's output, and therefore no way to faithfully audit what structural evidence actually reached the model. […] Using it to audit evidence routing, we uncover a semantic-structural mismatch: the nodes that dominate the encoder's output are structurally disconnected in the retrieved subgraph, held together by low-attribution intermediaries whose removal degrades multi-hop QA by up to 28%. This mismatch, invisible to any opaque encoder, reveals that semantic importance and structural connectivity are governed by disjoint sets of nodes, with direct implications for retrieval pruning, context construction, and failure diagnosis in graph-augmented LLMs."
-  },
-  {
-    "id": "2605.20815",
-    "title": "GraphRAG on Consumer Hardware: Benchmarking Local LLMs for Healthcare EHR Schema Retrieval",
-    "abstract": "Graph-based Retrieval Augmented Generation (GraphRAG) extends retrieval-augmented generation to support structured reasoning over complex corpora, but its reliability under resource-constrained, privacy-sensitive deployments remains unclear. In healthcare, where Electronic Health Record (EHR) data is complex and strictly regulated, reliance on cloud-based large language models (LLMs) introduces challenges in cost, latency, and compliance. In this work, we present a systematic evaluation of GraphRAG for EHR schema retrieval using locally deployed open-source LLMs. We implement the Microsoft GraphRAG pipeline on real-world EHR schema documentation and benchmark four models, including Llama 3.1 (8B), Mistral (7B), Qwen 2.5 (7B), and Phi-4-mini (3.8B), each deployed via Ollama on a single consumer GPU (8 GB VRAM). We evaluate indexing efficiency, knowledge graph construction, query latency, answer quality, and hallucination under both global and local retrieval modes. Our results reveal substantial differences: Llama 3.1 produces the richest knowledge graph (1,172 entities), Qwen 2.5 achieves the best answer quality (3.3/5), Phi-4-mini fails to complete the pipeline due to structured-output errors, and Mistral exhibits degenerate repetition behavior. We further show that GraphRAG exhibits a practical capacity threshold, where models below approximately 7B parameters fail to reliably produce valid structured outputs and cannot complete the pipeline. In addition, indexing and answer quality are decoupled across models, and local retrieval consistently outperforms global summarization in both latency and factual grounding, with reduced hallucination. These findings demonstrate that GraphRAG is feasible on consumer hardware while highlighting the importance of model selection and retrieval design for robust deployment in regulated settings.",
-    "summary": "Graph-based Retrieval Augmented Generation (GraphRAG) extends retrieval-augmented generation to support structured reasoning over complex corpora, but its reliability under resource-constrained, privacy-sensitive deployments remains unclear. In healthcare, where Electronic Health Record (EHR) data is complex and strictly regulated, reliance on cloud-based large language models (LLMs) introduces challenges in cost, latency, and compliance. […] In addition, indexing and answer quality are decoupled across models, and local retrieval consistently outperforms global summarization in both latency and factual grounding, with reduced hallucination. These findings demonstrate that GraphRAG is feasible on consumer hardware while highlighting the importance of model selection and retrieval design for robust deployment in regulated settings.",
-    "date": "2026-05-20",
-    "published": "2026-05-20",
-    "updated": "2026-05-20",
-    "authors": [
-      "Peter Fernandes",
-      "Ria Kanjilal"
-    ],
-    "categories": [
-      "cs.CL",
-      "cs.AI",
-      "cs.IR",
-      "cs.LG"
-    ],
-    "url": "https://arxiv.org/abs/2605.20815",
-    "dblp": {
-      "url": "https://dblp.org/rec/journals/corr/abs-2605-20815",
-      "title": "GraphRAG on Consumer Hardware: Benchmarking Local LLMs for Healthcare EHR Schema Retrieval",
-      "year": "2026",
-      "venue": "CoRR",
-      "doi": "https://doi.org/10.48550/ARXIV.2605.20815",
-      "arxiv_id": "2605.20815",
-      "authors": [
-        "Peter Fernandes",
-        "Ria Kanjilal"
-      ],
-      "first_seen": "2026-12-21"
-    },
-    "score": 20,
-    "hits": [
-      "graphrag",
-      "knowledge graph",
-      "graph-based retrieval",
-      "retrieval augmented"
-    ],
-    "category": "GraphRAG / global summarization",
-    "priority": "P1",
-    "keywords": [
-      "graphrag",
-      "knowledge graph",
-      "graph-based retrieval",
-      "retrieval augmented"
-    ],
-    "quick_summary": "Graph-based Retrieval Augmented Generation (GraphRAG) extends retrieval-augmented generation to support structured reasoning over complex corpora, but its reliability under resource-constrained, privacy-sensitive deployments remains unclear.",
-    "excerpt": true,
-    "reason": "Graph-based Retrieval Augmented Generation (GraphRAG) extends retrieval-augmented generation to support structured reasoning over complex corpora, but its reliability under resource-constrained, privacy-sensitive deployments remains unclear. In healthcare, where Electronic Health Record (EHR) data is complex and strictly regulated, reliance on cloud-based large language models (LLMs) introduces challenges in cost, latency, and compliance. […] In addition, indexing and answer quality are decoupled across models, and local retrieval consistently outperforms global summarization in both latency and factual grounding, with reduced hallucination. These findings demonstrate that GraphRAG is feasible on consumer hardware while highlighting the importance of model selection and retrieval design for robust deployment in regulated settings."
-  },
-  {
-    "id": "2605.18770",
-    "title": "Agentic Graph Retrieval-Augmented Generation for Auditable Commercial Registry Analysis",
-    "abstract": "Public commercial registries are formally open, yet their practical analysis remains difficult because relevant facts are scattered across millions of records that combine structured metadata, multilingual legal notices, temporal events, and entity aliases. This paper presents a controlled, tool-mediated agentic GraphRAG architecture for auditable natural-language analysis of such registries. The proposed pipeline transforms publications from the Swiss Official Gazette of Commerce into a Neo4j knowledge graph comprising over five million nodes and 4.7 million relationships. It combines deterministic ingestion of structured registry fields, LLM-assisted extraction of latent actors from unstructured notices, and a deterministic identity-resolution layer. An analytical agent operates on this graph through intent routing, restricted graph tools, bounded reflection, and state-machine-guided response synthesis. We evaluate the system using a multi-tier protocol covering answer quality, retrieval behavior, entity resolution, and multi-turn conversational performance. The complete architecture is compared with dense, lexical, and hybrid flat-retrieval baselines and with controlled architectural ablations. On a manually curated benchmark, graph-mediated retrieval increases factual correctness from 0.26 for the strongest flat-retrieval baseline to 0.83 for the complete system, with comparable improvements in relevance and completeness. Ablation results show that bounded reflection improves answer quality while intent routing and LLM-based graph enrichment improve reliability in difficult entity resolution tasks. An exploratory dashboard displays the graph evidence and execution traces underlying each response, allowing users to inspect how answers were produced.",
-    "summary": "Public commercial registries are formally open, yet their practical analysis remains difficult because relevant facts are scattered across millions of records that combine structured metadata, multilingual legal notices, temporal events, and entity aliases. This paper presents a controlled, tool-mediated agentic GraphRAG architecture for auditable natural-language analysis of such registries. […] Ablation results show that bounded reflection improves answer quality while intent routing and LLM-based graph enrichment improve reliability in difficult entity resolution tasks. An exploratory dashboard displays the graph evidence and execution traces underlying each response, allowing users to inspect how answers were produced.",
-    "date": "2026-04-15",
-    "published": "2026-04-15",
-    "updated": "2026-09-29",
-    "authors": [
-      "Arthur Capozzi",
-      "Dirk Helbing"
-    ],
-    "categories": [
-      "cs.IR",
-      "cs.AI"
-    ],
-    "url": "https://arxiv.org/abs/2605.18770",
-    "dblp": {
-      "url": "https://dblp.org/rec/journals/corr/abs-2605-18770",
-      "title": "Agentic GraphRAG: Navigating Unstructured Financial Data with Collaborative AI",
-      "year": "2026",
-      "venue": "CoRR",
-      "doi": "https://doi.org/10.48550/ARXIV.2605.18770",
-      "arxiv_id": "2605.18770",
-      "authors": [
-        "Arthur Capozzi",
-        "Dirk Helbing"
+        "Siqi Liang",
+        "Xiawei Wang",
+        "Yudi Zhang",
+        "Jiaying Zhou"
       ],
       "first_seen": "2026-12-21"
     },
@@ -142,242 +43,390 @@
       "graphrag",
       "knowledge graph"
     ],
-    "quick_summary": "Public commercial registries are formally open, yet their practical analysis remains difficult because relevant facts are scattered across millions of records that combine structured metadata, multilingual legal notices, temporal events, and entity aliases.",
+    "quick_summary": "Personalized recommendation requires models that capture sequential user preferences while remaining robust to sparse feedback and semantic ambiguity.",
     "excerpt": true,
-    "reason": "Public commercial registries are formally open, yet their practical analysis remains difficult because relevant facts are scattered across millions of records that combine structured metadata, multilingual legal notices, temporal events, and entity aliases. This paper presents a controlled, tool-mediated agentic GraphRAG architecture for auditable natural-language analysis of such registries. […] Ablation results show that bounded reflection improves answer quality while intent routing and LLM-based graph enrichment improve reliability in difficult entity resolution tasks. An exploratory dashboard displays the graph evidence and execution traces underlying each response, allowing users to inspect how answers were produced."
+    "reason": "Personalized recommendation requires models that capture sequential user preferences while remaining robust to sparse feedback and semantic ambiguity. Recent work has explored large language models (LLMs) as recommenders and re-rankers, but pure prompt-based ranking often suffers from poor calibration, sensitivity to candidate ordering, and popularity bias. […] The results also show that IRL and GraphRAG are superadditive, with the combined gain exceeding the sum of their individual improvements. Persona-guided LLM fusion further improves ranking quality, yielding up to 16.8\\% NDCG@10 improvement over the IRL-only baseline on MovieLens ml-1m, while score fusion on KuaiRand provides consistent gains of 4--6\\% across LLM providers."
   },
   {
-    "id": "2605.18410",
-    "title": "From Node2Vec to GPT-based GraphRAG: scientific impact prediction across graph and language models",
-    "abstract": "Identifying which newly published scientific papers are likely to become highly cited is important for prioritizing research attention, supporting editorial decisions, and guiding the allocation of scientific resources, particularly under cold-start conditions where little direct evidence is available at publication time. In this work, we formulate impact prediction as a cohort-normalized top-P% classification task and compare graph-based and LLM-based approaches under a unified framework. We construct citation and textual-similarity graphs under temporal constraints and generate Node2Vec representations, either alone or combined with OpenAI text embeddings. The best supervised configuration combines directed citation graphs with textual embeddings, reaching approximately 0.84-0.85 AUC. We also evaluate a GPT-based GraphRAG setup, using GPT 5.5 and 5.4 Nano, in which graph neighborhoods are used as contextual evidence for prediction. Although the LLM-based approach achieves high performance, retrieved context does not consistently improve results; target-only prompts often perform as well as or better than GraphRAG prompts achieving the 0.87 mark. These findings indicate that structural and textual signals are complementary for supervised prediction, while retrieval augmentation must be carefully evaluated against simpler LLM baselines.",
-    "summary": "Identifying which newly published scientific papers are likely to become highly cited is important for prioritizing research attention, supporting editorial decisions, and guiding the allocation of scientific resources, particularly under cold-start conditions where little direct evidence is available at publication time. In this work, we formulate impact prediction as a cohort-normalized top-P% classification task and compare graph-based and LLM-based approaches under a unified framework. […] Although the LLM-based approach achieves high performance, retrieved context does not consistently improve results; target-only prompts often perform as well as or better than GraphRAG prompts achieving the 0.87 mark. These findings indicate that structural and textual signals are complementary for supervised prediction, while retrieval augmentation must be carefully evaluated against simpler LLM baselines.",
-    "date": "2026-05-18",
-    "published": "2026-05-18",
-    "updated": "2026-05-18",
+    "id": "2604.09666",
+    "title": "Do We Still Need GraphRAG? Benchmarking RAG and GraphRAG for Agentic Search Systems",
+    "abstract": "Retrieval-augmented generation (RAG) and its graph-based extensions (GraphRAG) are effective paradigms for improving large language model (LLM) reasoning by grounding generation in external knowledge. However, most existing RAG and GraphRAG systems operate under static or one-shot retrieval, where a fixed set of documents is provided to the LLM in a single pass. In contrast, recent agentic search systems enable dynamic, multi-round retrieval and sequential decision-making during inference, and have shown strong gains when combined with vanilla RAG by introducing implicit structure through interaction. This progress raises a fundamental question: can agentic search compensate for the absence of explicit graph structure, reducing the need for costly GraphRAG pipelines? To answer this question, we introduce RAGSearch, a unified benchmark that evaluates dense RAG and representative GraphRAG methods as retrieval infrastructures under agentic search. RAGSearch covers both training-free and training-based agentic inference across multiple question answering benchmarks. To ensure fair and reproducible comparison, we standardize the LLM backbone, retrieval budgets, and inference protocols, and report results on full test sets. Beyond answer accuracy, we report offline preprocessing cost, online inference efficiency, and stability. Our results show that agentic search substantially improves dense RAG and narrows the performance gap to GraphRAG, particularly in RL-based settings. Nevertheless, GraphRAG remains advantageous for complex multi-hop reasoning, exhibiting more stable agentic search behavior when its offline cost is amortized. Together, these findings clarify the complementary roles of explicit graph structure and agentic search, and provide practical guidance on retrieval design for modern agentic RAG systems.",
+    "summary": "Retrieval-augmented generation (RAG) and its graph-based extensions (GraphRAG) are effective paradigms for improving large language model (LLM) reasoning by grounding generation in external knowledge. However, most existing RAG and GraphRAG systems operate under static or one-shot retrieval, where a fixed set of documents is provided to the LLM in a single pass. […] Nevertheless, GraphRAG remains advantageous for complex multi-hop reasoning, exhibiting more stable agentic search behavior when its offline cost is amortized. Together, these findings clarify the complementary roles of explicit graph structure and agentic search, and provide practical guidance on retrieval design for modern agentic RAG systems.",
+    "date": "2026-04-01",
+    "published": "2026-04-01",
+    "updated": "2026-04-01",
     "authors": [
-      "Adilson Vital",
-      "Filipi N. Silva",
-      "Diego R. Amancio"
+      "Dongzhe Fan",
+      "Zheyi Xue",
+      "Siyuan Liu",
+      "Qiaoyu Tan"
     ],
     "categories": [
-      "cs.DL"
+      "cs.IR",
+      "cs.AI"
     ],
-    "url": "https://arxiv.org/abs/2605.18410",
+    "url": "https://arxiv.org/abs/2604.09666",
     "dblp": {
-      "url": "https://dblp.org/rec/journals/corr/abs-2605-18410",
-      "title": "From Node2Vec to GPT-based GraphRAG: scientific impact prediction across graph and language models",
+      "url": "https://dblp.org/rec/journals/corr/abs-2604-09666",
+      "title": "Do We Still Need GraphRAG? Benchmarking RAG and GraphRAG for Agentic Search Systems",
       "year": "2026",
       "venue": "CoRR",
-      "doi": "https://doi.org/10.48550/ARXIV.2605.18410",
-      "arxiv_id": "2605.18410",
+      "doi": "https://doi.org/10.48550/ARXIV.2604.09666",
+      "arxiv_id": "2604.09666",
       "authors": [
-        "Adilson Vital Jr.",
-        "Filipi N. Silva",
-        "Diego R. Amancio"
+        "Dongzhe Fan",
+        "Zheyi Xue",
+        "Siyuan Liu",
+        "Qiaoyu Tan"
       ],
       "first_seen": "2026-12-21"
     },
-    "score": 8,
+    "score": 10,
     "hits": [
-      "graphrag"
+      "graphrag",
+      "rag"
     ],
     "category": "GraphRAG / RAG",
     "priority": "P2",
     "keywords": [
-      "graphrag"
+      "graphrag",
+      "rag"
     ],
-    "quick_summary": "Identifying which newly published scientific papers are likely to become highly cited is important for prioritizing research attention, supporting editorial decisions, and guiding the allocation of scientific resources, particularly under cold-start conditions where little direct evidence is available at publication time.",
+    "quick_summary": "Retrieval-augmented generation (RAG) and its graph-based extensions (GraphRAG) are effective paradigms for improving large language model (LLM) reasoning by grounding generation in external knowledge.",
     "excerpt": true,
-    "reason": "Identifying which newly published scientific papers are likely to become highly cited is important for prioritizing research attention, supporting editorial decisions, and guiding the allocation of scientific resources, particularly under cold-start conditions where little direct evidence is available at publication time. In this work, we formulate impact prediction as a cohort-normalized top-P% classification task and compare graph-based and LLM-based approaches under a unified framework. […] Although the LLM-based approach achieves high performance, retrieved context does not consistently improve results; target-only prompts often perform as well as or better than GraphRAG prompts achieving the 0.87 mark. These findings indicate that structural and textual signals are complementary for supervised prediction, while retrieval augmentation must be carefully evaluated against simpler LLM baselines."
+    "reason": "Retrieval-augmented generation (RAG) and its graph-based extensions (GraphRAG) are effective paradigms for improving large language model (LLM) reasoning by grounding generation in external knowledge. However, most existing RAG and GraphRAG systems operate under static or one-shot retrieval, where a fixed set of documents is provided to the LLM in a single pass. […] Nevertheless, GraphRAG remains advantageous for complex multi-hop reasoning, exhibiting more stable agentic search behavior when its offline cost is amortized. Together, these findings clarify the complementary roles of explicit graph structure and agentic search, and provide practical guidance on retrieval design for modern agentic RAG systems."
   },
   {
-    "id": "2605.15109",
-    "title": "Why Neighborhoods Matter: Traversal Context and Provenance in Agentic GraphRAG",
-    "abstract": "Retrieval-Augmented Generation can improve factuality by grounding answers in external evidence, but Agentic GraphRAG complicates what it means for citations to be faithful. In these systems, an agent explores a knowledge graph before producing an answer and a small set of citations. We frame citation faithfulness as a trajectory-level problem: final citations should not only support the answer, but also account for the graph traversal, structure, and visited-but-uncited entities that may influence it. Through controlled ablation experiments, we compare the effects of isolating, removing, and masking cited and uncited graph entities. Our results show that cited evidence is often necessary, as removing it substantially changes answers and reduces accuracy. However, citations are not sufficient, because accurate answers can also depend on uncited traversal context and surrounding graph structure. These findings suggest that citation evaluation in Agentic GraphRAG should move beyond source support toward provenance over the broader retrieval trajectory.",
-    "summary": "Retrieval-Augmented Generation can improve factuality by grounding answers in external evidence, but Agentic GraphRAG complicates what it means for citations to be faithful. In these systems, an agent explores a knowledge graph before producing an answer and a small set of citations. […] However, citations are not sufficient, because accurate answers can also depend on uncited traversal context and surrounding graph structure. These findings suggest that citation evaluation in Agentic GraphRAG should move beyond source support toward provenance over the broader retrieval trajectory.",
-    "date": "2026-05-14",
-    "published": "2026-05-14",
-    "updated": "2026-05-14",
+    "id": "2604.06279",
+    "title": "Plasma GraphRAG: Physics-Grounded Parameter Selection for Gyrokinetic Simulations",
+    "abstract": "Accurate parameter selection is fundamental to gyrokinetic plasma simulations, yet current practices rely heavily on manual literature reviews, leading to inefficiencies and inconsistencies. We introduce Plasma GraphRAG, a novel framework that integrates Graph Retrieval-Augmented Generation (GraphRAG) with large language models (LLMs) for automated, physics-grounded parameter range identification. By constructing a domain-specific knowledge graph from curated plasma literature and enabling structured retrieval over graph-anchored entities and relations, Plasma GraphRAG enables LLMs to generate accurate, context-aware recommendations. Extensive evaluations across five metrics, comprehensiveness, diversity, grounding, hallucination, and empowerment, demonstrate that Plasma GraphRAG outperforms vanilla RAG by over $10\\%$ in overall quality and reduces hallucination rates by up to $25\\%$. {Beyond enhancing simulation reliability, Plasma GraphRAG offers a methodology for accelerating scientific discovery across complex, data-rich domains.",
+    "summary": "Accurate parameter selection is fundamental to gyrokinetic plasma simulations, yet current practices rely heavily on manual literature reviews, leading to inefficiencies and inconsistencies. We introduce Plasma GraphRAG, a novel framework that integrates Graph Retrieval-Augmented Generation (GraphRAG) with large language models (LLMs) for automated, physics-grounded parameter range identification. […] Extensive evaluations across five metrics, comprehensiveness, diversity, grounding, hallucination, and empowerment, demonstrate that Plasma GraphRAG outperforms vanilla RAG by over $10\\%$ in overall quality and reduces hallucination rates by up to $25\\%$. {Beyond enhancing simulation reliability, Plasma GraphRAG offers a methodology for accelerating scientific discovery across complex, data-rich domains.",
+    "date": "2026-04-07",
+    "published": "2026-04-07",
+    "updated": "2026-04-07",
     "authors": [
-      "Riccardo Terrenzi",
-      "Maximilian von Zastrow",
-      "Serkan Ayvaz"
+      "Ruichen Zhang",
+      "Feda AlMuhisen",
+      "Chenguang Wan",
+      "Zhisong Qu",
+      "Kunpeng Li",
+      "Youngwoo Cho",
+      "Kyungtak Lim",
+      "Virginie Grandgirard",
+      "Xavier Garbet"
+    ],
+    "categories": [
+      "physics.plasm-ph",
+      "cs.AI"
+    ],
+    "url": "https://arxiv.org/abs/2604.06279",
+    "dblp": {
+      "url": "https://dblp.org/rec/journals/corr/abs-2604-06279",
+      "title": "Plasma GraphRAG: Physics-Grounded Parameter Selection for Gyrokinetic Simulations",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2604.06279",
+      "arxiv_id": "2604.06279",
+      "authors": [
+        "Ruichen Zhang",
+        "Feda AlMuhisen",
+        "Wan Chenguang",
+        "Qu Zhisong",
+        "Li Kunpeng",
+        "Youngwoo Cho",
+        "Lim Kyungtak",
+        "Virginie Grandgirard",
+        "Xavier Garbet"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    "score": 14,
+    "hits": [
+      "graphrag",
+      "knowledge graph",
+      "rag"
+    ],
+    "category": "GraphRAG / RAG",
+    "priority": "P1",
+    "keywords": [
+      "graphrag",
+      "knowledge graph",
+      "rag"
+    ],
+    "quick_summary": "Accurate parameter selection is fundamental to gyrokinetic plasma simulations, yet current practices rely heavily on manual literature reviews, leading to inefficiencies and inconsistencies.",
+    "excerpt": true,
+    "reason": "Accurate parameter selection is fundamental to gyrokinetic plasma simulations, yet current practices rely heavily on manual literature reviews, leading to inefficiencies and inconsistencies. We introduce Plasma GraphRAG, a novel framework that integrates Graph Retrieval-Augmented Generation (GraphRAG) with large language models (LLMs) for automated, physics-grounded parameter range identification. […] Extensive evaluations across five metrics, comprehensiveness, diversity, grounding, hallucination, and empowerment, demonstrate that Plasma GraphRAG outperforms vanilla RAG by over $10\\%$ in overall quality and reduces hallucination rates by up to $25\\%$. {Beyond enhancing simulation reliability, Plasma GraphRAG offers a methodology for accelerating scientific discovery across complex, data-rich domains."
+  },
+  {
+    "id": "2603.29875",
+    "title": "UnWeaving the knots of GraphRAG -- turns out VectorRAG is almost enough",
+    "abstract": "One of the key problems in Retrieval-augmented generation (RAG) systems is that chunk-based retrieval pipelines represent the source chunks as atomic objects, mixing the information contained within such a chunk into a single vector. These vector representations are then fundamentally treated as isolated, independent and self-sufficient, with no attempt to represent possible relations between them. Such an approach has no dedicated mechanisms for handling multi-hop questions. Graph-based RAG systems aimed to ameliorate this problem by modeling information as knowledge-graphs, with entities represented by nodes being connected by robust relations, and forming hierarchical communities. This approach however suffers from its own issues with some of them being: orders of magnitude increased componential complexity in order to create graph-based indices, and reliance on heuristics for performing retrieval. We propose UnWeaver, a novel RAG framework simplifying the idea of GraphRAG. UnWeaver disentangles the contents of the documents into entities which can occur across multiple chunks using an LLM. In the retrieval process entities are used as an intermediate way of recovering original text chunks hence preserving fidelity to the source material. We argue that entity-based decomposition yields a more distilled representation of original information, and additionally serves to reduce noise in the indexing, and generation process. Furthermore we experimentally show that on end to end QA evaluation VectorRAG performs better than standard GraphRAG and almost as good as current SOTA graph-based solutions, for a fraction of the cost.",
+    "summary": "One of the key problems in Retrieval-augmented generation (RAG) systems is that chunk-based retrieval pipelines represent the source chunks as atomic objects, mixing the information contained within such a chunk into a single vector. These vector representations are then fundamentally treated as isolated, independent and self-sufficient, with no attempt to represent possible relations between them. […] We argue that entity-based decomposition yields a more distilled representation of original information, and additionally serves to reduce noise in the indexing, and generation process. Furthermore we experimentally show that on end to end QA evaluation VectorRAG performs better than standard GraphRAG and almost as good as current SOTA graph-based solutions, for a fraction of the cost.",
+    "date": "2026-02-06",
+    "published": "2026-02-06",
+    "updated": "2026-06-08",
+    "authors": [
+      "Ryszard Tuora",
+      "Mateusz Galiński",
+      "Michał Godziszewski",
+      "Michał Karpowicz",
+      "Mateusz Czyżnikiewicz",
+      "Adam Kozakiewicz",
+      "Tomasz Ziętkiewicz"
+    ],
+    "categories": [
+      "cs.IR",
+      "cs.AI",
+      "cs.CL"
+    ],
+    "url": "https://arxiv.org/abs/2603.29875",
+    "dblp": {
+      "url": "https://dblp.org/rec/journals/corr/abs-2603-29875",
+      "title": "UnWeaving the knots of GraphRAG - turns out VectorRAG is almost enough",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2603.29875",
+      "arxiv_id": "2603.29875",
+      "authors": [
+        "Ryszard Tuora",
+        "Mateusz Galinski",
+        "Michal Tomasz Godziszewski",
+        "Michal Karpowicz",
+        "Mateusz Czyznikiewicz",
+        "Adam Kozakiewicz",
+        "Tomasz Zietkiewicz"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    "score": 10,
+    "hits": [
+      "graphrag",
+      "rag"
+    ],
+    "category": "Graph indexing / efficient RAG",
+    "priority": "P2",
+    "keywords": [
+      "graphrag",
+      "rag"
+    ],
+    "quick_summary": "One of the key problems in Retrieval-augmented generation (RAG) systems is that chunk-based retrieval pipelines represent the source chunks as atomic objects, mixing the information contained within such a chunk into a single vector.",
+    "excerpt": true,
+    "reason": "One of the key problems in Retrieval-augmented generation (RAG) systems is that chunk-based retrieval pipelines represent the source chunks as atomic objects, mixing the information contained within such a chunk into a single vector. These vector representations are then fundamentally treated as isolated, independent and self-sufficient, with no attempt to represent possible relations between them. […] We argue that entity-based decomposition yields a more distilled representation of original information, and additionally serves to reduce noise in the indexing, and generation process. Furthermore we experimentally show that on end to end QA evaluation VectorRAG performs better than standard GraphRAG and almost as good as current SOTA graph-based solutions, for a fraction of the cost."
+  },
+  {
+    "id": "2603.25152",
+    "title": "OMD-GraphRAG: Enhancing GraphRAG with Ontology-Guided Extraction, Multi-Dimensional Clustering and Dual-Channel Fusion",
+    "abstract": "Retrieval-Augmented Generation (RAG) systems face significant challenges in complex reasoning, multi-hop queries, and domain-specific QA. While existing GraphRAG frameworks have made progress in structural knowledge organization, they still have limitations in knowledge extraction precision, community report integrity, and retrieval performance. This paper proposes OMD-GraphRAG, an enhanced framework built upon open-source GraphRAG. The framework introduces three core innovations: (1) Ontology-Guided Knowledge Extraction that uses predefined Schema to guide LLMs in accurately identifying domain-specific entities and relations; (2) Multi-Dimensional Community Clustering Strategy that improves community completeness through alignment completion, attribute-based clustering, and multi-hop relationship clustering; (3) Dual-Channel Graph Retrieval Fusion that balances QA accuracy and performance through hybrid graph and community retrieval. Evaluation results on MultiHop-RAG benchmark show that OMD-GraphRAG outperforms mainstream open source solutions (e.g., LightRAG) in comprehensive F1 scores, particularly in inference and temporal queries.",
+    "summary": "Retrieval-Augmented Generation (RAG) systems face significant challenges in complex reasoning, multi-hop queries, and domain-specific QA. While existing GraphRAG frameworks have made progress in structural knowledge organization, they still have limitations in knowledge extraction precision, community report integrity, and retrieval performance. […] The framework introduces three core innovations: (1) Ontology-Guided Knowledge Extraction that uses predefined Schema to guide LLMs in accurately identifying domain-specific entities and relations; (2) Multi-Dimensional Community Clustering Strategy that improves community completeness through alignment completion, attribute-based clustering, and multi-hop relationship clustering; (3) Dual-Channel Graph Retrieval Fusion that balances QA accuracy and performance through hybrid graph and community retrieval. Evaluation results on MultiHop-RAG benchmark show that OMD-GraphRAG outperforms mainstream open source solutions (e.g., LightRAG) in comprehensive F1 scores, particularly in inference and temporal queries.",
+    "date": "2026-03-26",
+    "published": "2026-03-26",
+    "updated": "2026-05-26",
+    "authors": [
+      "Jie Wang",
+      "Honghua Huang",
+      "Xi Ge",
+      "Jianhui Su",
+      "Wen Liu",
+      "Shiguo Lian"
     ],
     "categories": [
       "cs.AI",
       "cs.IR"
     ],
-    "url": "https://arxiv.org/abs/2605.15109",
+    "url": "https://arxiv.org/abs/2603.25152",
     "dblp": {
-      "url": "https://dblp.org/rec/journals/corr/abs-2605-15109",
-      "title": "Why Neighborhoods Matter: Traversal Context and Provenance in Agentic GraphRAG",
+      "url": "https://dblp.org/rec/journals/corr/abs-2603-25152",
+      "title": "UniAI-GraphRAG: Synergizing Ontology-Guided Extraction, Multi-Dimensional Clustering, and Dual-Channel Fusion for Robust Multi-Hop Reasoning",
       "year": "2026",
       "venue": "CoRR",
-      "doi": "https://doi.org/10.48550/ARXIV.2605.15109",
-      "arxiv_id": "2605.15109",
+      "doi": "https://doi.org/10.48550/ARXIV.2603.25152",
+      "arxiv_id": "2603.25152",
       "authors": [
-        "Riccardo Terrenzi",
-        "Maximilian von Zastrow",
-        "Serkan Ayvaz"
+        "Jie Wang",
+        "Honghua Huang",
+        "Xi Ge",
+        "Jianhui Su",
+        "Wen Liu",
+        "Shiguo Lian"
       ],
       "first_seen": "2026-12-21"
     },
-    "score": 13,
+    "score": 10,
     "hits": [
       "graphrag",
-      "knowledge graph"
-    ],
-    "category": "GraphRAG / RAG",
-    "priority": "P1",
-    "keywords": [
-      "graphrag",
-      "knowledge graph"
-    ],
-    "quick_summary": "Retrieval-Augmented Generation can improve factuality by grounding answers in external evidence, but Agentic GraphRAG complicates what it means for citations to be faithful.",
-    "excerpt": true,
-    "reason": "Retrieval-Augmented Generation can improve factuality by grounding answers in external evidence, but Agentic GraphRAG complicates what it means for citations to be faithful. In these systems, an agent explores a knowledge graph before producing an answer and a small set of citations. […] However, citations are not sufficient, because accurate answers can also depend on uncited traversal context and surrounding graph structure. These findings suggest that citation evaluation in Agentic GraphRAG should move beyond source support toward provenance over the broader retrieval trajectory."
-  },
-  {
-    "id": "2605.03476",
-    "title": "CuraView: A Multi-Agent Framework for Medical Hallucination Detection with GraphRAG-Enhanced Knowledge Verification",
-    "abstract": "Discharge summaries require extracting critical information from lengthy electronic health records (EHRs), a process that is labor-intensive when performed manually. Large language models (LLMs) can improve generation efficiency; however, they are prone to producing faithfulness hallucinations, statements that contradict source records, posing direct risks to patient safety. To address this, we present CuraView, a multi-agent framework for sentence-level detection and evidence-grounded explanation of faithfulness hallucinations in discharge summaries. CuraView constructs a GraphRAG-based knowledge graph from patient-level EHRs and implements a closed-loop generation-detection pipeline with sentence-level evidence retrieval and classification spanning four evidence grades from strong support to direct contradiction (E1-E4), yielding structured and interpretable evidence chains. We evaluate CuraView on a subset of 250 patients from the Discharge-Me benchmark, with 50 patients held out for testing. Our fine-tuned Qwen3-14B detection model achieves an F1 of 0.831 on the safety-critical E4 metric (90.9% recall, 76.5% precision) and an F1 of 0.823 on E3+E4, representing a 50.0% relative improvement over the base model and outperforming RAGTruth-style and QAGS-style baselines. These results demonstrate that evidence-chain-based graph retrieval verification substantially improves the factual reliability of clinical documentation, while simultaneously producing reusable annotated datasets for downstream model training and distillation.",
-    "summary": "Discharge summaries require extracting critical information from lengthy electronic health records (EHRs), a process that is labor-intensive when performed manually. Large language models (LLMs) can improve generation efficiency; however, they are prone to producing faithfulness hallucinations, statements that contradict source records, posing direct risks to patient safety. […] Our fine-tuned Qwen3-14B detection model achieves an F1 of 0.831 on the safety-critical E4 metric (90.9% recall, 76.5% precision) and an F1 of 0.823 on E3+E4, representing a 50.0% relative improvement over the base model and outperforming RAGTruth-style and QAGS-style baselines. These results demonstrate that evidence-chain-based graph retrieval verification substantially improves the factual reliability of clinical documentation, while simultaneously producing reusable annotated datasets for downstream model training and distillation.",
-    "date": "2026-05-05",
-    "published": "2026-05-05",
-    "updated": "2026-11-30",
-    "authors": [
-      "Severin Ye",
-      "Xiao Kong",
-      "Xiaopeng He",
-      "Guangsu Yan",
-      "Dongsuk Oh"
-    ],
-    "categories": [
-      "cs.CL",
-      "cs.AI"
-    ],
-    "url": "https://arxiv.org/abs/2605.03476",
-    "dblp": {
-      "url": "https://dblp.org/rec/journals/corr/abs-2605-03476",
-      "title": "CuraView: A Multi-Agent Framework for Medical Hallucination Detection with GraphRAG-Enhanced Knowledge Verification",
-      "year": "2026",
-      "venue": "CoRR",
-      "doi": "https://doi.org/10.48550/ARXIV.2605.03476",
-      "arxiv_id": "2605.03476",
-      "authors": [
-        "Severin Ye",
-        "Xiao Kong",
-        "Xiaopeng He",
-        "Guangsu Yan",
-        "Dongsuk Oh"
-      ],
-      "first_seen": "2026-12-21"
-    },
-    "score": 13,
-    "hits": [
-      "graphrag",
-      "knowledge graph"
-    ],
-    "category": "GraphRAG / RAG",
-    "priority": "P1",
-    "keywords": [
-      "graphrag",
-      "knowledge graph"
-    ],
-    "quick_summary": "Discharge summaries require extracting critical information from lengthy electronic health records (EHRs), a process that is labor-intensive when performed manually.",
-    "excerpt": true,
-    "reason": "Discharge summaries require extracting critical information from lengthy electronic health records (EHRs), a process that is labor-intensive when performed manually. Large language models (LLMs) can improve generation efficiency; however, they are prone to producing faithfulness hallucinations, statements that contradict source records, posing direct risks to patient safety. […] Our fine-tuned Qwen3-14B detection model achieves an F1 of 0.831 on the safety-critical E4 metric (90.9% recall, 76.5% precision) and an F1 of 0.823 on E3+E4, representing a 50.0% relative improvement over the base model and outperforming RAGTruth-style and QAGS-style baselines. These results demonstrate that evidence-chain-based graph retrieval verification substantially improves the factual reliability of clinical documentation, while simultaneously producing reusable annotated datasets for downstream model training and distillation."
-  },
-  {
-    "id": "2612.48147",
-    "title": "Benchmarking and Improving GraphRAG Methods Under Polysemous Scenarios",
-    "abstract": "Graph Retrieval-Augmented Generation (GraphRAG) has shown advantages in complex question answering tasks such as multihop reasoning, since it can organize external knowledge into knowledge graphs constructed by large language models. However, to preserve graph connectivity, existing GraphRAG methods often merge entity nodes with the same or similar surface names, potentially mixing knowledge about distinct concepts within a single node and introducing irrelevant information. To study this underexplored problem, we construct PolysemyQA, a question answering benchmark designed for polysemous scenarios, and evaluate multiple existing GraphRAG methods on it. Our findings reveal that polysemy leads to a clear drop in the answer accuracy of existing GraphRAG methods. We propose DeNoM, a plug-in method for reducing same-name entity noise. DeNoM decouples mixed entity knowledge into independently selectable nodes and filters irrelevant knowledge based on context, achieving finer-grained noise filtering. Experimental results show that DeNoM consistently improves the performance of multiple existing GraphRAG methods in polysemous scenarios while also boosting their performance on general question answering benchmarks such as HotpotQA, 2WikiMultihopQA, and MuSiQue.",
-    "summary": "Graph Retrieval-Augmented Generation (GraphRAG) has shown advantages in complex question answering tasks such as multihop reasoning, since it can organize external knowledge into knowledge graphs constructed by large language models. However, to preserve graph connectivity, existing GraphRAG methods often merge entity nodes with the same or similar surface names, potentially mixing knowledge about distinct concepts within a single node and introducing irrelevant information. […] DeNoM decouples mixed entity knowledge into independently selectable nodes and filters irrelevant knowledge based on context, achieving finer-grained noise filtering. Experimental results show that DeNoM consistently improves the performance of multiple existing GraphRAG methods in polysemous scenarios while also boosting their performance on general question answering benchmarks such as HotpotQA, 2WikiMultihopQA, and MuSiQue.",
-    "date": "2026-12-30",
-    "published": "2026-12-30",
-    "updated": "2026-12-30",
-    "authors": [
-      "Chenfeng Xu",
-      "Tao Gong",
-      "Qi Chu",
-      "Nenghai Yu"
-    ],
-    "categories": [
-      "cs.CL",
-      "cs.AI"
-    ],
-    "url": "https://arxiv.org/abs/2612.48147",
-    "score": 9,
-    "hits": [
-      "graphrag"
+      "rag"
     ],
     "category": "GraphRAG / RAG",
     "priority": "P2",
     "keywords": [
-      "graphrag"
+      "graphrag",
+      "rag"
     ],
-    "quick_summary": "Graph Retrieval-Augmented Generation (GraphRAG) has shown advantages in complex question answering tasks such as multihop reasoning, since it can organize external knowledge into knowledge graphs constructed by large language models.",
+    "quick_summary": "Retrieval-Augmented Generation (RAG) systems face significant challenges in complex reasoning, multi-hop queries, and domain-specific QA.",
     "excerpt": true,
-    "reason": "Graph Retrieval-Augmented Generation (GraphRAG) has shown advantages in complex question answering tasks such as multihop reasoning, since it can organize external knowledge into knowledge graphs constructed by large language models. However, to preserve graph connectivity, existing GraphRAG methods often merge entity nodes with the same or similar surface names, potentially mixing knowledge about distinct concepts within a single node and introducing irrelevant information. […] DeNoM decouples mixed entity knowledge into independently selectable nodes and filters irrelevant knowledge based on context, achieving finer-grained noise filtering. Experimental results show that DeNoM consistently improves the performance of multiple existing GraphRAG methods in polysemous scenarios while also boosting their performance on general question answering benchmarks such as HotpotQA, 2WikiMultihopQA, and MuSiQue."
+    "reason": "Retrieval-Augmented Generation (RAG) systems face significant challenges in complex reasoning, multi-hop queries, and domain-specific QA. While existing GraphRAG frameworks have made progress in structural knowledge organization, they still have limitations in knowledge extraction precision, community report integrity, and retrieval performance. […] The framework introduces three core innovations: (1) Ontology-Guided Knowledge Extraction that uses predefined Schema to guide LLMs in accurately identifying domain-specific entities and relations; (2) Multi-Dimensional Community Clustering Strategy that improves community completeness through alignment completion, attribute-based clustering, and multi-hop relationship clustering; (3) Dual-Channel Graph Retrieval Fusion that balances QA accuracy and performance through hybrid graph and community retrieval. Evaluation results on MultiHop-RAG benchmark show that OMD-GraphRAG outperforms mainstream open source solutions (e.g., LightRAG) in comprehensive F1 scores, particularly in inference and temporal queries."
   },
   {
-    "id": "2612.45755",
-    "title": "CHCVis: An Interactive Visual Analytics System for Multi-Source Cultural Heritage Cross-Validation",
-    "abstract": "The integrated analysis of multi-source and multimodal cultural heritage data is of great significance for uncovering potential historical connections and enhancing the overall understanding of cultural heritage studies. However, traditional cross-validation processes among cultural heritage resources, such as historical documents and artifacts, rely heavily on experts' prior knowledge and require substantial human effort and time, making it difficult to discover latent relationships among cultural heritage entities. To address this issue, this paper proposes CHCVis, an interactive cross-validation system. First, the system categorizes artifact data from the Chinese Iconography Thesaurus (CIT) and constructs a multi-source artifact association knowledge graph centered on hierarchical features. By integrating local visual features, high-level semantic features, and semantic associations from historical texts, a multi-level cultural heritage association computation method is developed to automatically recommend artifacts and historical materials with potential correlations. Meanwhile, the system incorporates multimodal Vision-Language Models (VLMs) and Retrieval-Augmented Generation (RAG) to achieve interpretive traceability for multiple artifacts and historical documents. At the visual analytics level, the system employs interactive feature chord diagrams and local feature segmentation techniques to provide interpretable representations of shared features and association evidence among different cultural heritage entities. Expert interviews and case studies demonstrate that the proposed system effectively improves the efficiency and interpretability of multi-source cultural heritage analysis, while providing a generalizable research paradigm for cultural heritage cross-validation.",
-    "summary": "The integrated analysis of multi-source and multimodal cultural heritage data is of great significance for uncovering potential historical connections and enhancing the overall understanding of cultural heritage studies. However, traditional cross-validation processes among cultural heritage resources, such as historical documents and artifacts, rely heavily on experts' prior knowledge and require substantial human effort and time, making it difficult to discover latent relationships among cultural heritage entities. […] At the visual analytics level, the system employs interactive feature chord diagrams and local feature segmentation techniques to provide interpretable representations of shared features and association evidence among different cultural heritage entities. Expert interviews and case studies demonstrate that the proposed system effectively improves the efficiency and interpretability of multi-source cultural heritage analysis, while providing a generalizable research paradigm for cultural heritage cross-validation.",
-    "date": "2026-12-29",
-    "published": "2026-12-29",
-    "updated": "2026-12-29",
+    "id": "2603.22528",
+    "title": "GraphRAG for Engineering Diagrams: ChatP&ID Enables LLM Interaction with P&IDs",
+    "abstract": "Large Language Models (LLMs) combined with Retrieval-Augmented Generation (RAG) and knowledge graphs offer new opportunities for interacting with engineering diagrams such as Piping and Instrumentation Diagrams (P&IDs). However, directly processing raw images or smart P&ID files with LLMs is often costly, inefficient, and prone to hallucinations. This work introduces ChatP&ID, an agentic framework that enables grounded and cost-effective natural-language interaction with P&IDs using Graph Retrieval-Augmented Generation (GraphRAG), a paradigm we refer to as GraphRAG for engineering diagrams. Smart P&IDs encoded in the DEXPI standard are transformed into structured knowledge graphs, which serve as the basis for graph-based retrieval and reasoning by LLM agents. This approach enables reliable querying of engineering diagrams while significantly reducing computational cost. Benchmarking across commercial LLM APIs (OpenAI, Anthropic) demonstrates that graph-based representations improve accuracy by 18% over raw image inputs and reduce token costs by 85% compared to directly ingesting smart P&ID files. While small open-source models still struggle to interpret knowledge graph formats and structured engineering data, integrating them with VectorRAG and PathRAG improves response accuracy by up to 40%. Notably, GPT-5-mini combined with ContextRAG achieves 91% accuracy at a cost of only $0.004 per task. The resulting ChatP&ID interface enables intuitive natural-language interaction with complex engineering diagrams and lays the groundwork for AI-assisted process engineering tasks such as Hazard and Operability Studies (HAZOP) and multi-agent analysis.",
+    "summary": "Large Language Models (LLMs) combined with Retrieval-Augmented Generation (RAG) and knowledge graphs offer new opportunities for interacting with engineering diagrams such as Piping and Instrumentation Diagrams (P&IDs). However, directly processing raw images or smart P&ID files with LLMs is often costly, inefficient, and prone to hallucinations. […] Notably, GPT-5-mini combined with ContextRAG achieves 91% accuracy at a cost of only $0.004 per task. The resulting ChatP&ID interface enables intuitive natural-language interaction with complex engineering diagrams and lays the groundwork for AI-assisted process engineering tasks such as Hazard and Operability Studies (HAZOP) and multi-agent analysis.",
+    "date": "2026-03-23",
+    "published": "2026-03-23",
+    "updated": "2026-03-23",
     "authors": [
-      "Haozhong Liu",
-      "Anzhen Li",
-      "Tianqi Wang",
-      "Xiaoyan Gu",
-      "Yixia Zheng",
-      "Huiru Chen",
-      "Wei Zhang",
-      "Yu Zhao"
+      "Achmad Anggawirya Alimin",
+      "Artur M. Schweidtmann"
     ],
     "categories": [
-      "cs.HC"
+      "cs.IR",
+      "cs.AI"
     ],
-    "url": "https://arxiv.org/abs/2612.45755",
-    "score": 5,
+    "url": "https://arxiv.org/abs/2603.22528",
+    "dblp": {
+      "url": "https://dblp.org/rec/journals/corr/abs-2603-22528",
+      "title": "GraphRAG for Engineering Diagrams: ChatP&ID Enables LLM Interaction with P&IDs",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2603.22528",
+      "arxiv_id": "2603.22528",
+      "authors": [
+        "Achmad Anggawirya Alimin",
+        "Artur M. Schweidtmann"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    "score": 19,
+    "hits": [
+      "graphrag",
+      "knowledge graph",
+      "graph-based retrieval",
+      "rag"
+    ],
+    "category": "Graph indexing / efficient RAG",
+    "priority": "P1",
+    "keywords": [
+      "graphrag",
+      "knowledge graph",
+      "graph-based retrieval",
+      "rag"
+    ],
+    "quick_summary": "Large Language Models (LLMs) combined with Retrieval-Augmented Generation (RAG) and knowledge graphs offer new opportunities for interacting with engineering diagrams such as Piping and Instrumentation Diagrams (P&IDs).",
+    "excerpt": true,
+    "reason": "Large Language Models (LLMs) combined with Retrieval-Augmented Generation (RAG) and knowledge graphs offer new opportunities for interacting with engineering diagrams such as Piping and Instrumentation Diagrams (P&IDs). However, directly processing raw images or smart P&ID files with LLMs is often costly, inefficient, and prone to hallucinations. […] Notably, GPT-5-mini combined with ContextRAG achieves 91% accuracy at a cost of only $0.004 per task. The resulting ChatP&ID interface enables intuitive natural-language interaction with complex engineering diagrams and lays the groundwork for AI-assisted process engineering tasks such as Hazard and Operability Studies (HAZOP) and multi-agent analysis."
+  },
+  {
+    "id": "2612.49873",
+    "title": "RegBench: Source-Grounded Benchmarks for Regulatory Cross-Reference Reasoning",
+    "abstract": "Compliance work in regulated domains requires tracking cross-references across sections and applying the resulting chain to numeric or categorical decisions. Existing benchmarks test long-document retrieval, multi-hop QA and citation-linked retrieval over short statute units, but none grades the complete source-grounded derivation that carries a scenario along a cross-reference chain through long regulatory documents to a verdict. We introduce RegBench, a specialised benchmark comprising 827 expert-level questions grounded in 4,766 atomic-fact propositions from DNV Ship Rules and the U.S. Basel III capital regulation, 12 CFR Part 217. Frontier systems reach only 17-49% strict accuracy on DNV and 17-57% on Basel, with clear tier degradation as required context scope increases, and an independent judge from a third vendor preserves 40 of 42 pairwise orderings. With the reader held fixed, two published graph-RAG retrievers do not close the evidence-discovery gap: HippoRAG performs on par with BM25, and GraphRAG's local-search context falls 16-18 percentage points below it on both corpora. To scale such evaluations, we present a novel framework that converts regulatory cross-reference graphs into source-grounded QA items with minimal human effort. This is achieved through a graph-anchored generation pipeline that samples reference chains to synthesise scenarios, and a calibrated audit (v5d) that bounds quality without expert review of every question. Our automated audit agrees with SME annotation on 99.0% of items and 99.1% of atomic facts in a fully audited 200-item DNV pool, and transfers to 12 CFR Part 217 without tuning. Together with independently validated answer grading, these results support strict atomic-fact evaluation at benchmark scale.",
+    "summary": "Compliance work in regulated domains requires tracking cross-references across sections and applying the resulting chain to numeric or categorical decisions. Existing benchmarks test long-document retrieval, multi-hop QA and citation-linked retrieval over short statute units, but none grades the complete source-grounded derivation that carries a scenario along a cross-reference chain through long regulatory documents to a verdict. […] Our automated audit agrees with SME annotation on 99.0% of items and 99.1% of atomic facts in a fully audited 200-item DNV pool, and transfers to 12 CFR Part 217 without tuning. Together with independently validated answer grading, these results support strict atomic-fact evaluation at benchmark scale.",
+    "date": "2026-12-31",
+    "published": "2026-12-31",
+    "updated": "2026-12-31",
+    "authors": [
+      "Dayi Song",
+      "Yiqiao Tang",
+      "Zean Chen",
+      "Yifu Hou",
+      "Yixuan Dou",
+      "Xue Yu",
+      "Zitian Gong",
+      "Pengyu Chen",
+      "Jiawen Zou",
+      "Jianzhi Lu",
+      "Deming Ding",
+      "Xiang Zha",
+      "Xudong Xu",
+      "Chenxi Ma",
+      "Weimin Tan",
+      "Bo Yan"
+    ],
+    "categories": [
+      "cs.AI"
+    ],
+    "url": "https://arxiv.org/abs/2612.49873",
+    "score": 10,
+    "hits": [
+      "graphrag",
+      "rag"
+    ],
+    "category": "Graph memory / multi-hop retrieval",
+    "priority": "P2",
+    "keywords": [
+      "graphrag",
+      "rag"
+    ],
+    "quick_summary": "Compliance work in regulated domains requires tracking cross-references across sections and applying the resulting chain to numeric or categorical decisions.",
+    "excerpt": true,
+    "reason": "Compliance work in regulated domains requires tracking cross-references across sections and applying the resulting chain to numeric or categorical decisions. Existing benchmarks test long-document retrieval, multi-hop QA and citation-linked retrieval over short statute units, but none grades the complete source-grounded derivation that carries a scenario along a cross-reference chain through long regulatory documents to a verdict. […] Our automated audit agrees with SME annotation on 99.0% of items and 99.1% of atomic facts in a fully audited 200-item DNV pool, and transfers to 12 CFR Part 217 without tuning. Together with independently validated answer grading, these results support strict atomic-fact evaluation at benchmark scale."
+  },
+  {
+    "id": "2612.05509",
+    "title": "PharmkGPT A KG Enhanced RAG Framework for Reliable Biomedical Question Answering in Alzheimer's and Delirium",
+    "abstract": "Large language models (LLMs) show promise for biomedical discovery but can generate plausible yet factually incorrect outputs, limiting their use in evidence-intensive biomedical research. Here, we develop PharmkGPT, a knowledge graph (KG)-enhanced retrieval-augmented generation (RAG) framework for complex disease research. We validate PharmkGPT using Alzheimer's disease and delirium, conditions with overlapping clinical presentations but distinct pathological mechanisms that require synthesis of fragmented biomedical literature. We constructed domain-specific KGs from 284,698 PubMed abstracts, comprising 61,356 entities and 1,424,760 relationships, and an expert-reviewed benchmark of 1,045 questions spanning five biological domains. On a curated retrieval corpus of 5,059 abstracts, PharmkGPT achieved 95.62% accuracy, exceeding the strongest evaluated RAG baseline, HippoRAG2 (88.38%), by 7.23 percentage points and the best locally deployed LLM, Gemma3-27B (81.91%), by 13.70 percentage points. Exact-source Recall@10 reached 97.13%. On the independently developed PubMedQA PQA-L subset, PharmkGPT-retrieved evidence increased accuracy from 14.4% under closed-book generation to 54.0% using the same generator, with exact-source Recall@10 of 88.2%. A candidate-gene case study illustrated literature-supported evidence synthesis from proteomics-derived gene lists. These results support PharmkGPT as an evidence-grounded framework for biomedical literature exploration and question answering.",
+    "summary": "Large language models (LLMs) show promise for biomedical discovery but can generate plausible yet factually incorrect outputs, limiting their use in evidence-intensive biomedical research. Here, we develop PharmkGPT, a knowledge graph (KG)-enhanced retrieval-augmented generation (RAG) framework for complex disease research. […] A candidate-gene case study illustrated literature-supported evidence synthesis from proteomics-derived gene lists. These results support PharmkGPT as an evidence-grounded framework for biomedical literature exploration and question answering.",
+    "date": "2026-12-03",
+    "published": "2026-12-03",
+    "updated": "2026-12-03",
+    "authors": [
+      "Zhangming Niu",
+      "Li Fu",
+      "Xianglu Xiao",
+      "Wenfan Wu",
+      "Shenglong Deng",
+      "Ruixue Ai",
+      "Xiaofeng Wang",
+      "Xinyue Zhang",
+      "Jieen Deng",
+      "Nan Yang",
+      "Yingying Fang",
+      "Lingkang Kong",
+      "Yehani Wedatilake",
+      "Geir Selbaek",
+      "Leiv Otto Watne",
+      "David C. Rubinsztein",
+      "Evandro Fei Fang",
+      "Guang Yang"
+    ],
+    "categories": [
+      "cs.CL"
+    ],
+    "url": "https://arxiv.org/abs/2612.05509",
+    "score": 6,
     "hits": [
       "knowledge graph",
       "rag"
     ],
-    "category": "GraphRAG / RAG",
-    "priority": "P3",
+    "category": "Graph memory / multi-hop retrieval",
+    "priority": "P2",
     "keywords": [
       "knowledge graph",
       "rag"
     ],
-    "quick_summary": "The integrated analysis of multi-source and multimodal cultural heritage data is of great significance for uncovering potential historical connections and enhancing the overall understanding of cultural heritage studies.",
+    "quick_summary": "Large language models (LLMs) show promise for biomedical discovery but can generate plausible yet factually incorrect outputs, limiting their use in evidence-intensive biomedical research.",
     "excerpt": true,
-    "reason": "The integrated analysis of multi-source and multimodal cultural heritage data is of great significance for uncovering potential historical connections and enhancing the overall understanding of cultural heritage studies. However, traditional cross-validation processes among cultural heritage resources, such as historical documents and artifacts, rely heavily on experts' prior knowledge and require substantial human effort and time, making it difficult to discover latent relationships among cultural heritage entities. […] At the visual analytics level, the system employs interactive feature chord diagrams and local feature segmentation techniques to provide interpretable representations of shared features and association evidence among different cultural heritage entities. Expert interviews and case studies demonstrate that the proposed system effectively improves the efficiency and interpretability of multi-source cultural heritage analysis, while providing a generalizable research paradigm for cultural heritage cross-validation."
+    "reason": "Large language models (LLMs) show promise for biomedical discovery but can generate plausible yet factually incorrect outputs, limiting their use in evidence-intensive biomedical research. Here, we develop PharmkGPT, a knowledge graph (KG)-enhanced retrieval-augmented generation (RAG) framework for complex disease research. […] A candidate-gene case study illustrated literature-supported evidence synthesis from proteomics-derived gene lists. These results support PharmkGPT as an evidence-grounded framework for biomedical literature exploration and question answering."
   },
   {
-    "id": "2612.42468",
-    "title": "FlowBD-R1: Ontology-guided evidence retrieval for redox flow-battery research",
-    "abstract": "Redox flow-battery literature spans several chemistries, and results obtained under different processing and operating conditions are not necessarily transferable. We developed FlowBD-R1, a retrieval-augmented generation (RAG) system that combines a source-linked, ontology-guided knowledge graph with hybrid text retrieval and rule-based screening of graph evidence. We tested FlowBD-R1, text-only hybrid RAG and a language model alone on 70 questions used during development and 20 held-out adversarial questions, with two responses per question and setting. Automated rubric-based pass rates were 168/180 (93.3%), 155/180 (86.1%) and 152/180 (84.4%), respectively. On the held-out subset, the two retrieval settings passed 36/40 and 30/40 responses (paired permutation p=0.125). Three domain experts rated the 90 first-round FlowBD-R1 answers with reference key points; mean scores for scientific accuracy, completeness and practical utility were 3.89, 4.44 and 3.96 out of 5. All 1,084 response-reference-number pairs resolved to retrieved documents. In an iron-chromium electrode case, researchers selected and tested a literature-informed precursor route at 900-1100 $^{\\circ}$C. The 1000 $^{\\circ}$C sample had the highest energy efficiency in the temperature comparison, while efficiency declined in the separate 300-cycle record. The retrieval log allows researchers to inspect evidence and screening decisions before evaluating an answer; the effects of individual system components and of retrieval on experimental decisions remain unmeasured.",
-    "summary": "Redox flow-battery literature spans several chemistries, and results obtained under different processing and operating conditions are not necessarily transferable. We developed FlowBD-R1, a retrieval-augmented generation (RAG) system that combines a source-linked, ontology-guided knowledge graph with hybrid text retrieval and rule-based screening of graph evidence. […] The 1000 $^{\\circ}$C sample had the highest energy efficiency in the temperature comparison, while efficiency declined in the separate 300-cycle record. The retrieval log allows researchers to inspect evidence and screening decisions before evaluating an answer; the effects of individual system components and of retrieval on experimental decisions remain unmeasured.",
-    "date": "2026-12-26",
-    "published": "2026-12-26",
-    "updated": "2026-12-26",
+    "id": "2612.06456",
+    "title": "Evidential Graph Reasoning for LLM Factuality: A Belief-Function Fusion of Retrieved Triples",
+    "abstract": "In claim verification, retrieval-augmented generation (RAG) reduces hallucination by supplying external context, but the retrieved evidence is combined inside the model's generation, so each fact's influence on the verdict is not represented, and a verdict is returned even when the evidence is weak or conflicting. We study whether structuring that evidence as a knowledge graph (KG) of atomic facts and explicitly modeling each fact's contribution can improve the factual consistency of large language models (LLMs). We propose Evidential Graph Reasoning, a Dempster-Shafer reasoner over knowledge-graph triples that (i) attributes graded support and refutation to each fact, (ii) fuses them through compositional soft-logic operators, and (iii) abstains and defers when the fused mass supports no verdict. The aggregation is an explicit computation, so each fact's contribution to the outcome is inspectable rather than inferred. Across AVeriTeC and PubHealth, with three language models, we find a retrieval-binding boundary: symbolic fusion improves accuracy over a strong no-retrieval baseline only when retrieved triples carry directional signal. High neutral-triple rates and, retrospectively, wrong-signed evidence explain when this advantage disappears.",
+    "summary": "In claim verification, retrieval-augmented generation (RAG) reduces hallucination by supplying external context, but the retrieved evidence is combined inside the model's generation, so each fact's influence on the verdict is not represented, and a verdict is returned even when the evidence is weak or conflicting. We study whether structuring that evidence as a knowledge graph (KG) of atomic facts and explicitly modeling each fact's contribution can improve the factual consistency of large language models (LLMs). […] Across AVeriTeC and PubHealth, with three language models, we find a retrieval-binding boundary: symbolic fusion improves accuracy over a strong no-retrieval baseline only when retrieved triples carry directional signal. High neutral-triple rates and, retrospectively, wrong-signed evidence explain when this advantage disappears.",
+    "date": "2026-12-03",
+    "published": "2026-12-03",
+    "updated": "2026-12-07",
     "authors": [
-      "Xiangru Wang",
-      "Xuan Zhou",
-      "Runfa Zhao",
-      "Chunming Xu",
-      "Tianhang Zhou"
+      "Afshin Sadeghi",
+      "Sebastian Schmidt",
+      "Sujan Sai Gannamaneni",
+      "Michael Mock"
     ],
     "categories": [
-      "cs.IR",
-      "cond-mat.mtrl-sci",
-      "cs.CL"
+      "cs.CL",
+      "cs.AI",
+      "cs.IR"
     ],
-    "url": "https://arxiv.org/abs/2612.42468",
+    "url": "https://arxiv.org/abs/2612.06456",
     "score": 6,
     "hits": [
       "knowledge graph",
@@ -389,9 +438,9 @@
       "knowledge graph",
       "rag"
     ],
-    "quick_summary": "Redox flow-battery literature spans several chemistries, and results obtained under different processing and operating conditions are not necessarily transferable.",
+    "quick_summary": "In claim verification, retrieval-augmented generation (RAG) reduces hallucination by supplying external context, but the retrieved evidence is combined inside the model's generation, so each fact's influence on the verdict is not represented, and a verdict is returned even when the evidence is weak or conflicting.",
     "excerpt": true,
-    "reason": "Redox flow-battery literature spans several chemistries, and results obtained under different processing and operating conditions are not necessarily transferable. We developed FlowBD-R1, a retrieval-augmented generation (RAG) system that combines a source-linked, ontology-guided knowledge graph with hybrid text retrieval and rule-based screening of graph evidence. […] The 1000 $^{\\circ}$C sample had the highest energy efficiency in the temperature comparison, while efficiency declined in the separate 300-cycle record. The retrieval log allows researchers to inspect evidence and screening decisions before evaluating an answer; the effects of individual system components and of retrieval on experimental decisions remain unmeasured."
+    "reason": "In claim verification, retrieval-augmented generation (RAG) reduces hallucination by supplying external context, but the retrieved evidence is combined inside the model's generation, so each fact's influence on the verdict is not represented, and a verdict is returned even when the evidence is weak or conflicting. We study whether structuring that evidence as a knowledge graph (KG) of atomic facts and explicitly modeling each fact's contribution can improve the factual consistency of large language models (LLMs). […] Across AVeriTeC and PubHealth, with three language models, we find a retrieval-binding boundary: symbolic fusion improves accuracy over a strong no-retrieval baseline only when retrieved triples carry directional signal. High neutral-triple rates and, retrospectively, wrong-signed evidence explain when this advantage disappears."
   },
   {
     "id": "2404.16130",
