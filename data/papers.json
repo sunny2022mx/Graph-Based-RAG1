@@ -1,34 +1,33 @@
 [
   {
-    "id": "2604.19128",
-    "title": "GraphRAG-IRL: Personalized Recommendation with Graph-Grounded Inverse Reinforcement Learning and LLM Re-ranking",
-    "abstract": "Personalized recommendation requires models that capture sequential user preferences while remaining robust to sparse feedback and semantic ambiguity. Recent work has explored large language models (LLMs) as recommenders and re-rankers, but pure prompt-based ranking often suffers from poor calibration, sensitivity to candidate ordering, and popularity bias. These limitations make LLMs useful semantic reasoners, but unreliable as standalone ranking engines. We present \\textbf{GraphRAG-IRL}, a hybrid recommendation framework that combines graph-grounded feature construction, inverse reinforcement learning (IRL), and persona-guided LLM re-ranking. Our method constructs a heterogeneous knowledge graph over items, categories, and concepts, retrieves both individual and community preference context, and uses these signals to train a Maximum Entropy IRL model for calibrated pre-ranking. An LLM is then applied only to a short candidate list, where persona-guided prompts provide complementary semantic judgments that are fused with IRL rankings. Experiments show that GraphRAG-IRL is a strong standalone recommender: IRL-MLP with GraphRAG improves NDCG@10 by 15.7\\% on MovieLens and 16.6\\% on KuaiRand over supervised baselines. The results also show that IRL and GraphRAG are superadditive, with the combined gain exceeding the sum of their individual improvements. Persona-guided LLM fusion further improves ranking quality, yielding up to 16.8\\% NDCG@10 improvement over the IRL-only baseline on MovieLens ml-1m, while score fusion on KuaiRand provides consistent gains of 4--6\\% across LLM providers.",
-    "summary": "Personalized recommendation requires models that capture sequential user preferences while remaining robust to sparse feedback and semantic ambiguity. Recent work has explored large language models (LLMs) as recommenders and re-rankers, but pure prompt-based ranking often suffers from poor calibration, sensitivity to candidate ordering, and popularity bias. […] The results also show that IRL and GraphRAG are superadditive, with the combined gain exceeding the sum of their individual improvements. Persona-guided LLM fusion further improves ranking quality, yielding up to 16.8\\% NDCG@10 improvement over the IRL-only baseline on MovieLens ml-1m, while score fusion on KuaiRand provides consistent gains of 4--6\\% across LLM providers.",
-    "date": "2026-04-21",
-    "published": "2026-04-21",
-    "updated": "2026-04-21",
+    "id": "2603.20252",
+    "title": "FinReflectKG -- HalluBench: GraphRAG Hallucination Benchmark for Financial Question Answering Systems",
+    "abstract": "As organizations increasingly integrate AI-powered question-answering systems into financial information systems for compliance, risk assessment, and decision support, ensuring the factual accuracy of AI-generated outputs becomes a critical engineering challenge. Current Knowledge Graph (KG)-augmented QA systems lack systematic mechanisms to detect hallucinations - factually incorrect outputs that undermine reliability and user trust. We introduce FinBench-QA-Hallucination, a benchmark for evaluating hallucination detection methods in KG-augmented financial QA over SEC 10-K filings. The dataset contains 755 annotated examples from 300 pages, each labeled for groundedness using a conservative evidence-linkage protocol requiring support from both textual chunks and extracted relational triplets. We evaluate six detection approaches - LLM judges, fine-tuned classifiers, Natural Language Inference (NLI) models, span detectors, and embedding-based methods under two conditions: with and without KG triplets. Results show that LLM-based judges and embedding approaches achieve the highest performance (F1: 0.82-0.86) under clean conditions. However, most methods degrade significantly when noisy triplets are introduced, with Matthews Correlation Coefficient (MCC) dropping 44-84 percent, while embedding methods remain relatively robust with only 9 percent degradation. Statistical tests (Cochran's Q and McNemar) confirm significant performance differences (p < 0.001). Our findings highlight vulnerabilities in current KG-augmented systems and provide insights for building reliable financial information systems, where hallucinations can lead to regulatory violations and flawed decisions. The benchmark also offers a framework for integrating AI reliability evaluation into information system design across other high-stakes domains such as healthcare, legal, and government.",
+    "summary": "机构把 AI 问答接入财务信息系统用于合规、风险评估和决策支持后，确保输出事实准确成为关键工程挑战；当前 KG 增强 QA 缺乏系统性的幻觉检测机制。作者提出 FinBench-QA-Hallucination 基准，评测 SEC 10-K 上 KG 增强金融问答的幻觉检测：约 300 页的 755 条标注样本，每条用保守的证据链接协议标定 groundedness，要求同时有文本 chunk 和抽取关系三元组支持。作者在带与不带 KG 三元组两种条件下评测六类检测方法（LLM judges、微调分类器、NLI、span 检测器、嵌入法等）：干净条件下 LLM 判官与嵌入法表现最好（F1 0.82–0.86）；但引入噪声三元组后，多数方法显著退化，MCC 下降 44–84%，嵌入法较稳健只降 9%。Cochran Q 与 McNemar 检验确认差异显著（p<0.001）。作者指出当前 KG 增强系统的漏洞，并为高利害领域构建可靠信息系统提供基准与框架。",
+    "date": "2026-03-11",
+    "published": "2026-03-11",
+    "updated": "2026-03-11",
     "authors": [
-      "Siqi Liang",
-      "Xiawei Wang",
-      "Yudi Zhang",
-      "Jiaying Zhou"
+      "Mahesh Kumar",
+      "Bhaskarjit Sarmah",
+      "Stefano Pasquali"
     ],
     "categories": [
-      "cs.IR"
+      "cs.CL",
+      "q-fin.CP"
     ],
-    "url": "https://arxiv.org/abs/2604.19128",
+    "url": "https://arxiv.org/abs/2603.20252",
     "dblp": {
-      "url": "https://dblp.org/rec/journals/corr/abs-2604-19128",
-      "title": "GraphRAG-IRL: Personalized Recommendation with Graph-Grounded Inverse Reinforcement Learning and LLM Re-ranking",
+      "url": "https://dblp.org/rec/journals/corr/abs-2603-20252",
+      "title": "FinReflectKG - HalluBench: GraphRAG Hallucination Benchmark for Financial Question Answering Systems",
       "year": "2026",
       "venue": "CoRR",
-      "doi": "https://doi.org/10.48550/ARXIV.2604.19128",
-      "arxiv_id": "2604.19128",
+      "doi": "https://doi.org/10.48550/ARXIV.2603.20252",
+      "arxiv_id": "2603.20252",
       "authors": [
-        "Siqi Liang",
-        "Xiawei Wang",
-        "Yudi Zhang",
-        "Jiaying Zhou"
+        "Mahesh Kumar",
+        "Bhaskarjit Sarmah",
+        "Stefano Pasquali"
       ],
       "first_seen": "2026-12-21"
     },
@@ -37,106 +36,63 @@
       "graphrag",
       "knowledge graph"
     ],
-    "category": "GraphRAG / RAG",
+    "category": "金融幻觉基准",
     "priority": "P1",
     "keywords": [
       "graphrag",
       "knowledge graph"
     ],
-    "quick_summary": "Personalized recommendation requires models that capture sequential user preferences while remaining robust to sparse feedback and semantic ambiguity.",
-    "excerpt": true,
-    "reason": "Personalized recommendation requires models that capture sequential user preferences while remaining robust to sparse feedback and semantic ambiguity. Recent work has explored large language models (LLMs) as recommenders and re-rankers, but pure prompt-based ranking often suffers from poor calibration, sensitivity to candidate ordering, and popularity bias. […] The results also show that IRL and GraphRAG are superadditive, with the combined gain exceeding the sum of their individual improvements. Persona-guided LLM fusion further improves ranking quality, yielding up to 16.8\\% NDCG@10 improvement over the IRL-only baseline on MovieLens ml-1m, while score fusion on KuaiRand provides consistent gains of 4--6\\% across LLM providers."
+    "quick_summary": "用 SEC 10-K 的 755 条标注样本评 KG 增强金融问答的幻觉检测：干净条件下 LLM 判官与嵌入法 F1 0.82–0.86，但注入噪声三元组后多数方法 MCC 掉 44–84%，嵌入法仅降 9%。",
+    "reason": "机构把 AI 问答接入财务信息系统用于合规、风险评估和决策支持后，确保输出事实准确成为关键工程挑战；当前 KG 增强 QA 缺乏系统性的幻觉检测机制。作者提出 FinBench-QA-Hallucination 基准，评测 SEC 10-K 上 KG 增强金融问答的幻觉检测：约 300 页的 755 条标注样本，每条用保守的证据链接协议标定 groundedness，要求同时有文本 chunk 和抽取关系三元组支持。作者在带与不带 KG 三元组两种条件下评测六类检测方法（LLM judges、微调分类器、NLI、span 检测器、嵌入法等）：干净条件下 LLM 判官与嵌入法表现最好（F1 0.82–0.86）；但引入噪声三元组后，多数方法显著退化，MCC 下降 44–84%，嵌入法较稳健只降 9%。Cochran Q 与 McNemar 检验确认差异显著（p<0.001）。作者指出当前 KG 增强系统的漏洞，并为高利害领域构建可靠信息系统提供基准与框架。",
+    "short": "FinBench-QA-Hallucination",
+    "problem": "KG 增强金融问答缺少系统性幻觉检测，错误输出会带来合规风险与错误决策；同时需知道 KG 三元组噪声如何影响检测器。",
+    "method": "FinBench-QA-Hallucination：来自 SEC 10-K 的约 300 页、755 条标注样本，用保守证据链接协议（需文本 chunk 与关系三元组共同支持）标 groundedness；在有无 KG 三元组两种条件下评六类检测法。",
+    "contribution": "给出金融 KG-RAG 幻觉检测基准，并揭示多数检测法在噪声三元组下显著退化、嵌入法较稳健的鲁棒性差异。",
+    "evidence": "干净条件 LLM 判官与嵌入法 F1 0.82–0.86；注入噪声三元组后多数方法 MCC 降 44–84%，嵌入法仅降 9%；Cochran Q 与 McNemar p<0.001。",
+    "limitations": "单一金融 10-K 数据与 755 条标注；标注协议可能较严，噪声注入方式与真实三元组错误的差距影响结论。",
+    "reading_order": "先看 FinBench 的数据与双重支持标注，再看六类方法在干净与噪声下的 MCC 变化；最后看统计检验与适用边界。"
   },
   {
-    "id": "2604.09666",
-    "title": "Do We Still Need GraphRAG? Benchmarking RAG and GraphRAG for Agentic Search Systems",
-    "abstract": "Retrieval-augmented generation (RAG) and its graph-based extensions (GraphRAG) are effective paradigms for improving large language model (LLM) reasoning by grounding generation in external knowledge. However, most existing RAG and GraphRAG systems operate under static or one-shot retrieval, where a fixed set of documents is provided to the LLM in a single pass. In contrast, recent agentic search systems enable dynamic, multi-round retrieval and sequential decision-making during inference, and have shown strong gains when combined with vanilla RAG by introducing implicit structure through interaction. This progress raises a fundamental question: can agentic search compensate for the absence of explicit graph structure, reducing the need for costly GraphRAG pipelines? To answer this question, we introduce RAGSearch, a unified benchmark that evaluates dense RAG and representative GraphRAG methods as retrieval infrastructures under agentic search. RAGSearch covers both training-free and training-based agentic inference across multiple question answering benchmarks. To ensure fair and reproducible comparison, we standardize the LLM backbone, retrieval budgets, and inference protocols, and report results on full test sets. Beyond answer accuracy, we report offline preprocessing cost, online inference efficiency, and stability. Our results show that agentic search substantially improves dense RAG and narrows the performance gap to GraphRAG, particularly in RL-based settings. Nevertheless, GraphRAG remains advantageous for complex multi-hop reasoning, exhibiting more stable agentic search behavior when its offline cost is amortized. Together, these findings clarify the complementary roles of explicit graph structure and agentic search, and provide practical guidance on retrieval design for modern agentic RAG systems.",
-    "summary": "Retrieval-augmented generation (RAG) and its graph-based extensions (GraphRAG) are effective paradigms for improving large language model (LLM) reasoning by grounding generation in external knowledge. However, most existing RAG and GraphRAG systems operate under static or one-shot retrieval, where a fixed set of documents is provided to the LLM in a single pass. […] Nevertheless, GraphRAG remains advantageous for complex multi-hop reasoning, exhibiting more stable agentic search behavior when its offline cost is amortized. Together, these findings clarify the complementary roles of explicit graph structure and agentic search, and provide practical guidance on retrieval design for modern agentic RAG systems.",
-    "date": "2026-04-01",
-    "published": "2026-04-01",
-    "updated": "2026-04-01",
+    "id": "2603.19276",
+    "title": "From Flat to Structural: Enhancing Automated Short Answer Grading with GraphRAG",
+    "abstract": "Automated short answer grading (ASAG) is critical for scaling educational assessment, yet large language models (LLMs) often struggle with hallucinations and strict rubric adherence due to their reliance on generalized pre-training. While Rretrieval-Augmented Generation (RAG) mitigates these issues, standard \"flat\" vector retrieval mechanisms treat knowledge as isolated fragments, failing to capture the structural relationships and multi-hop reasoning essential for complex educational content. To address this limitation, we introduce a Graph Retrieval-Augmented Generation (GraphRAG) framework that organizes reference materials into a structured knowledge graph to explicitly model dependencies between concepts. Our methodology employs a dual-phase pipeline: utilizing Microsoft GraphRAG for high-fidelity graph construction and the HippoRAG neurosymbolic algorithm to execute associative graph traversals, thereby retrieving comprehensive, connected subgraphs of evidence. Experimental evaluations on a Next Generation Science Standards (NGSS) dataset demonstrate that this structural approach significantly outperforms standard RAG baselines across all metrics. Notably, the HippoRAG implementation achieved substantial improvements in evaluating Science and Engineering Practices (SEP), confirming the superiority of structural retrieval in verifying the logical reasoning chains required for higher-order academic assessment.",
+    "summary": "自动短答评分（ASAG）对扩大教育评估很重要，但 LLM 因依赖通用预训练常出现幻觉、难以严格遵守评分标准；标准 RAG 缓解一些问题，可其扁平的向量检索把知识当孤立片段，无法捕捉复杂教育内容所需的结构关系与多跳推理。论文引入 GraphRAG 框架：把参考材料组织成结构化知识图，显式建模概念间依赖。方法是用 Microsoft GraphRAG 构建高保真图，再用 HippoRAG 的神经符号算法执行联想图遍历，从而取回全面、连通的证据子图。在 Next Generation Science Standards（NGSS）数据集上的实验显示，这种结构方法在所有指标上显著优于标准 RAG 基线；其中 HippoRAG 实现在评估 Science and Engineering Practices（SEP）上有明显提升，验证了结构检索对检查高阶学业评估所需逻辑推理链的优越性。",
+    "date": "2026-02-28",
+    "published": "2026-02-28",
+    "updated": "2026-02-28",
     "authors": [
-      "Dongzhe Fan",
-      "Zheyi Xue",
-      "Siyuan Liu",
-      "Qiaoyu Tan"
+      "Yucheng Chu",
+      "Haoyu Han",
+      "Shen Dong",
+      "Hang Li",
+      "Kaiqi Yang",
+      "Yasemin Copur-Gencturk",
+      "Joseph Krajcik",
+      "Namsoo Shin",
+      "Hui Liu"
     ],
     "categories": [
-      "cs.IR",
+      "cs.CL",
       "cs.AI"
     ],
-    "url": "https://arxiv.org/abs/2604.09666",
+    "url": "https://arxiv.org/abs/2603.19276",
     "dblp": {
-      "url": "https://dblp.org/rec/journals/corr/abs-2604-09666",
-      "title": "Do We Still Need GraphRAG? Benchmarking RAG and GraphRAG for Agentic Search Systems",
+      "url": "https://dblp.org/rec/journals/corr/abs-2603-19276",
+      "title": "From Flat to Structural: Enhancing Automated Short Answer Grading with GraphRAG",
       "year": "2026",
       "venue": "CoRR",
-      "doi": "https://doi.org/10.48550/ARXIV.2604.09666",
-      "arxiv_id": "2604.09666",
+      "doi": "https://doi.org/10.48550/ARXIV.2603.19276",
+      "arxiv_id": "2603.19276",
       "authors": [
-        "Dongzhe Fan",
-        "Zheyi Xue",
-        "Siyuan Liu",
-        "Qiaoyu Tan"
-      ],
-      "first_seen": "2026-12-21"
-    },
-    "score": 10,
-    "hits": [
-      "graphrag",
-      "rag"
-    ],
-    "category": "GraphRAG / RAG",
-    "priority": "P2",
-    "keywords": [
-      "graphrag",
-      "rag"
-    ],
-    "quick_summary": "Retrieval-augmented generation (RAG) and its graph-based extensions (GraphRAG) are effective paradigms for improving large language model (LLM) reasoning by grounding generation in external knowledge.",
-    "excerpt": true,
-    "reason": "Retrieval-augmented generation (RAG) and its graph-based extensions (GraphRAG) are effective paradigms for improving large language model (LLM) reasoning by grounding generation in external knowledge. However, most existing RAG and GraphRAG systems operate under static or one-shot retrieval, where a fixed set of documents is provided to the LLM in a single pass. […] Nevertheless, GraphRAG remains advantageous for complex multi-hop reasoning, exhibiting more stable agentic search behavior when its offline cost is amortized. Together, these findings clarify the complementary roles of explicit graph structure and agentic search, and provide practical guidance on retrieval design for modern agentic RAG systems."
-  },
-  {
-    "id": "2604.06279",
-    "title": "Plasma GraphRAG: Physics-Grounded Parameter Selection for Gyrokinetic Simulations",
-    "abstract": "Accurate parameter selection is fundamental to gyrokinetic plasma simulations, yet current practices rely heavily on manual literature reviews, leading to inefficiencies and inconsistencies. We introduce Plasma GraphRAG, a novel framework that integrates Graph Retrieval-Augmented Generation (GraphRAG) with large language models (LLMs) for automated, physics-grounded parameter range identification. By constructing a domain-specific knowledge graph from curated plasma literature and enabling structured retrieval over graph-anchored entities and relations, Plasma GraphRAG enables LLMs to generate accurate, context-aware recommendations. Extensive evaluations across five metrics, comprehensiveness, diversity, grounding, hallucination, and empowerment, demonstrate that Plasma GraphRAG outperforms vanilla RAG by over $10\\%$ in overall quality and reduces hallucination rates by up to $25\\%$. {Beyond enhancing simulation reliability, Plasma GraphRAG offers a methodology for accelerating scientific discovery across complex, data-rich domains.",
-    "summary": "Accurate parameter selection is fundamental to gyrokinetic plasma simulations, yet current practices rely heavily on manual literature reviews, leading to inefficiencies and inconsistencies. We introduce Plasma GraphRAG, a novel framework that integrates Graph Retrieval-Augmented Generation (GraphRAG) with large language models (LLMs) for automated, physics-grounded parameter range identification. […] Extensive evaluations across five metrics, comprehensiveness, diversity, grounding, hallucination, and empowerment, demonstrate that Plasma GraphRAG outperforms vanilla RAG by over $10\\%$ in overall quality and reduces hallucination rates by up to $25\\%$. {Beyond enhancing simulation reliability, Plasma GraphRAG offers a methodology for accelerating scientific discovery across complex, data-rich domains.",
-    "date": "2026-04-07",
-    "published": "2026-04-07",
-    "updated": "2026-04-07",
-    "authors": [
-      "Ruichen Zhang",
-      "Feda AlMuhisen",
-      "Chenguang Wan",
-      "Zhisong Qu",
-      "Kunpeng Li",
-      "Youngwoo Cho",
-      "Kyungtak Lim",
-      "Virginie Grandgirard",
-      "Xavier Garbet"
-    ],
-    "categories": [
-      "physics.plasm-ph",
-      "cs.AI"
-    ],
-    "url": "https://arxiv.org/abs/2604.06279",
-    "dblp": {
-      "url": "https://dblp.org/rec/journals/corr/abs-2604-06279",
-      "title": "Plasma GraphRAG: Physics-Grounded Parameter Selection for Gyrokinetic Simulations",
-      "year": "2026",
-      "venue": "CoRR",
-      "doi": "https://doi.org/10.48550/ARXIV.2604.06279",
-      "arxiv_id": "2604.06279",
-      "authors": [
-        "Ruichen Zhang",
-        "Feda AlMuhisen",
-        "Wan Chenguang",
-        "Qu Zhisong",
-        "Li Kunpeng",
-        "Youngwoo Cho",
-        "Lim Kyungtak",
-        "Virginie Grandgirard",
-        "Xavier Garbet"
+        "Yucheng Chu",
+        "Haoyu Han",
+        "Shen Dong",
+        "Hang Li",
+        "Kaiqi Yang",
+        "Yasemin Copur-Gencturk",
+        "Joseph Krajcik",
+        "Namsoo Shin",
+        "Hui Liu"
       ],
       "first_seen": "2026-12-21"
     },
@@ -146,301 +102,369 @@
       "knowledge graph",
       "rag"
     ],
-    "category": "GraphRAG / RAG",
+    "category": "自动短答评分",
     "priority": "P1",
     "keywords": [
       "graphrag",
       "knowledge graph",
       "rag"
     ],
-    "quick_summary": "Accurate parameter selection is fundamental to gyrokinetic plasma simulations, yet current practices rely heavily on manual literature reviews, leading to inefficiencies and inconsistencies.",
-    "excerpt": true,
-    "reason": "Accurate parameter selection is fundamental to gyrokinetic plasma simulations, yet current practices rely heavily on manual literature reviews, leading to inefficiencies and inconsistencies. We introduce Plasma GraphRAG, a novel framework that integrates Graph Retrieval-Augmented Generation (GraphRAG) with large language models (LLMs) for automated, physics-grounded parameter range identification. […] Extensive evaluations across five metrics, comprehensiveness, diversity, grounding, hallucination, and empowerment, demonstrate that Plasma GraphRAG outperforms vanilla RAG by over $10\\%$ in overall quality and reduces hallucination rates by up to $25\\%$. {Beyond enhancing simulation reliability, Plasma GraphRAG offers a methodology for accelerating scientific discovery across complex, data-rich domains."
+    "quick_summary": "把参考答案建成概念依赖知识图：用 Microsoft GraphRAG 构图、HippoRAG 做联想图遍历取连通证据子图来评短答题；NGSS 数据上所有指标超标准 RAG。",
+    "reason": "自动短答评分（ASAG）对扩大教育评估很重要，但 LLM 因依赖通用预训练常出现幻觉、难以严格遵守评分标准；标准 RAG 缓解一些问题，可其扁平的向量检索把知识当孤立片段，无法捕捉复杂教育内容所需的结构关系与多跳推理。论文引入 GraphRAG 框架：把参考材料组织成结构化知识图，显式建模概念间依赖。方法是用 Microsoft GraphRAG 构建高保真图，再用 HippoRAG 的神经符号算法执行联想图遍历，从而取回全面、连通的证据子图。在 Next Generation Science Standards（NGSS）数据集上的实验显示，这种结构方法在所有指标上显著优于标准 RAG 基线；其中 HippoRAG 实现在评估 Science and Engineering Practices（SEP）上有明显提升，验证了结构检索对检查高阶学业评估所需逻辑推理链的优越性。",
+    "short": "ASAG GraphRAG",
+    "problem": "ASAG 的 LLM 受限于幻觉与评分标准遵循；扁平向量 RAG 把知识当孤立片段，无法捕捉复杂教育内容的结构关系与多跳推理。",
+    "method": "把参考材料建成概念依赖的结构化知识图：Microsoft GraphRAG 构图加 HippoRAG 神经符号联想图遍历，检索全面、连通的证据子图用于短答评分。",
+    "contribution": "把结构化图检索用于 ASAG，在 NGSS 数据上所有指标显著超过标准 RAG，尤其提升科学工程实践（SEP）的评分。",
+    "evidence": "NGSS 数据集上所有指标显著优于标准 RAG 基线；HippoRAG 实现在 SEP 上有明显提升；具体数值摘要未列。",
+    "limitations": "单一 NGSS 数据集、特定评分模型；摘要未列具体指标与人工效度分析，跨学科与不同评分量表泛化需核对。",
+    "reading_order": "先看概念依赖图与两步（Microsoft GraphRAG 构图加 HippoRAG 遍历）流程，再看 NGSS 各指标与 SEP 结果。"
   },
   {
-    "id": "2603.29875",
-    "title": "UnWeaving the knots of GraphRAG -- turns out VectorRAG is almost enough",
-    "abstract": "One of the key problems in Retrieval-augmented generation (RAG) systems is that chunk-based retrieval pipelines represent the source chunks as atomic objects, mixing the information contained within such a chunk into a single vector. These vector representations are then fundamentally treated as isolated, independent and self-sufficient, with no attempt to represent possible relations between them. Such an approach has no dedicated mechanisms for handling multi-hop questions. Graph-based RAG systems aimed to ameliorate this problem by modeling information as knowledge-graphs, with entities represented by nodes being connected by robust relations, and forming hierarchical communities. This approach however suffers from its own issues with some of them being: orders of magnitude increased componential complexity in order to create graph-based indices, and reliance on heuristics for performing retrieval. We propose UnWeaver, a novel RAG framework simplifying the idea of GraphRAG. UnWeaver disentangles the contents of the documents into entities which can occur across multiple chunks using an LLM. In the retrieval process entities are used as an intermediate way of recovering original text chunks hence preserving fidelity to the source material. We argue that entity-based decomposition yields a more distilled representation of original information, and additionally serves to reduce noise in the indexing, and generation process. Furthermore we experimentally show that on end to end QA evaluation VectorRAG performs better than standard GraphRAG and almost as good as current SOTA graph-based solutions, for a fraction of the cost.",
-    "summary": "One of the key problems in Retrieval-augmented generation (RAG) systems is that chunk-based retrieval pipelines represent the source chunks as atomic objects, mixing the information contained within such a chunk into a single vector. These vector representations are then fundamentally treated as isolated, independent and self-sufficient, with no attempt to represent possible relations between them. […] We argue that entity-based decomposition yields a more distilled representation of original information, and additionally serves to reduce noise in the indexing, and generation process. Furthermore we experimentally show that on end to end QA evaluation VectorRAG performs better than standard GraphRAG and almost as good as current SOTA graph-based solutions, for a fraction of the cost.",
-    "date": "2026-02-06",
-    "published": "2026-02-06",
-    "updated": "2026-06-08",
+    "id": "2603.14828",
+    "title": "Don't Worry About Quality: Robust Multi-Hop Retrieval despite Issues in Knowledge Graphs",
+    "abstract": "Graph Retrieval-Augmented Generation (GraphRAG) has made substantial progress in multi-hop reasoning, but typically assumes that constructed knowledge graphs (KGs) provide sufficient structural support. In practice, cost and computing constraints often leave constructed KGs imperfect, raising the key challenge of achieving robust multi-hop retrieval. To address this challenge, we empirically analyze KG extraction across builders and find similar error patterns despite differences in error proportions, motivating a retrieval strategy targeted at these shared errors. We further summarize these patterns into two issue modes, spurious noise and incomplete information, which induce retrieval drift and retrieval hallucination by misleading evidence selection and weakening evidential support, respectively. Based on this, we propose CS-RAG, a robust GraphRAG framework that mitigates the impact of imperfect KGs during retrieval. CS-RAG first plans each query as an ordered sequence of executable atomic constraints and performs fine-grained anchor- and relation-aware retrieval to constrain evidence acquisition around the intended hop semantics. It then applies a sufficiency check to decide whether retrieved entities should serve as anchors for subsequent retrieval hops and activates textual recovery for unresolved constraints, thereby reducing hallucinated structural continuation. Experiments on three multi-hop QA benchmarks show that CS-RAG is less sensitive to builder choice and remains stable under controlled KG issue injection. Code is available at https://github.com/myz12138/CS-RAG.",
+    "summary": "GraphRAG 在多跳推理上进展大，但通常假设所建知识图提供足够结构支持；现实中成本与算力约束使图不完美，因此需在 KG 有缺陷时仍做好多跳检索。作者先跨不同构图器实证分析抽取错误，发现虽有不同错误比例却有相似错误模式，据此提出针对这些共错模式的检索策略。他们把模式概括为两类：伪噪声（spurious noise）与信息不全（incomplete information），分别通过误导证据选择造成 retrieval drift、通过削弱证据支持造成 retrieval hallucination。作者提出 CS-RAG：先把每个查询规划为有序的可执行原子约束序列，并执行细粒度锚点与关系感知检索，把证据获取限制在预期跳语义周围；再用充分性检查决定检索到的实体能否作为后续跳的锚点，并对未解决约束激活文本恢复，从而减少幻觉式的结构延续。三个多跳 QA 基准上的实验显示 CS-RAG 对构图器选择不太敏感，并在受控 KG 问题注入下保持稳定；代码已公开。",
+    "date": "2026-03-16",
+    "published": "2026-03-16",
+    "updated": "2026-10-31",
     "authors": [
-      "Ryszard Tuora",
-      "Mateusz Galiński",
-      "Michał Godziszewski",
-      "Michał Karpowicz",
-      "Mateusz Czyżnikiewicz",
-      "Adam Kozakiewicz",
-      "Tomasz Ziętkiewicz"
+      "Yizhuo Ma",
+      "Ke Qin",
+      "Jinchuan Xu",
+      "Tao Wen",
+      "Rongzheng Wang",
+      "Jiakai Li",
+      "Nan Chen",
+      "Lunxu Liu",
+      "Deqiang Ouyang",
+      "Shuang Liang",
+      "Man-Fai Leung"
     ],
     "categories": [
-      "cs.IR",
-      "cs.AI",
-      "cs.CL"
-    ],
-    "url": "https://arxiv.org/abs/2603.29875",
-    "dblp": {
-      "url": "https://dblp.org/rec/journals/corr/abs-2603-29875",
-      "title": "UnWeaving the knots of GraphRAG - turns out VectorRAG is almost enough",
-      "year": "2026",
-      "venue": "CoRR",
-      "doi": "https://doi.org/10.48550/ARXIV.2603.29875",
-      "arxiv_id": "2603.29875",
-      "authors": [
-        "Ryszard Tuora",
-        "Mateusz Galinski",
-        "Michal Tomasz Godziszewski",
-        "Michal Karpowicz",
-        "Mateusz Czyznikiewicz",
-        "Adam Kozakiewicz",
-        "Tomasz Zietkiewicz"
-      ],
-      "first_seen": "2026-12-21"
-    },
-    "score": 10,
-    "hits": [
-      "graphrag",
-      "rag"
-    ],
-    "category": "Graph indexing / efficient RAG",
-    "priority": "P2",
-    "keywords": [
-      "graphrag",
-      "rag"
-    ],
-    "quick_summary": "One of the key problems in Retrieval-augmented generation (RAG) systems is that chunk-based retrieval pipelines represent the source chunks as atomic objects, mixing the information contained within such a chunk into a single vector.",
-    "excerpt": true,
-    "reason": "One of the key problems in Retrieval-augmented generation (RAG) systems is that chunk-based retrieval pipelines represent the source chunks as atomic objects, mixing the information contained within such a chunk into a single vector. These vector representations are then fundamentally treated as isolated, independent and self-sufficient, with no attempt to represent possible relations between them. […] We argue that entity-based decomposition yields a more distilled representation of original information, and additionally serves to reduce noise in the indexing, and generation process. Furthermore we experimentally show that on end to end QA evaluation VectorRAG performs better than standard GraphRAG and almost as good as current SOTA graph-based solutions, for a fraction of the cost."
-  },
-  {
-    "id": "2603.25152",
-    "title": "OMD-GraphRAG: Enhancing GraphRAG with Ontology-Guided Extraction, Multi-Dimensional Clustering and Dual-Channel Fusion",
-    "abstract": "Retrieval-Augmented Generation (RAG) systems face significant challenges in complex reasoning, multi-hop queries, and domain-specific QA. While existing GraphRAG frameworks have made progress in structural knowledge organization, they still have limitations in knowledge extraction precision, community report integrity, and retrieval performance. This paper proposes OMD-GraphRAG, an enhanced framework built upon open-source GraphRAG. The framework introduces three core innovations: (1) Ontology-Guided Knowledge Extraction that uses predefined Schema to guide LLMs in accurately identifying domain-specific entities and relations; (2) Multi-Dimensional Community Clustering Strategy that improves community completeness through alignment completion, attribute-based clustering, and multi-hop relationship clustering; (3) Dual-Channel Graph Retrieval Fusion that balances QA accuracy and performance through hybrid graph and community retrieval. Evaluation results on MultiHop-RAG benchmark show that OMD-GraphRAG outperforms mainstream open source solutions (e.g., LightRAG) in comprehensive F1 scores, particularly in inference and temporal queries.",
-    "summary": "Retrieval-Augmented Generation (RAG) systems face significant challenges in complex reasoning, multi-hop queries, and domain-specific QA. While existing GraphRAG frameworks have made progress in structural knowledge organization, they still have limitations in knowledge extraction precision, community report integrity, and retrieval performance. […] The framework introduces three core innovations: (1) Ontology-Guided Knowledge Extraction that uses predefined Schema to guide LLMs in accurately identifying domain-specific entities and relations; (2) Multi-Dimensional Community Clustering Strategy that improves community completeness through alignment completion, attribute-based clustering, and multi-hop relationship clustering; (3) Dual-Channel Graph Retrieval Fusion that balances QA accuracy and performance through hybrid graph and community retrieval. Evaluation results on MultiHop-RAG benchmark show that OMD-GraphRAG outperforms mainstream open source solutions (e.g., LightRAG) in comprehensive F1 scores, particularly in inference and temporal queries.",
-    "date": "2026-03-26",
-    "published": "2026-03-26",
-    "updated": "2026-05-26",
-    "authors": [
-      "Jie Wang",
-      "Honghua Huang",
-      "Xi Ge",
-      "Jianhui Su",
-      "Wen Liu",
-      "Shiguo Lian"
-    ],
-    "categories": [
-      "cs.AI",
       "cs.IR"
     ],
-    "url": "https://arxiv.org/abs/2603.25152",
+    "url": "https://arxiv.org/abs/2603.14828",
     "dblp": {
-      "url": "https://dblp.org/rec/journals/corr/abs-2603-25152",
-      "title": "UniAI-GraphRAG: Synergizing Ontology-Guided Extraction, Multi-Dimensional Clustering, and Dual-Channel Fusion for Robust Multi-Hop Reasoning",
+      "url": "https://dblp.org/rec/journals/corr/abs-2603-14828",
+      "title": "Mitigating KG Quality Issues: A Robust Multi-Hop GraphRAG Retrieval Framework",
       "year": "2026",
       "venue": "CoRR",
-      "doi": "https://doi.org/10.48550/ARXIV.2603.25152",
-      "arxiv_id": "2603.25152",
+      "doi": "https://doi.org/10.48550/ARXIV.2603.14828",
+      "arxiv_id": "2603.14828",
       "authors": [
-        "Jie Wang",
-        "Honghua Huang",
-        "Xi Ge",
-        "Jianhui Su",
-        "Wen Liu",
-        "Shiguo Lian"
+        "Yizhuo Ma",
+        "Shuang Liang",
+        "Rongzheng Wang",
+        "Jiakai Li",
+        "Qizhi Chen",
+        "Muquan Li",
+        "Ke Qin"
       ],
       "first_seen": "2026-12-21"
     },
-    "score": 10,
+    "score": 14,
     "hits": [
       "graphrag",
+      "multi-hop retrieval",
       "rag"
     ],
-    "category": "GraphRAG / RAG",
-    "priority": "P2",
-    "keywords": [
-      "graphrag",
-      "rag"
-    ],
-    "quick_summary": "Retrieval-Augmented Generation (RAG) systems face significant challenges in complex reasoning, multi-hop queries, and domain-specific QA.",
-    "excerpt": true,
-    "reason": "Retrieval-Augmented Generation (RAG) systems face significant challenges in complex reasoning, multi-hop queries, and domain-specific QA. While existing GraphRAG frameworks have made progress in structural knowledge organization, they still have limitations in knowledge extraction precision, community report integrity, and retrieval performance. […] The framework introduces three core innovations: (1) Ontology-Guided Knowledge Extraction that uses predefined Schema to guide LLMs in accurately identifying domain-specific entities and relations; (2) Multi-Dimensional Community Clustering Strategy that improves community completeness through alignment completion, attribute-based clustering, and multi-hop relationship clustering; (3) Dual-Channel Graph Retrieval Fusion that balances QA accuracy and performance through hybrid graph and community retrieval. Evaluation results on MultiHop-RAG benchmark show that OMD-GraphRAG outperforms mainstream open source solutions (e.g., LightRAG) in comprehensive F1 scores, particularly in inference and temporal queries."
-  },
-  {
-    "id": "2603.22528",
-    "title": "GraphRAG for Engineering Diagrams: ChatP&ID Enables LLM Interaction with P&IDs",
-    "abstract": "Large Language Models (LLMs) combined with Retrieval-Augmented Generation (RAG) and knowledge graphs offer new opportunities for interacting with engineering diagrams such as Piping and Instrumentation Diagrams (P&IDs). However, directly processing raw images or smart P&ID files with LLMs is often costly, inefficient, and prone to hallucinations. This work introduces ChatP&ID, an agentic framework that enables grounded and cost-effective natural-language interaction with P&IDs using Graph Retrieval-Augmented Generation (GraphRAG), a paradigm we refer to as GraphRAG for engineering diagrams. Smart P&IDs encoded in the DEXPI standard are transformed into structured knowledge graphs, which serve as the basis for graph-based retrieval and reasoning by LLM agents. This approach enables reliable querying of engineering diagrams while significantly reducing computational cost. Benchmarking across commercial LLM APIs (OpenAI, Anthropic) demonstrates that graph-based representations improve accuracy by 18% over raw image inputs and reduce token costs by 85% compared to directly ingesting smart P&ID files. While small open-source models still struggle to interpret knowledge graph formats and structured engineering data, integrating them with VectorRAG and PathRAG improves response accuracy by up to 40%. Notably, GPT-5-mini combined with ContextRAG achieves 91% accuracy at a cost of only $0.004 per task. The resulting ChatP&ID interface enables intuitive natural-language interaction with complex engineering diagrams and lays the groundwork for AI-assisted process engineering tasks such as Hazard and Operability Studies (HAZOP) and multi-agent analysis.",
-    "summary": "Large Language Models (LLMs) combined with Retrieval-Augmented Generation (RAG) and knowledge graphs offer new opportunities for interacting with engineering diagrams such as Piping and Instrumentation Diagrams (P&IDs). However, directly processing raw images or smart P&ID files with LLMs is often costly, inefficient, and prone to hallucinations. […] Notably, GPT-5-mini combined with ContextRAG achieves 91% accuracy at a cost of only $0.004 per task. The resulting ChatP&ID interface enables intuitive natural-language interaction with complex engineering diagrams and lays the groundwork for AI-assisted process engineering tasks such as Hazard and Operability Studies (HAZOP) and multi-agent analysis.",
-    "date": "2026-03-23",
-    "published": "2026-03-23",
-    "updated": "2026-03-23",
-    "authors": [
-      "Achmad Anggawirya Alimin",
-      "Artur M. Schweidtmann"
-    ],
-    "categories": [
-      "cs.IR",
-      "cs.AI"
-    ],
-    "url": "https://arxiv.org/abs/2603.22528",
-    "dblp": {
-      "url": "https://dblp.org/rec/journals/corr/abs-2603-22528",
-      "title": "GraphRAG for Engineering Diagrams: ChatP&ID Enables LLM Interaction with P&IDs",
-      "year": "2026",
-      "venue": "CoRR",
-      "doi": "https://doi.org/10.48550/ARXIV.2603.22528",
-      "arxiv_id": "2603.22528",
-      "authors": [
-        "Achmad Anggawirya Alimin",
-        "Artur M. Schweidtmann"
-      ],
-      "first_seen": "2026-12-21"
-    },
-    "score": 19,
-    "hits": [
-      "graphrag",
-      "knowledge graph",
-      "graph-based retrieval",
-      "rag"
-    ],
-    "category": "Graph indexing / efficient RAG",
+    "category": "带噪图多跳检索",
     "priority": "P1",
     "keywords": [
       "graphrag",
-      "knowledge graph",
-      "graph-based retrieval",
+      "multi-hop retrieval",
       "rag"
     ],
-    "quick_summary": "Large Language Models (LLMs) combined with Retrieval-Augmented Generation (RAG) and knowledge graphs offer new opportunities for interacting with engineering diagrams such as Piping and Instrumentation Diagrams (P&IDs).",
-    "excerpt": true,
-    "reason": "Large Language Models (LLMs) combined with Retrieval-Augmented Generation (RAG) and knowledge graphs offer new opportunities for interacting with engineering diagrams such as Piping and Instrumentation Diagrams (P&IDs). However, directly processing raw images or smart P&ID files with LLMs is often costly, inefficient, and prone to hallucinations. […] Notably, GPT-5-mini combined with ContextRAG achieves 91% accuracy at a cost of only $0.004 per task. The resulting ChatP&ID interface enables intuitive natural-language interaction with complex engineering diagrams and lays the groundwork for AI-assisted process engineering tasks such as Hazard and Operability Studies (HAZOP) and multi-agent analysis."
+    "quick_summary": "真实建图常不完美；作者总结伪噪声与信息不全两种问题模式，提出 CS-RAG：把查询规划为有序原子约束、细粒度锚点与关系感知检索，再做充分性检查与文本恢复。",
+    "reason": "GraphRAG 在多跳推理上进展大，但通常假设所建知识图提供足够结构支持；现实中成本与算力约束使图不完美，因此需在 KG 有缺陷时仍做好多跳检索。作者先跨不同构图器实证分析抽取错误，发现虽有不同错误比例却有相似错误模式，据此提出针对这些共错模式的检索策略。他们把模式概括为两类：伪噪声（spurious noise）与信息不全（incomplete information），分别通过误导证据选择造成 retrieval drift、通过削弱证据支持造成 retrieval hallucination。作者提出 CS-RAG：先把每个查询规划为有序的可执行原子约束序列，并执行细粒度锚点与关系感知检索，把证据获取限制在预期跳语义周围；再用充分性检查决定检索到的实体能否作为后续跳的锚点，并对未解决约束激活文本恢复，从而减少幻觉式的结构延续。三个多跳 QA 基准上的实验显示 CS-RAG 对构图器选择不太敏感，并在受控 KG 问题注入下保持稳定；代码已公开。",
+    "short": "CS-RAG",
+    "problem": "GraphRAG 通常假设建好的 KG 提供足够结构支持，但实际 KG 因成本算力不完美；伪噪声与信息不全分别导致检索漂移和检索幻觉。",
+    "method": "CS-RAG：先把查询规划为有序可执行原子约束序列，用细粒度锚点与关系感知检索约束每跳语义；再用充分性检查决定实体是否能当下一跳锚点，并对未解决约束激活文本恢复。",
+    "contribution": "总结跨构图器共享的两种 KG 错误模式，并给出对构图器选择和 KG 问题注入更稳健的检索框架。",
+    "evidence": "三个多跳 QA 基准：CS-RAG 对构图器选择较不敏感，并在受控 KG 问题注入下保持稳定；摘要未列具体数值。",
+    "limitations": "问题模式来自所分析的构图器；查询规划与充分性检查的错误、额外开销，以及不同语言与领域 KG 的适用性需核对。",
+    "reading_order": "先看跨构图器的错误模式与两类失效机制，再看 CS-RAG 原子约束检索与充分性检查；最后看多跳基准与注入实验。"
   },
   {
-    "id": "2612.49873",
-    "title": "RegBench: Source-Grounded Benchmarks for Regulatory Cross-Reference Reasoning",
-    "abstract": "Compliance work in regulated domains requires tracking cross-references across sections and applying the resulting chain to numeric or categorical decisions. Existing benchmarks test long-document retrieval, multi-hop QA and citation-linked retrieval over short statute units, but none grades the complete source-grounded derivation that carries a scenario along a cross-reference chain through long regulatory documents to a verdict. We introduce RegBench, a specialised benchmark comprising 827 expert-level questions grounded in 4,766 atomic-fact propositions from DNV Ship Rules and the U.S. Basel III capital regulation, 12 CFR Part 217. Frontier systems reach only 17-49% strict accuracy on DNV and 17-57% on Basel, with clear tier degradation as required context scope increases, and an independent judge from a third vendor preserves 40 of 42 pairwise orderings. With the reader held fixed, two published graph-RAG retrievers do not close the evidence-discovery gap: HippoRAG performs on par with BM25, and GraphRAG's local-search context falls 16-18 percentage points below it on both corpora. To scale such evaluations, we present a novel framework that converts regulatory cross-reference graphs into source-grounded QA items with minimal human effort. This is achieved through a graph-anchored generation pipeline that samples reference chains to synthesise scenarios, and a calibrated audit (v5d) that bounds quality without expert review of every question. Our automated audit agrees with SME annotation on 99.0% of items and 99.1% of atomic facts in a fully audited 200-item DNV pool, and transfers to 12 CFR Part 217 without tuning. Together with independently validated answer grading, these results support strict atomic-fact evaluation at benchmark scale.",
-    "summary": "Compliance work in regulated domains requires tracking cross-references across sections and applying the resulting chain to numeric or categorical decisions. Existing benchmarks test long-document retrieval, multi-hop QA and citation-linked retrieval over short statute units, but none grades the complete source-grounded derivation that carries a scenario along a cross-reference chain through long regulatory documents to a verdict. […] Our automated audit agrees with SME annotation on 99.0% of items and 99.1% of atomic facts in a fully audited 200-item DNV pool, and transfers to 12 CFR Part 217 without tuning. Together with independently validated answer grading, these results support strict atomic-fact evaluation at benchmark scale.",
-    "date": "2026-12-31",
-    "published": "2026-12-31",
-    "updated": "2026-12-31",
+    "id": "2603.13307",
+    "title": "Suppressing Domain-Specific Hallucination in Construction LLMs: A Knowledge Graph Foundation for GraphRAG and QLoRA on River and Sediment Control Technical Standards",
+    "abstract": "This paper addresses the challenge of answering technical questions derived from Japan's River and Sediment Control Technical Standards -- a multi-volume regulatory document covering survey, planning, design, and maintenance of river levees, dams, and sabo structures -- using open-source large language models running entirely on local hardware. We implement and evaluate three complementary approaches: Case A (plain 20B LLM baseline), Case B (8B LLM with QLoRA domain fine-tuning on 715 graph-derived QA pairs), and Case C (20B LLM augmented with a Neo4j knowledge graph via GraphRAG). All three cases use the Swallow series of Japanese-adapted LLMs and are evaluated on a 100-question benchmark spanning 8 technical categories, judged automatically by an independent LLM (Qwen2.5-14B, score 0--3). The key finding is a performance inversion: the 8B QLoRA fine-tuned model (Case B) achieves a judge average of 2.92/3 -- surpassing both the 20B plain baseline (Case A: 2.29/3, $+$0.63) and the 20B GraphRAG approach (Case C: 2.62/3, $+$0.30) -- while running at 3$\\times$ faster latency (14.2s vs. 42.2s for Case A). GraphRAG provides moderate gains ($+$0.33 over baseline) but is outperformed by domain-specific fine-tuning in both quality and efficiency. We document the full engineering pipeline, including knowledge graph construction (200 nodes, 268 relations), QLoRA training data generation from Neo4j relations, training on a single GPU (16 GB VRAM) using unsloth, GGUF Q4_K_M quantisation and Ollama deployment, and the graph retrieval and re-ranking design. High-level engineering lessons are distilled in the main body; implementation pitfalls and toolchain details are documented in Supplementary Materials.",
+    "summary": "论文针对日本《河川与泥沙控制技术标准》的技术问题（跨卷法规，覆盖调查、规划、设计、维护河堤、坝与砂防设施），用完全本地的开源 LLM 实现并评估三种互补方法：Case A 20B 普通 LLM 基线；Case B 8B LLM 在 715 条图派生问答上做 QLoRA 领域微调；Case C 20B LLM 通过 Neo4j 知识图做 GraphRAG 增强。三例都用日语适配的 Swallow 系列，在一个 100 题、跨 8 个技术类别的基准上，由独立 LLM（Qwen2.5-14B，0–3 分）自动评判。关键发现是性能反转：8B 的 QLoRA 微调模型 Case B 评判均分 2.92/3，超过 20B 普通基线 Case A 的 2.29/3（+0.63）和 20B GraphRAG 的 Case C 2.62/3（+0.30），同时延迟约快 3 倍（14.2s 对 42.2s）。GraphRAG 有中等增益（比基线 +0.33）但在质量与效率上都被领域微调超过。论文记录完整工程管线：知识图构造（200 节点、268 关系）、从 Neo4j 关系生成 QLoRA 训练数据、单张 16GB GPU 上用 unsloth 训练、GGUF Q4_K_M 量化与 Ollama 部署，以及图检索与重排设计。",
+    "date": "2026-03-03",
+    "published": "2026-03-03",
+    "updated": "2026-03-03",
     "authors": [
-      "Dayi Song",
-      "Yiqiao Tang",
-      "Zean Chen",
-      "Yifu Hou",
-      "Yixuan Dou",
-      "Xue Yu",
-      "Zitian Gong",
-      "Pengyu Chen",
-      "Jiawen Zou",
-      "Jianzhi Lu",
-      "Deming Ding",
-      "Xiang Zha",
-      "Xudong Xu",
-      "Chenxi Ma",
-      "Weimin Tan",
-      "Bo Yan"
+      "Takato Yasuno"
+    ],
+    "categories": [
+      "cs.IR",
+      "cs.LG"
+    ],
+    "url": "https://arxiv.org/abs/2603.13307",
+    "dblp": {
+      "url": "https://dblp.org/rec/journals/corr/abs-2603-13307",
+      "title": "Suppressing Domain-Specific Hallucination in Construction LLMs: A Knowledge Graph Foundation for GraphRAG and QLoRA on River and Sediment Control Technical Standards",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2603.13307",
+      "arxiv_id": "2603.13307",
+      "authors": [
+        "Takato Yasuno"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    "score": 13,
+    "hits": [
+      "graphrag",
+      "knowledge graph"
+    ],
+    "category": "工程标准幻觉抑制",
+    "priority": "P2",
+    "keywords": [
+      "graphrag",
+      "knowledge graph"
+    ],
+    "quick_summary": "在日本河川与泥沙控制技术标准上本地比较 20B 普通 LLM、8B QLoRA、20B GraphRAG：8B 微调得分最高 2.92/3 且快约 3 倍，20B GraphRAG 为 2.62/3。",
+    "reason": "论文针对日本《河川与泥沙控制技术标准》的技术问题（跨卷法规，覆盖调查、规划、设计、维护河堤、坝与砂防设施），用完全本地的开源 LLM 实现并评估三种互补方法：Case A 20B 普通 LLM 基线；Case B 8B LLM 在 715 条图派生问答上做 QLoRA 领域微调；Case C 20B LLM 通过 Neo4j 知识图做 GraphRAG 增强。三例都用日语适配的 Swallow 系列，在一个 100 题、跨 8 个技术类别的基准上，由独立 LLM（Qwen2.5-14B，0–3 分）自动评判。关键发现是性能反转：8B 的 QLoRA 微调模型 Case B 评判均分 2.92/3，超过 20B 普通基线 Case A 的 2.29/3（+0.63）和 20B GraphRAG 的 Case C 2.62/3（+0.30），同时延迟约快 3 倍（14.2s 对 42.2s）。GraphRAG 有中等增益（比基线 +0.33）但在质量与效率上都被领域微调超过。论文记录完整工程管线：知识图构造（200 节点、268 关系）、从 Neo4j 关系生成 QLoRA 训练数据、单张 16GB GPU 上用 unsloth 训练、GGUF Q4_K_M 量化与 Ollama 部署，以及图检索与重排设计。",
+    "short": "Construction GraphRAG vs QLoRA",
+    "problem": "日本河川技术标准跨卷且专业，需本地开源 LLM 回答技术问题并抑制领域幻觉；领域微调与 GraphRAG 哪条路线更好、成本如何未知。",
+    "method": "三案对比（Swallow LLM，全本地）：A 20B 普通；B 8B QLoRA 在 715 条图派生 QA 上微调；C 20B 加 Neo4j KG 做 GraphRAG；100 题、8 类别，由独立 Qwen2.5-14B 给 0–3 分。",
+    "contribution": "给出可复现的工程流水线与本地部署细节，并报告 QLoRA 领域微调在质量和延迟上均优于 20B GraphRAG。",
+    "evidence": "评判均分：B 2.92/3 高于 C 2.62/3 高于 A 2.29/3；延迟 B 14.2s 对 A 42.2s（约 3 倍快）；GraphRAG 比基线 +0.33；图含 200 节点、268 关系。",
+    "limitations": "单一标准文档、100 题与单一 LLM 评判；作者工程报告式呈现，独立复现和真实工程使用风险需核对。",
+    "reading_order": "先看三案设置与 100 题判评协议，再比较得分与延迟；最后看知识图、QLoRA 数据和本地部署流水线。"
+  },
+  {
+    "id": "2603.07179",
+    "title": "Retrieving Minimal and Sufficient Reasoning Subgraphs with Graph Foundation Models for Path-aware GraphRAG",
+    "abstract": "Graph-based retrieval-augmented generation (GraphRAG) exploits structured knowledge to support knowledge-intensive reasoning. However, most existing methods treat graphs as intermediate artifacts, and the few subgraph-based retrieval methods depend on heuristic rules coupled with domain-specific distributions. They fail in typical cold-start scenarios where data in target domains is scarce, thus yielding reasoning contexts that are either informationally incomplete or structurally redundant. In this work, we revisit retrieval from a structural perspective, and propose GFM-Retriever that directly responds to user queries with a subgraph, where a pre-trained Graph Foundation Model acts as a cross-domain Retriever for multi-hop path-aware reasoning. Building on this perspective, we repurpose a pre-trained GFM from an entity ranking function into a generalized retriever to support cross-domain retrieval. On top of the retrieved graph, we further derive a label-free subgraph selector optimized by a principled Information Bottleneck objective to identify the query-conditioned subgraph, which contains informationally sufficient and structurally minimal golden evidence in a self-contained \"core set\". To connect structure with generation, we explicitly extract and reorganize relational paths as in-context prompts, enabling interpretable reasoning. Extensive experiments on multi-hop question answering benchmarks demonstrate that GFM-Retriever achieves state-of-the-art performance in both retrieval quality and answer generation, while maintaining efficiency.",
+    "summary": "GraphRAG 用结构化知识做知识密集推理，但多数方法把图当中间产物，少数子图检索方法依赖与领域分布耦合的启发式规则，在目标域数据稀缺的冷启动下会给出信息不全或结构冗余的推理上下文。论文从结构视角重审检索，提出 GFM-Retriever：直接对用户查询返回一个子图，其中预训练的图基模型（Graph Foundation Model）作为跨域检索器做多跳路径感知推理。作者把预训练 GFM 从实体排序函数改造成泛化检索器以支持跨域检索；在检索到的图上，进一步用无标签、以信息瓶颈（Information Bottleneck）目标优化的子图选择器，找出包含信息充分且结构最小金标证据、自包含的 core set。为连接结构与生成，作者显式抽取并重组关系路径作为上下文提示，实现可解释推理。多跳问答基准上的大量实验显示，GFM-Retriever 在检索质量与答案生成上均达 SOTA，同时保持效率。",
+    "date": "2026-03-07",
+    "published": "2026-03-07",
+    "updated": "2026-03-07",
+    "authors": [
+      "Haonan Yuan",
+      "Qingyun Sun",
+      "Junhua Shi",
+      "Mingjun Liu",
+      "Jiaqi Yuan",
+      "Ziwei Zhang",
+      "Xingcheng Fu",
+      "Jianxin Li"
+    ],
+    "categories": [
+      "cs.IR"
+    ],
+    "url": "https://arxiv.org/abs/2603.07179",
+    "dblp": {
+      "url": "https://dblp.org/rec/journals/corr/abs-2603-07179",
+      "title": "Retrieving Minimal and Sufficient Reasoning Subgraphs with Graph Foundation Models for Path-aware GraphRAG",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2603.07179",
+      "arxiv_id": "2603.07179",
+      "authors": [
+        "Haonan Yuan",
+        "Qingyun Sun",
+        "Junhua Shi",
+        "Mingjun Liu",
+        "Jiaqi Yuan",
+        "Ziwei Zhang",
+        "Xingcheng Fu",
+        "Jianxin Li"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    "score": 14,
+    "hits": [
+      "graphrag",
+      "graph-based retrieval"
+    ],
+    "category": "图基模型路径检索",
+    "priority": "P1",
+    "keywords": [
+      "graphrag",
+      "graph-based retrieval"
+    ],
+    "quick_summary": "把预训练图基模型从实体排序函数改造成跨域检索器直接返回子图，再用无标签 Information Bottleneck 选信息充分、结构最小的证据核心集，并把关系路径作为上下文提示。",
+    "reason": "GraphRAG 用结构化知识做知识密集推理，但多数方法把图当中间产物，少数子图检索方法依赖与领域分布耦合的启发式规则，在目标域数据稀缺的冷启动下会给出信息不全或结构冗余的推理上下文。论文从结构视角重审检索，提出 GFM-Retriever：直接对用户查询返回一个子图，其中预训练的图基模型（Graph Foundation Model）作为跨域检索器做多跳路径感知推理。作者把预训练 GFM 从实体排序函数改造成泛化检索器以支持跨域检索；在检索到的图上，进一步用无标签、以信息瓶颈（Information Bottleneck）目标优化的子图选择器，找出包含信息充分且结构最小金标证据、自包含的 core set。为连接结构与生成，作者显式抽取并重组关系路径作为上下文提示，实现可解释推理。多跳问答基准上的大量实验显示，GFM-Retriever 在检索质量与答案生成上均达 SOTA，同时保持效率。",
+    "short": "GFM-Retriever",
+    "problem": "多数 GraphRAG 把图当中间物；少数子图检索依赖领域特定启发式，在目标域数据稀缺的冷启动下上下文要么信息不全要么结构冗余。",
+    "method": "GFM-Retriever 把预训练图基模型从实体排序函数改造成跨域检索器直接返回子图；用无标签、Information Bottleneck 目标的子图选择器提取信息充分、结构最小的 core set；显式抽取重组关系路径作为上下文提示。",
+    "contribution": "提出结构视角的图基模型检索器与无标签信息瓶颈子图选择，兼顾跨域冷启动、证据最小充分与可解释路径推理。",
+    "evidence": "多跳问答基准上检索质量与答案生成均达 SOTA 并保持效率；摘要未列具体数值。",
+    "limitations": "需预训练图基模型与信息瓶颈选择器；跨域迁移、图构建错误与效率细节需核对，摘要未列具体基准与数值。",
+    "reading_order": "先看 GFM 如何从排序改成返回子图，再看 Information Bottleneck 的子图选择与关系路径提示；最后看多跳 QA 的检索与生成结果。"
+  },
+  {
+    "id": "2602.23372",
+    "title": "Democratizing GraphRAG: Linear, CPU-Only Graph Retrieval for Multi-Hop QA",
+    "abstract": "GraphRAG systems improve multi-hop retrieval by modeling structure, but many approaches rely on expensive LLM-based graph construction and GPU-heavy inference. We present SPRIG (Seeded Propagation for Retrieval In Graphs), a CPU-only, linear-time, token-free GraphRAG pipeline that replaces LLM graph building with lightweight NER-driven co-occurrence graphs and uses Personalized PageRank (PPR) for 28% with negligible Recall@10 changes. The results characterize when CPU-friendly graph retrieval helps multi-hop recall and when strong lexical hybrids (RRF) are sufficient, outlining a realistic path to democratizing GraphRAG without token costs or GPU requirements.",
+    "summary": "GraphRAG 系统用结构建模改善多跳检索，但许多方法依赖昂贵的 LLM 构图和 GPU 密集推理。作者提出 SPRIG（Seeded Propagation for Retrieval In Graphs），一个只用 CPU、线性时间、无需 token 的 GraphRAG 管线：用轻量 NER 驱动的共现图替代 LLM 建图，并用 Personalized PageRank（PPR）做检索。摘要给出的结果被截断，只能看到 PPR 带来 28% 的变化（具体指标口径在摘要残缺处不清）且 Recall@10 变化可忽略。作者表示结果刻画了 CPU 友好图检索何时有助于多跳召回、何时强词面混合（RRF）已经足够，勾勒出无需 token 成本或 GPU 也能普及 GraphRAG 的现实路径。",
+    "date": "2025-12-27",
+    "published": "2025-12-27",
+    "updated": "2025-12-27",
+    "authors": [
+      "Qizhi Wang"
+    ],
+    "categories": [
+      "cs.IR",
+      "cs.AI",
+      "cs.CL"
+    ],
+    "url": "https://arxiv.org/abs/2602.23372",
+    "dblp": {
+      "url": "https://dblp.org/rec/journals/corr/abs-2602-23372",
+      "title": "Democratizing GraphRAG: Linear, CPU-Only Graph Retrieval for Multi-Hop QA",
+      "year": "2026",
+      "venue": "CoRR",
+      "doi": "https://doi.org/10.48550/ARXIV.2602.23372",
+      "arxiv_id": "2602.23372",
+      "authors": [
+        "Qizhi Wang"
+      ],
+      "first_seen": "2026-12-21"
+    },
+    "score": 13,
+    "hits": [
+      "graphrag",
+      "multi-hop retrieval"
+    ],
+    "category": "CPU-only 图检索",
+    "priority": "P2",
+    "keywords": [
+      "graphrag",
+      "multi-hop retrieval"
+    ],
+    "quick_summary": "SPRIG 用轻量 NER 共现图加 Personalized PageRank 取代 LLM 构图与 GPU 推理，宣称线性时间、零 token；摘要文本被截断，具体结果不完整。",
+    "reason": "GraphRAG 系统用结构建模改善多跳检索，但许多方法依赖昂贵的 LLM 构图和 GPU 密集推理。作者提出 SPRIG（Seeded Propagation for Retrieval In Graphs），一个只用 CPU、线性时间、无需 token 的 GraphRAG 管线：用轻量 NER 驱动的共现图替代 LLM 建图，并用 Personalized PageRank（PPR）做检索。摘要给出的结果被截断，只能看到 PPR 带来 28% 的变化（具体指标口径在摘要残缺处不清）且 Recall@10 变化可忽略。作者表示结果刻画了 CPU 友好图检索何时有助于多跳召回、何时强词面混合（RRF）已经足够，勾勒出无需 token 成本或 GPU 也能普及 GraphRAG 的现实路径。",
+    "short": "SPRIG",
+    "problem": "许多 GraphRAG 依赖昂贵 LLM 构图与 GPU 推理；需要平民化、仅 CPU、线性时间、无 token 成本的图检索。",
+    "method": "SPRIG 用轻量 NER 驱动的共现图取代 LLM 建图，并用 Personalized PageRank 做种子传播检索；纯 CPU、线性时间、无 token。",
+    "contribution": "提出无需 LLM 建图与 GPU 的平价 GraphRAG 管线，并刻画 CPU 图检索优于词面 RRF 的情形。",
+    "evidence": "摘要截断：只见到 PPR 带来 28% 的变化（口径不完整）、Recall@10 变化可忽略；需查正文确认具体增益与对照。",
+    "limitations": "摘要文本不完整导致关键数值与设定无法核对；单作者预印本，NER 共现图质量与基准覆盖需查正文。",
+    "reading_order": "先查正文补全摘要缺失的结果；再看 NER 共现图与 PPR 设置，最后对照 RRF 与 Recall@10。"
+  },
+  {
+    "id": "2612.02053",
+    "title": "Analyzing and Clarifying Software Change Intentions via Project Asset Dependency Mining",
+    "abstract": "Software changes are often initiated by Software Change Intentions (SCIs), expressed as brief natural-language statements. Developers must clarify these intentions by consulting project documents to recover the implementation context required for code changes. This process is time-consuming and prone to misunderstanding. Large language models (LLMs), even with retrieval-augmented generation, struggle to ground SCIs in project-specific knowledge because relevant information is heterogeneous and scattered across multiple artifacts. We propose CIDER, a method for Clarifying SCIs with Domain knowledge graph-Enhanced Reasoning. CIDER first constructs a project-specific knowledge graph by semantically aligning knowledge from heterogeneous project documents and automatically generating a domain-adapted schema to guide entity and relation extraction. It then performs iterative graph-based retrieval and LLM-based clarification to transform brief SCIs into concrete implementation requirements. We evaluate CIDER on a manually annotated dataset of 267 instances from eight development projects. Compared with direct LLM-based clarification, CIDER improves correctness, completeness, and faithfulness by 110.25%, 119.70%, and 205.93%, respectively. These results demonstrate the value of organizing project-specific knowledge and iteratively retrieving evidence for SCI clarification.",
+    "summary": "软件变更常由简短的软件变更意图（SCI）发起，开发者须查阅项目文档才能恢复实现代码所需的上下文，耗时且易误解。LLM 即使配 RAG 也难以把 SCI 落地到项目特定知识，因为相关信息异质、分散在多种工件。论文提出 CIDER（用领域知识图增强推理来澄清 SCI）：先通过语义对齐异构项目文档的知识，自动生成领域适配 schema 来指导实体和关系抽取，构建项目特定知识图；再迭代进行基于图的检索与 LLM 澄清，把简短 SCI 转成具体的实现需求。作者在来自 8 个开发项目、267 个人工标注实例的数据集上评测，相比直接 LLM 澄清，CIDER 在正确性、完整性和忠实性上分别提升 110.25%、119.70%、205.93%。",
+    "date": "2026-12-01",
+    "published": "2026-12-01",
+    "updated": "2026-12-01",
+    "authors": [
+      "Yingtao Fang",
+      "Zhi Jin",
+      "Tiankuo Zhao",
+      "Anshun Hu",
+      "Jia Li",
+      "Kui Liu",
+      "Dongming Jin",
+      "Linyu Li"
+    ],
+    "categories": [
+      "cs.SE"
+    ],
+    "url": "https://arxiv.org/abs/2612.02053",
+    "score": 9,
+    "hits": [
+      "knowledge graph",
+      "graph-based retrieval"
+    ],
+    "category": "软件变更意图消解",
+    "priority": "P2",
+    "keywords": [
+      "knowledge graph",
+      "graph-based retrieval"
+    ],
+    "quick_summary": "用异构项目文档建领域自适应知识图，迭代图检索加 LLM 澄清，把简短软件变更意图变成具体实现需求；267 例上正确性、完整性、忠实性提升 110–206%。",
+    "reason": "软件变更常由简短的软件变更意图（SCI）发起，开发者须查阅项目文档才能恢复实现代码所需的上下文，耗时且易误解。LLM 即使配 RAG 也难以把 SCI 落地到项目特定知识，因为相关信息异质、分散在多种工件。论文提出 CIDER（用领域知识图增强推理来澄清 SCI）：先通过语义对齐异构项目文档的知识，自动生成领域适配 schema 来指导实体和关系抽取，构建项目特定知识图；再迭代进行基于图的检索与 LLM 澄清，把简短 SCI 转成具体的实现需求。作者在来自 8 个开发项目、267 个人工标注实例的数据集上评测，相比直接 LLM 澄清，CIDER 在正确性、完整性和忠实性上分别提升 110.25%、119.70%、205.93%。",
+    "short": "CIDER",
+    "problem": "简短软件变更意图需要查项目文档恢复实现上下文，耗时易误解；LLM 即使配 RAG 也难以落地分散在异构工件中的项目特定知识。",
+    "method": "CIDER 先语义对齐异构项目文档并自动生成领域适配 schema 指导实体与关系抽取，构建项目特定知识图；再迭代图检索加 LLM 澄清，把 SCI 转成具体实现需求。",
+    "contribution": "把项目特定知识图谱与迭代图检索用于 SCI 澄清，在 8 项目 267 例上大幅提升结果质量。",
+    "evidence": "8 个项目、267 实例上，相比直接 LLM 澄清，正确性提升 110.25%、完整性提升 119.70%、忠实性提升 205.93%。",
+    "limitations": "自建 267 例标注集与单一设置；三个指标的判定方式、图谱构建成本与跨项目泛化需核对。",
+    "reading_order": "先看 schema 自动生成与异构图构建，再看迭代图检索澄清流程；最后看三项提升幅度与评测协议。"
+  },
+  {
+    "id": "2612.01614",
+    "title": "Bayesian Graphical Memory for Active Evidence Retrieval in Large Language Models",
+    "abstract": "Equipping large language models (LLMs) with external knowledge through retrieval-augmented generation (RAG) has become standard for knowledge-intensive reasoning. Yet prevailing vector- and graph-based retrieval pipelines organize external corpora via semantic similarity or deterministic entity-relation links. Lacking an explicit joint probability distribution over task variables, such systems struggle to exploit statistical dependencies across historical records or to judge which missing observations matter most under partial observability. In this paper, we introduce a retrieval-augmented reasoning framework grounded in updatable Bayesian graphical memory. Our approach abstracts recurring task variables and discrete states from historical records into a Bayesian network that explicitly captures conditional dependencies. Given a query with incomplete evidence, the framework performs Bayesian inference to estimate target posteriors, measures predictive uncertainty via posterior entropy, and prioritizes unobserved candidate evidence by expected information gain. Observed evidence, inferred posteriors, and uncertainty summaries are then fused with the textual input to guide LLM prediction. Evaluations across six LLMs demonstrate consistent improvements over vector- and graph-based baselines in predictive accuracy, retrieval efficiency, and continual memory updating.",
+    "summary": "用 RAG 给 LLM 接外部知识已成知识密集推理的标准做法，但主流的向量检索与图检索管线用语义相似或确定性实体—关系链接组织语料，缺少对任务变量的显式联合概率分布，难以利用跨历史记录的统计依赖，也难以在部分可观测下判断哪些缺失观测最重要。论文提出基于可更新贝叶斯图记忆的检索增强推理框架：把历史记录中反复出现的任务变量与离散状态抽象成贝叶斯网络，显式捕捉条件依赖。给定证据不完全的查询，框架做贝叶斯推断估计目标后验，用后验熵度量预测不确定性，并以期望信息增益优先排序未观测的候选证据；观测证据、推断后验和不确定性摘要与文本输入融合以指导 LLM 预测。跨六个 LLM 的评测显示，相对向量与图基线在预测准确率、检索效率和持续记忆更新上均一致提升。",
+    "date": "2026-12-01",
+    "published": "2026-12-01",
+    "updated": "2026-12-01",
+    "authors": [
+      "Haowen Wan",
+      "Wenqing Zhou",
+      "Zhaoyang Li",
+      "Qianqian Yang"
     ],
     "categories": [
       "cs.AI"
     ],
-    "url": "https://arxiv.org/abs/2612.49873",
-    "score": 10,
+    "url": "https://arxiv.org/abs/2612.01614",
+    "score": 7,
     "hits": [
-      "graphrag",
+      "graph-based retrieval",
       "rag"
     ],
-    "category": "Graph memory / multi-hop retrieval",
+    "category": "贝叶斯图记忆检索",
     "priority": "P2",
     "keywords": [
-      "graphrag",
+      "graph-based retrieval",
       "rag"
     ],
-    "quick_summary": "Compliance work in regulated domains requires tracking cross-references across sections and applying the resulting chain to numeric or categorical decisions.",
-    "excerpt": true,
-    "reason": "Compliance work in regulated domains requires tracking cross-references across sections and applying the resulting chain to numeric or categorical decisions. Existing benchmarks test long-document retrieval, multi-hop QA and citation-linked retrieval over short statute units, but none grades the complete source-grounded derivation that carries a scenario along a cross-reference chain through long regulatory documents to a verdict. […] Our automated audit agrees with SME annotation on 99.0% of items and 99.1% of atomic facts in a fully audited 200-item DNV pool, and transfers to 12 CFR Part 217 without tuning. Together with independently validated answer grading, these results support strict atomic-fact evaluation at benchmark scale."
+    "quick_summary": "把历史记录抽象成可更新的贝叶斯网络，显式建模任务变量依赖；对证据不全的查询做贝叶斯推断，按后验熵量化不确定性，并用期望信息增益优先检索未观测证据。",
+    "reason": "用 RAG 给 LLM 接外部知识已成知识密集推理的标准做法，但主流的向量检索与图检索管线用语义相似或确定性实体—关系链接组织语料，缺少对任务变量的显式联合概率分布，难以利用跨历史记录的统计依赖，也难以在部分可观测下判断哪些缺失观测最重要。论文提出基于可更新贝叶斯图记忆的检索增强推理框架：把历史记录中反复出现的任务变量与离散状态抽象成贝叶斯网络，显式捕捉条件依赖。给定证据不完全的查询，框架做贝叶斯推断估计目标后验，用后验熵度量预测不确定性，并以期望信息增益优先排序未观测的候选证据；观测证据、推断后验和不确定性摘要与文本输入融合以指导 LLM 预测。跨六个 LLM 的评测显示，相对向量与图基线在预测准确率、检索效率和持续记忆更新上均一致提升。",
+    "short": "Bayesian Graphical Memory",
+    "problem": "向量与图 RAG 用语义相似或确定性实体关系链接组织语料，缺少任务变量的显式联合概率分布，难利用跨历史记录依赖、难在部分可观测下判断哪些缺失证据最重要。",
+    "method": "从历史记录抽象任务变量与离散状态成可更新的贝叶斯网络；查询证据不全时做贝叶斯推断估后验、用后验熵量不确定性、按期望信息增益排序未观测候选；将证据、后验与不确定性摘要融合进 LLM 提示。",
+    "contribution": "把可更新的贝叶斯图记忆引入检索增强推理，实现不确定性驱动、按信息增益的主动证据检索。",
+    "evidence": "六个 LLM 上相对向量与图基线，在预测准确率、检索效率与持续记忆更新上一致提升；摘要未列具体数值。",
+    "limitations": "需要离散化任务变量、指定网络结构与先验；高维开放域变量的扩展性、近似的可靠性与六 LLM 之外的泛化需核对。",
+    "reading_order": "先看贝叶斯图记忆如何从历史记录抽象，再看后验熵与期望信息增益的检索排序；最后看六 LLM 的评测与更新实验。"
   },
   {
-    "id": "2612.05509",
-    "title": "PharmkGPT A KG Enhanced RAG Framework for Reliable Biomedical Question Answering in Alzheimer's and Delirium",
-    "abstract": "Large language models (LLMs) show promise for biomedical discovery but can generate plausible yet factually incorrect outputs, limiting their use in evidence-intensive biomedical research. Here, we develop PharmkGPT, a knowledge graph (KG)-enhanced retrieval-augmented generation (RAG) framework for complex disease research. We validate PharmkGPT using Alzheimer's disease and delirium, conditions with overlapping clinical presentations but distinct pathological mechanisms that require synthesis of fragmented biomedical literature. We constructed domain-specific KGs from 284,698 PubMed abstracts, comprising 61,356 entities and 1,424,760 relationships, and an expert-reviewed benchmark of 1,045 questions spanning five biological domains. On a curated retrieval corpus of 5,059 abstracts, PharmkGPT achieved 95.62% accuracy, exceeding the strongest evaluated RAG baseline, HippoRAG2 (88.38%), by 7.23 percentage points and the best locally deployed LLM, Gemma3-27B (81.91%), by 13.70 percentage points. Exact-source Recall@10 reached 97.13%. On the independently developed PubMedQA PQA-L subset, PharmkGPT-retrieved evidence increased accuracy from 14.4% under closed-book generation to 54.0% using the same generator, with exact-source Recall@10 of 88.2%. A candidate-gene case study illustrated literature-supported evidence synthesis from proteomics-derived gene lists. These results support PharmkGPT as an evidence-grounded framework for biomedical literature exploration and question answering.",
-    "summary": "Large language models (LLMs) show promise for biomedical discovery but can generate plausible yet factually incorrect outputs, limiting their use in evidence-intensive biomedical research. Here, we develop PharmkGPT, a knowledge graph (KG)-enhanced retrieval-augmented generation (RAG) framework for complex disease research. […] A candidate-gene case study illustrated literature-supported evidence synthesis from proteomics-derived gene lists. These results support PharmkGPT as an evidence-grounded framework for biomedical literature exploration and question answering.",
-    "date": "2026-12-03",
-    "published": "2026-12-03",
-    "updated": "2026-12-03",
+    "id": "2611.37284",
+    "title": "Evaluating Retrieval-Augmented Large Language Models for Causal Discovery in Cerebral Palsy",
+    "abstract": "Understanding how neuromuscular impairments affect gait and functional outcomes is a key goal of cerebral palsy research. Identifying these causal relationships requires careful interpretation of clinical data, domain knowledge, and modeling assumptions. Large language models (LLMs) offer a potential source of this background knowledge, but their responses may lack the specialized information and supporting evidence needed for reliable causal judgments. Retrieval from scientific literature provides supplementary domain knowledge and evidence to inform these judgments. We investigate this approach through a comparative study of retrieval-free LLMs, text-based retrieval, and graph-based retrieval, using a curated corpus of cerebral palsy literature and two causal discovery benchmarks involving metabolic power and gait kinematics. Results show that retrieval improves performance on the metabolic power task but does not outperform retrieval-free reasoning on the gait kinematics task, indicating improved causal discovery in some settings, but inconsistent benefits across tasks, and that additional context does not necessarily improve performance. These findings highlight both the value and limitations of scientific literature as a source of knowledge for LLM-based causal discovery in cerebral palsy.",
+    "summary": "理解神经肌肉损伤如何影响步态与功能结局是脑瘫研究的关键目标；识别这些因果关系需谨慎解读临床数据、领域知识与建模假设。LLM 可提供背景知识，但回答可能缺少可靠因果判断所需的专门信息与支持证据，从科学文献检索可补充领域知识与证据。论文在精选脑瘫文献语料上，比较无检索 LLM、基于文本的检索与基于图的检索，用两个涉及代谢功率与步态运动学的因果发现基准。结果显示检索改善了代谢功率任务的表现，但在步态运动学任务上并不优于无检索推理：说明检索在某些设置下改善因果发现，但收益跨任务不一致，额外上下文不必然提升性能。作者强调科学文献作为 LLM 因果发现知识来源的价值与局限。",
+    "date": "2026-11-27",
+    "published": "2026-11-27",
+    "updated": "2026-11-27",
     "authors": [
-      "Zhangming Niu",
-      "Li Fu",
-      "Xianglu Xiao",
-      "Wenfan Wu",
-      "Shenglong Deng",
-      "Ruixue Ai",
-      "Xiaofeng Wang",
-      "Xinyue Zhang",
-      "Jieen Deng",
-      "Nan Yang",
-      "Yingying Fang",
-      "Lingkang Kong",
-      "Yehani Wedatilake",
-      "Geir Selbaek",
-      "Leiv Otto Watne",
-      "David C. Rubinsztein",
-      "Evandro Fei Fang",
-      "Guang Yang"
+      "Amana Batool",
+      "Zhangchi Qiu",
+      "Christopher P. Carty",
+      "Michael Schwartz",
+      "Alan Wee-Chung Liew"
     ],
     "categories": [
       "cs.CL"
     ],
-    "url": "https://arxiv.org/abs/2612.05509",
+    "url": "https://arxiv.org/abs/2611.37284",
     "score": 6,
     "hits": [
-      "knowledge graph",
-      "rag"
+      "graph-based retrieval"
     ],
-    "category": "Graph memory / multi-hop retrieval",
+    "category": "因果发现评测",
     "priority": "P2",
     "keywords": [
-      "knowledge graph",
-      "rag"
+      "graph-based retrieval"
     ],
-    "quick_summary": "Large language models (LLMs) show promise for biomedical discovery but can generate plausible yet factually incorrect outputs, limiting their use in evidence-intensive biomedical research.",
-    "excerpt": true,
-    "reason": "Large language models (LLMs) show promise for biomedical discovery but can generate plausible yet factually incorrect outputs, limiting their use in evidence-intensive biomedical research. Here, we develop PharmkGPT, a knowledge graph (KG)-enhanced retrieval-augmented generation (RAG) framework for complex disease research. […] A candidate-gene case study illustrated literature-supported evidence synthesis from proteomics-derived gene lists. These results support PharmkGPT as an evidence-grounded framework for biomedical literature exploration and question answering."
-  },
-  {
-    "id": "2612.06456",
-    "title": "Evidential Graph Reasoning for LLM Factuality: A Belief-Function Fusion of Retrieved Triples",
-    "abstract": "In claim verification, retrieval-augmented generation (RAG) reduces hallucination by supplying external context, but the retrieved evidence is combined inside the model's generation, so each fact's influence on the verdict is not represented, and a verdict is returned even when the evidence is weak or conflicting. We study whether structuring that evidence as a knowledge graph (KG) of atomic facts and explicitly modeling each fact's contribution can improve the factual consistency of large language models (LLMs). We propose Evidential Graph Reasoning, a Dempster-Shafer reasoner over knowledge-graph triples that (i) attributes graded support and refutation to each fact, (ii) fuses them through compositional soft-logic operators, and (iii) abstains and defers when the fused mass supports no verdict. The aggregation is an explicit computation, so each fact's contribution to the outcome is inspectable rather than inferred. Across AVeriTeC and PubHealth, with three language models, we find a retrieval-binding boundary: symbolic fusion improves accuracy over a strong no-retrieval baseline only when retrieved triples carry directional signal. High neutral-triple rates and, retrospectively, wrong-signed evidence explain when this advantage disappears.",
-    "summary": "In claim verification, retrieval-augmented generation (RAG) reduces hallucination by supplying external context, but the retrieved evidence is combined inside the model's generation, so each fact's influence on the verdict is not represented, and a verdict is returned even when the evidence is weak or conflicting. We study whether structuring that evidence as a knowledge graph (KG) of atomic facts and explicitly modeling each fact's contribution can improve the factual consistency of large language models (LLMs). […] Across AVeriTeC and PubHealth, with three language models, we find a retrieval-binding boundary: symbolic fusion improves accuracy over a strong no-retrieval baseline only when retrieved triples carry directional signal. High neutral-triple rates and, retrospectively, wrong-signed evidence explain when this advantage disappears.",
-    "date": "2026-12-03",
-    "published": "2026-12-03",
-    "updated": "2026-12-07",
-    "authors": [
-      "Afshin Sadeghi",
-      "Sebastian Schmidt",
-      "Sujan Sai Gannamaneni",
-      "Michael Mock"
-    ],
-    "categories": [
-      "cs.CL",
-      "cs.AI",
-      "cs.IR"
-    ],
-    "url": "https://arxiv.org/abs/2612.06456",
-    "score": 6,
-    "hits": [
-      "knowledge graph",
-      "rag"
-    ],
-    "category": "GraphRAG / RAG",
-    "priority": "P2",
-    "keywords": [
-      "knowledge graph",
-      "rag"
-    ],
-    "quick_summary": "In claim verification, retrieval-augmented generation (RAG) reduces hallucination by supplying external context, but the retrieved evidence is combined inside the model's generation, so each fact's influence on the verdict is not represented, and a verdict is returned even when the evidence is weak or conflicting.",
-    "excerpt": true,
-    "reason": "In claim verification, retrieval-augmented generation (RAG) reduces hallucination by supplying external context, but the retrieved evidence is combined inside the model's generation, so each fact's influence on the verdict is not represented, and a verdict is returned even when the evidence is weak or conflicting. We study whether structuring that evidence as a knowledge graph (KG) of atomic facts and explicitly modeling each fact's contribution can improve the factual consistency of large language models (LLMs). […] Across AVeriTeC and PubHealth, with three language models, we find a retrieval-binding boundary: symbolic fusion improves accuracy over a strong no-retrieval baseline only when retrieved triples carry directional signal. High neutral-triple rates and, retrospectively, wrong-signed evidence explain when this advantage disappears."
+    "quick_summary": "用脑瘫文献语料与代谢功率、步态运动学两个因果发现基准比较无检索 LLM、文本检索与图检索：检索只在代谢功率任务上改善，步态任务反而不如无检索。",
+    "reason": "理解神经肌肉损伤如何影响步态与功能结局是脑瘫研究的关键目标；识别这些因果关系需谨慎解读临床数据、领域知识与建模假设。LLM 可提供背景知识，但回答可能缺少可靠因果判断所需的专门信息与支持证据，从科学文献检索可补充领域知识与证据。论文在精选脑瘫文献语料上，比较无检索 LLM、基于文本的检索与基于图的检索，用两个涉及代谢功率与步态运动学的因果发现基准。结果显示检索改善了代谢功率任务的表现，但在步态运动学任务上并不优于无检索推理：说明检索在某些设置下改善因果发现，但收益跨任务不一致，额外上下文不必然提升性能。作者强调科学文献作为 LLM 因果发现知识来源的价值与局限。",
+    "short": "RAG for Causal Discovery in Cerebral Palsy",
+    "problem": "LLM 对脑瘫这类专门领域的因果判断可能缺少专业知识与证据；需要检验从科学文献检索（文本或图）是否改善因果发现，及跨任务是否一致。",
+    "method": "在精选脑瘫文献语料上比较 retrieval-free LLM、文本检索与图检索；用代谢功率与步态运动学两个因果发现基准评测。",
+    "contribution": "给出检索增强与图检索用于脑瘫因果发现的实证比较，并指出收益依赖任务、额外上下文不必然有益。",
+    "evidence": "检索改善代谢功率任务，但在步态运动学任务上不优于无检索；摘要未列具体数值。",
+    "limitations": "单一疾病文献语料与两个因果发现基准；标签、专家评估和检索方法设计可能影响结论，需要更广任务验证。",
+    "reading_order": "先看两个因果发现基准与三种检索设置，再看代谢功率与步态运动学的分化结果；最后思考何时检索有害。"
   },
   {
     "id": "2404.16130",
