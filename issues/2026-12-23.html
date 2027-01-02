@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-12-23 速递 · GraphRAG 研究速递</title>
+<meta name="description" content="跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/graphrag.css"></head>
+<body><header class="masthead">
+<div class="masthead-kicker">A research digest for Graph-Based Retrieval-Augmented Generation</div>
+<div class="masthead-row"><a class="brand" href="../index.html">GraphRAG 研究速递</a>
+<div class="masthead-meta"><span>第 2026-12-23 期</span><span>每日更新 · 北京时间 09:00 启动检索</span></div></div>
+</header><nav class="site-nav" aria-label="主导航"><a class="nav-link" href="../index.html">头版</a><a class="nav-link active" aria-current="page" href="../issues/2026-12-23.html">本期速递</a><a class="nav-link" href="../pages/catalog.html">论文目录</a><a class="nav-link" href="../pages/dblp.html">DBLP 论文库</a><a class="nav-link" href="../pages/timeline.html">时间线</a><span class="nav-streak">◆ 连续追踪 <b data-streak>0</b> 天</span></nav>
+<main><section class="page-header"><div class="kicker">2026-12-23 · GraphRAG research brief</div>
+<h1>本期速递</h1><p>本期选编 12 篇。论文日期为 arXiv 首次提交日期。</p></section>
+<section class="section-block"><div class="issue-columns"><section class="quick-summary"><h2>快速摘要</h2><ul>
+<li><b>主文选读</b><span>把超图当成可学习的检索空间，用查询、实体、超边语义和拓扑共同决定哪些节点参与传播。</span></li>
+<li><b>建议精读顺序</b><ol><li><a href="../papers/2612.34002.html">HyperGNN-RAG</a></li><li><a href="../papers/2612.23703.html">GraphWrite-RL</a></li><li><a href="../papers/2612.15038.html">ROPE</a></li></ol></li>
+<li><b>本期收录 12 篇</b><span>DBLP 选读 2 篇，arXiv 补充 7 篇，基础论文 3 篇。</span></li>
+<li><b>主要方向</b><span>超图检索 2 篇、图写入控制 1 篇、关系驱动检索 1 篇</span></li></ul></section><section class="deadline-panel"><h2>顶会截止时间</h2>
+<p class="deadline-note">按会议公布的时区计日。点击会议名称核对投稿要求。</p><a class="deadline-item" href="https://2027.ijcai.org/" target="_blank" rel="noreferrer" data-deadline="2027-01-11" data-timezone="AoE"><span><b>IJCAI 2027</b><small>CCF B · AI · Full paper AoE</small></span><strong>2027-01-11</strong><em data-countdown></em></a><a class="deadline-item" href="https://2027.aclweb.org/" target="_blank" rel="noreferrer" data-deadline="" data-timezone=""><span><b>ACL 2027</b><small>CCF A · NLP · 日期待官方公布 </small></span><strong>日期待公布</strong><em data-countdown></em></a><a class="deadline-item" href="https://sigir.org/" target="_blank" rel="noreferrer" data-deadline="" data-timezone=""><span><b>SIGIR 2027</b><small>CCF A · IR · 日期待官方公布 </small></span><strong>日期待公布</strong><em data-countdown></em></a><a class="deadline-item" href="https://aaai.org/conference/aaai/aaai-27/" target="_blank" rel="noreferrer" data-deadline="2026-07-28" data-timezone="UTC-12"><span><b>AAAI 2027</b><small>CCF A · AI · Full paper UTC-12</small></span><strong>2026-07-28</strong><em data-countdown></em></a></section></div>
+<div class="section-heading"><h2>论文列表</h2></div><div class="paper-list"><article class="paper-card" data-pid="2612.34002" data-catalog-card data-category="超图检索" data-priority="P0" data-keywords="hypergnn-rag: learning hypergraph retrieval via higher-order message passing 超图 rag 常把超图当成静态结构，无关节点也会随证据一起传播。hypergnn-rag 把实体和文档放进统一超图空间，以 hypergnn 作为检索器，把查询、实体、超边语义和超图拓扑一起纳入多视角高阶消息传递，学习区分相关证据与检索噪声。作者在多个多跳问答基准上报告检索与问答均优于所比较的最优基线。  超图检索 aaai 2027 已录用 ruoxiao sun xiaobao wang zhiliang xia bingdao feng dongxiao he longbiao wang graphrag graph-based retrieval multi-hop retrieval rag">
+<div class="paper-card-index">01</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P0">P0 · 核心</span><span class="venue-note">AAAI 2027 已录用</span><span>超图检索</span>
+<time>arXiv · 2026-12-21</time></div>
+<h3><a href="../papers/2612.34002.html">HyperGNN-RAG: Learning Hypergraph Retrieval via Higher-Order Message Passing</a></h3>
+<p class="quick"><b>快速摘要</b> 超图 RAG 常把超图当成静态结构，无关节点也会随证据一起传播。HyperGNN-RAG 把实体和文档放进统一超图空间，以 HyperGNN 作为检索器，把查询、实体、超边语义和超图拓扑一起纳入多视角高阶消息传递，学习区分相关证据与检索噪声。作者在多个多跳问答基准上报告检索与问答均优于所比较的最优基线。</p><p class="card-tech"><b>阅读提示</b> 先看超图怎么定义和构建，再看多视角消息传递如何为实体与超边打分，最后对照检索指标、问答指标和消融。</p>
+<div class="paper-actions"><a href="../papers/2612.34002.html">读论文卡</a><a href="https://arxiv.org/abs/2612.34002">arXiv 原文</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2612.34002" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2612.34002">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2612.34002">略过</button></div></div></article>
+<article class="paper-card" data-pid="2612.23703" data-catalog-card data-category="图写入控制" data-priority="P0" data-keywords="graphwrite-rl: writable graph control with source-admissible reinforcement learning graphwrite-rl 不再把图当作固定索引：每道题从空图开始，策略边读段落边选择加入哪些候选关系，新写入的边可以引导下一跳检索。为避免模型靠引用自己写的图拿分，evidence ledger 把答案证据限制在答题前读过的原始段落，奖励同时要求答案 token 重叠与引用段落通过支持性检查。在 2wikimultihopqa、hotpotqa 和 musique 上，7b 策略平均达到 45.33 em、54.13 f1，优于所比较的 graphrag-r1、search-r1 与 kgeir；单跳 popqa 上 f1 比 search-r1 低 1.58 点。  图写入控制 aaai 2027 已录用 guoliang xu james e. corter graphrag">
+<div class="paper-card-index">02</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P0">P0 · 核心</span><span class="venue-note">AAAI 2027 已录用</span><span>图写入控制</span>
+<time>arXiv · 2026-12-15</time></div>
+<h3><a href="../papers/2612.23703.html">GraphWrite-RL: Writable Graph Control with Source-Admissible Reinforcement Learning</a></h3>
+<p class="quick"><b>快速摘要</b> GraphWrite-RL 不再把图当作固定索引：每道题从空图开始，策略边读段落边选择加入哪些候选关系，新写入的边可以引导下一跳检索。为避免模型靠引用自己写的图拿分，Evidence Ledger 把答案证据限制在答题前读过的原始段落，奖励同时要求答案 token 重叠与引用段落通过支持性检查。在 2WikiMultiHopQA、HotpotQA 和 MuSiQue 上，7B 策略平均达到 45.33 EM、54.13 F1，优于所比较的 GraphRAG-R1、Search-R1 与 KGEIR；单跳 PopQA 上 F1 比 Search-R1 低 1.58 点。</p><p class="card-tech"><b>阅读提示</b> 先看临时图和 Evidence Ledger 的设计，再看奖励构成；重点对照 F1-only 与 source-admissible 的差异以及写入反馈的消融。</p>
+<div class="paper-actions"><a href="../papers/2612.23703.html">读论文卡</a><a href="https://arxiv.org/abs/2612.23703">arXiv 原文</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2612.23703" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2612.23703">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2612.23703">略过</button></div></div></article>
+<article class="paper-card" data-pid="2612.15038" data-catalog-card data-category="关系驱动检索" data-priority="P1" data-keywords="rope: relational orchestration of parallel evidence for multi-hop rag kg-rag 常用实体—关系图连接跨文档证据，但关系信号往往只出现在个别阶段，排序时又被压成节点或文档分数，导致证据虽相关却不遵循问题的关系结构。rope 把关系作为多跳检索的组织结构：在句级隐式图中保留并锚定语料关系，把问题编译成依赖感知的关系查询，并行检索候选句子，再用受控装配拼成紧凑证据组。作者在 hotpotqa、2wikimultihopqa 和 musique 上报告，在相同编码器与回答模型下平均准确率高 4.7%。  关系驱动检索 aaai 2027 已录用 hangqi ren zhaobo zhang guowei li yulong han yunlong hou hao ya donggang cao multi-hop retrieval rag">
+<div class="paper-card-index">03</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P1">P1 · 重点</span><span class="venue-note">AAAI 2027 已录用</span><span>关系驱动检索</span>
+<time>arXiv · 2026-12-09</time></div>
+<h3><a href="../papers/2612.15038.html">ROPE: Relational Orchestration of Parallel Evidence for Multi-Hop RAG</a></h3>
+<p class="quick"><b>快速摘要</b> KG-RAG 常用实体—关系图连接跨文档证据，但关系信号往往只出现在个别阶段，排序时又被压成节点或文档分数，导致证据虽相关却不遵循问题的关系结构。ROPE 把关系作为多跳检索的组织结构：在句级隐式图中保留并锚定语料关系，把问题编译成依赖感知的关系查询，并行检索候选句子，再用受控装配拼成紧凑证据组。作者在 HotpotQA、2WikiMultihopQA 和 MuSiQue 上报告，在相同编码器与回答模型下平均准确率高 4.7%。</p><p class="card-tech"><b>阅读提示</b> 先看句级隐式图如何保存关系，再看关系查询分解与并行检索，最后核对证据密度、完整链覆盖和成本。</p>
+<div class="paper-actions"><a href="../papers/2612.15038.html">读论文卡</a><a href="https://arxiv.org/abs/2612.15038">arXiv 原文</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2612.15038" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2612.15038">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2612.15038">略过</button></div></div></article>
+<article class="paper-card" data-pid="2612.14246" data-catalog-card data-category="图检索安全" data-priority="P1" data-keywords="badcarrier: exploiting graphrag retrieval interfaces for prompt injection graphrag 会把图上获得检索相关性的对象再投影成文本送入 llm，但这两个环节并不相同。badcarrier 把 graphrag 检索形式化为查询—图映射、图传播、图到文本投影三个环节，发现结构性提示投递漏洞：文档中的查询对齐路由块可以先取得图入口并传播相关性，投影再把同一文档的提示块送到生成器。作为黑盒文档注入攻击，它在 microsoft graphrag、hipporag 2 和 proprag 上，用 hotpotqa 与 2wikimultihopqa，让 gpt-4o-mini 在 52.1–92.9% 的回答中输出一个无害标记，比最强基线高 3.8–45.8 个百分点。  图检索安全 aaai 2027 已录用 xinlong xu leiming yan graphrag rag">
+<div class="paper-card-index">04</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P1">P1 · 重点</span><span class="venue-note">AAAI 2027 已录用</span><span>图检索安全</span>
+<time>arXiv · 2026-12-09</time></div>
+<h3><a href="../papers/2612.14246.html">BadCarrier: Exploiting GraphRAG Retrieval Interfaces for Prompt Injection</a></h3>
+<p class="quick"><b>快速摘要</b> GraphRAG 会把图上获得检索相关性的对象再投影成文本送入 LLM，但这两个环节并不相同。BadCarrier 把 GraphRAG 检索形式化为查询—图映射、图传播、图到文本投影三个环节，发现结构性提示投递漏洞：文档中的查询对齐路由块可以先取得图入口并传播相关性，投影再把同一文档的提示块送到生成器。作为黑盒文档注入攻击，它在 Microsoft GraphRAG、HippoRAG 2 和 PropRAG 上，用 HotpotQA 与 2WikiMultiHopQA，让 GPT-4o-mini 在 52.1–92.9% 的回答中输出一个无害标记，比最强基线高 3.8–45.8 个百分点。</p><p class="card-tech"><b>阅读提示</b> 先看三段检索的形式化和漏洞定义，再看文档如何同时扮演两个角色，最后对照基线、消融与防御边界。</p>
+<div class="paper-actions"><a href="../papers/2612.14246.html">读论文卡</a><a href="https://arxiv.org/abs/2612.14246">arXiv 原文</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2612.14246" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2612.14246">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2612.14246">略过</button></div></div></article>
+<article class="paper-card" data-pid="2605.28004" data-catalog-card data-category="跨块图补全" data-priority="P1" data-keywords="beyond chunk-local extraction: cross-chunk graph augmentation for graphrag graphrag 的实体和关系通常在单个 chunk 内抽取，证据横跨多个 chunk 的跨块关系因此系统性缺席。把所有块组合都交给 llm 穷举并不现实。crossaug 是一个离线图增强步骤：用自监督的图损坏构造训练对，训练拓扑感知 gnn 给子图打分以发现缺失连接，只对高分区域调用 llm 做有证据依据的补全。作者在三个基于 llm 的 graphrag 框架、四个多跳与长文档 qa 基准上报告一致提升。 corr 跨块图补全 iclr 2027 在审 jiaming zhang yibo zhao jing yu jianxiang yu xiang li graphrag graph-based retrieval">
+<div class="paper-card-index">05</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P1">P1 · 重点</span><span class="venue-note">ICLR 2027 在审</span><span>跨块图补全</span>
+<time>arXiv · 2026-05-27</time></div>
+<h3><a href="../papers/2605.28004.html">Beyond Chunk-Local Extraction: Cross-Chunk Graph Augmentation for GraphRAG</a></h3>
+<p class="quick"><b>快速摘要</b> GraphRAG 的实体和关系通常在单个 chunk 内抽取，证据横跨多个 chunk 的跨块关系因此系统性缺席。把所有块组合都交给 LLM 穷举并不现实。CrossAug 是一个离线图增强步骤：用自监督的图损坏构造训练对，训练拓扑感知 GNN 给子图打分以发现缺失连接，只对高分区域调用 LLM 做有证据依据的补全。作者在三个基于 LLM 的 GraphRAG 框架、四个多跳与长文档 QA 基准上报告一致提升。</p><p class="card-tech"><b>阅读提示</b> 先看跨块关系缺失的例子与自监督训练对，再看 GNN 打分和 LLM 补全，最后检查四类基准上的结果。</p>
+<div class="paper-actions"><a href="../papers/2605.28004.html">读论文卡</a><a href="https://arxiv.org/abs/2605.28004">arXiv 原文</a><a href="https://dblp.org/rec/journals/corr/abs-2605-28004">DBLP · CoRR 2026</a> <a href="https://doi.org/10.48550/ARXIV.2605.28004">DOI ↗</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2605.28004" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2605.28004">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2605.28004">略过</button></div></div></article>
+<article class="paper-card" data-pid="2612.30020" data-catalog-card data-category="证据链选集" data-priority="P1" data-keywords="knit: recovering the passage that top-k truncation cuts rag 把每条 passage 单独与问题打分的 top-k 送给 llm，但补全证据链的段落可能只通过问题未提及的桥接实体与其他段落相连，分数低而被截掉。knit 是免训练层：保留原相关性分数，利用一次性构建的语料图中共享实体的链接，以一个图阶段选出能共同覆盖问题的 2k 段，再让 llm 一次调用从中保留 k 段。作者把在 musique 上确定的单一配置用到 5 个检索管线 × 5 个语料上，全部 25 个组合都提高了 top-5 完整证据链比例（23 个显著）；三个 wikipedia 语料上平均提升 10.6–13.7 个点。  证据链选集 iclr 2027 在审 zongye lyu yu liu lizhen qu rag">
+<div class="paper-card-index">06</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P1">P1 · 重点</span><span class="venue-note">ICLR 2027 在审</span><span>证据链选集</span>
+<time>arXiv · 2026-12-18</time></div>
+<h3><a href="../papers/2612.30020.html">KNIT: Recovering the Passage That Top-k Truncation Cuts</a></h3>
+<p class="quick"><b>快速摘要</b> RAG 把每条 passage 单独与问题打分的 top-k 送给 LLM，但补全证据链的段落可能只通过问题未提及的桥接实体与其他段落相连，分数低而被截掉。KNIT 是免训练层：保留原相关性分数，利用一次性构建的语料图中共享实体的链接，以一个图阶段选出能共同覆盖问题的 2k 段，再让 LLM 一次调用从中保留 k 段。作者把在 MuSiQue 上确定的单一配置用到 5 个检索管线 × 5 个语料上，全部 25 个组合都提高了 top-5 完整证据链比例（23 个显著）；三个 Wikipedia 语料上平均提升 10.6–13.7 个点。</p><p class="card-tech"><b>阅读提示</b> 先看为什么“问题看不见的桥接段落”会被截断，再看集合选择与实体图链接；重点看 MuSiQue 之外的迁移，以及增益来自实体链接而非多样性的消融。</p>
+<div class="paper-actions"><a href="../papers/2612.30020.html">读论文卡</a><a href="https://arxiv.org/abs/2612.30020">arXiv 原文</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2612.30020" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2612.30020">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2612.30020">略过</button></div></div></article>
+<article class="paper-card" data-pid="2610.36650" data-catalog-card data-category="图构建方法" data-priority="P2" data-keywords="taco-graph: automated construction of text-atributed graphs 图式文本表示已很常见，但怎么选实体作节点、关系作边、节点带什么文本，常靠专家经验或试错。taco-graph 面向多属性表格数据构造的 text-attributed graph：枚举合法的 tag 表示，在小规模代表子集上快速打分，再用这些分数训练可解释决策树来预测构图质量。作者在五个引用网络、商品评论和书目关系数据集上报告，预测节点分类构图质量的 spearman ρ 均值高于 0.9，预测 graphrag 检索构图质量高于 0.8；完整流水线已开源。  图构建方法 iclr 2027 在审 amiri hayes kristina wicke graphrag">
+<div class="paper-card-index">07</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P2">P2 · 相关</span><span class="venue-note">ICLR 2027 在审</span><span>图构建方法</span>
+<time>arXiv · 2026-10-27</time></div>
+<h3><a href="../papers/2610.36650.html">TACO-Graph: Automated Construction of Text-Atributed Graphs</a></h3>
+<p class="quick"><b>快速摘要</b> 图式文本表示已很常见，但怎么选实体作节点、关系作边、节点带什么文本，常靠专家经验或试错。TACO-Graph 面向多属性表格数据构造的 text-attributed graph：枚举合法的 TAG 表示，在小规模代表子集上快速打分，再用这些分数训练可解释决策树来预测构图质量。作者在五个引用网络、商品评论和书目关系数据集上报告，预测节点分类构图质量的 Spearman ρ 均值高于 0.9，预测 GraphRAG 检索构图质量高于 0.8；完整流水线已开源。</p><p class="card-tech"><b>阅读提示</b> 先看节点、边和文本三轴的枚举方式，再看代理评估与决策树；最后核对它是否真能预测 GraphRAG 检索质量，以及代理分数的可靠性。</p>
+<div class="paper-actions"><a href="../papers/2610.36650.html">读论文卡</a><a href="https://arxiv.org/abs/2610.36650">arXiv 原文</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2610.36650" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2610.36650">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2610.36650">略过</button></div></div></article>
+<article class="paper-card" data-pid="2609.36700" data-catalog-card data-category="多轮检索评测" data-priority="P1" data-keywords="lost in conversation or lost in translation? diagnosing multi-turn degradation in rag rag 与 graphrag 几乎只在单轮、问题完整的情况下评估，但用户往往通过多轮追问逐步提出多跳问题。论文把多跳 qa 基准中的问题转成信息不完整的对话，用 10 个 llm 助手 × 8 个检索系统、共 150 万次模拟对话作大规模评测。作者报告多轮交互带来最高 21% 的相对性能下降，并使不可靠性上升 47%；退化分为两类：对话改写扭曲检索查询（lost in translation），或检索成功但模型无法综合跨轮证据（lost in conversation）。  多轮检索评测 iclr 2027 在审 pranav handa ariful azad graphrag rag">
+<div class="paper-card-index">08</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P1">P1 · 重点</span><span class="venue-note">ICLR 2027 在审</span><span>多轮检索评测</span>
+<time>arXiv · 2026-09-29</time></div>
+<h3><a href="../papers/2609.36700.html">Lost in Conversation or Lost in Translation? Diagnosing Multi-Turn Degradation in RAG</a></h3>
+<p class="quick"><b>快速摘要</b> RAG 与 GraphRAG 几乎只在单轮、问题完整的情况下评估，但用户往往通过多轮追问逐步提出多跳问题。论文把多跳 QA 基准中的问题转成信息不完整的对话，用 10 个 LLM 助手 × 8 个检索系统、共 150 万次模拟对话作大规模评测。作者报告多轮交互带来最高 21% 的相对性能下降，并使不可靠性上升 47%；退化分为两类：对话改写扭曲检索查询（lost in translation），或检索成功但模型无法综合跨轮证据（lost in conversation）。</p><p class="card-tech"><b>阅读提示</b> 先看对话如何从完整问题生成，再看两类失效的定义，最后对照不同检索系统在多轮设置下的退化。</p>
+<div class="paper-actions"><a href="../papers/2609.36700.html">读论文卡</a><a href="https://arxiv.org/abs/2609.36700">arXiv 原文</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2609.36700" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2609.36700">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2609.36700">略过</button></div></div></article>
+<article class="paper-card" data-pid="2604.17458" data-catalog-card data-category="超图检索" data-priority="P1" data-keywords="ehrag: bridging semantic gaps in lightweight graphrag via hybrid hypergraph construction and retrieval 轻量 graphrag 常用 ner 只按结构共现建图，无法捕捉不相交实体之间的潜在语义联系。ehrag 构建同时包含结构与语义关系的超图：结构超边来自句子级共现，语义超边来自对实体文本嵌入的聚类。检索时做结构—语义混合扩散，结合主题感知打分与个性化 pagerank 精炼，取 top-k 相关文档。作者在四个数据集上报告优于所比较的最优基线，索引保持线性复杂度且构图零 token 消耗。 acl (findings) 超图检索 yifan song xingjian tao zhicheng yang yihong luo jing tang graphrag graph-based retrieval rag">
+<div class="paper-card-index">09</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P1">P1 · 重点</span><span>超图检索</span>
+<time>arXiv · 2026-04-19</time></div>
+<h3><a href="../papers/2604.17458.html">EHRAG: Bridging Semantic Gaps in Lightweight GraphRAG via Hybrid Hypergraph Construction and Retrieval</a></h3>
+<p class="quick"><b>快速摘要</b> 轻量 GraphRAG 常用 NER 只按结构共现建图，无法捕捉不相交实体之间的潜在语义联系。EHRAG 构建同时包含结构与语义关系的超图：结构超边来自句子级共现，语义超边来自对实体文本嵌入的聚类。检索时做结构—语义混合扩散，结合主题感知打分与个性化 PageRank 精炼，取 top-k 相关文档。作者在四个数据集上报告优于所比较的最优基线，索引保持线性复杂度且构图零 token 消耗。</p><p class="card-tech"><b>阅读提示</b> 先看两类超边如何构造，再看混合扩散与 PPR 精炼；最后核对与强基线的对比、复杂度声明和消融。</p>
+<div class="paper-actions"><a href="../papers/2604.17458.html">读论文卡</a><a href="https://arxiv.org/abs/2604.17458">arXiv 原文</a><a href="https://dblp.org/rec/conf/acl/SongTYLT26">DBLP · ACL (Findings) 2026</a> <a href="https://doi.org/10.18653/V1/2026.FINDINGS-ACL.1233">DOI ↗</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2604.17458" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2604.17458">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2604.17458">略过</button></div></div></article>
+<article class="paper-card" data-pid="2404.16130" data-catalog-card data-category="全局摘要" data-priority="P0" data-keywords="from local to global: a graph rag approach to query-focused summarization 问一批文档共同讨论了什么，少数相似段落很难覆盖分散的主题。作者先抽取实体关系图，预生成社区摘要，再让各社区分别回答问题，最后汇总成完整回答。在百万 token 量级的语料上，作者发现全局问题的答案覆盖度与多样性均有改善。  全局摘要 graph rag graphrag rag">
+<div class="paper-card-index">10</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P0">P0 · 核心</span><span class="seed-mark">基础论文</span><span>全局摘要</span>
+<time>arXiv · 2024-04-24</time></div>
+<h3><a href="../papers/2404.16130.html">From Local to Global: A Graph RAG Approach to Query-Focused Summarization</a></h3>
+<p class="quick"><b>快速摘要</b> 问一批文档共同讨论了什么，少数相似段落很难覆盖分散的主题。作者先抽取实体关系图，预生成社区摘要，再让各社区分别回答问题，最后汇总成完整回答。在百万 token 量级的语料上，作者发现全局问题的答案覆盖度与多样性均有改善。</p><p class="card-tech"><b>阅读提示</b> 从全局问题的示例入手，跟随一个社区的局部回答，看它如何进入最终摘要。</p>
+<div class="paper-actions"><a href="../papers/2404.16130.html">读论文卡</a><a href="https://arxiv.org/abs/2404.16130">arXiv 原文</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2404.16130" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2404.16130">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2404.16130">略过</button></div></div></article>
+<article class="paper-card" data-pid="2405.14831" data-catalog-card data-category="多跳证据检索" data-priority="P0" data-keywords="hipporag: neurobiologically inspired long-term memory for large language models 面对需要多段证据的问题，逐轮调用语言模型检索会增加时延与成本。hipporag 结合语言模型、知识图谱和个性化 pagerank，用查询实体引导图上的关联传播。作者报告单步检索在多跳问答中可达到或超过 ircot 的表现，速度提高到原来的 6 至 13 倍。  多跳证据检索 long-term memory">
+<div class="paper-card-index">11</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P0">P0 · 核心</span><span class="seed-mark">基础论文</span><span>多跳证据检索</span>
+<time>arXiv · 2024-05-23</time></div>
+<h3><a href="../papers/2405.14831.html">HippoRAG: Neurobiologically Inspired Long-Term Memory for Large Language Models</a></h3>
+<p class="quick"><b>快速摘要</b> 面对需要多段证据的问题，逐轮调用语言模型检索会增加时延与成本。HippoRAG 结合语言模型、知识图谱和个性化 PageRank，用查询实体引导图上的关联传播。作者报告单步检索在多跳问答中可达到或超过 IRCoT 的表现，速度提高到原来的 6 至 13 倍。</p><p class="card-tech"><b>阅读提示</b> 先看查询实体怎样转化为传播起点，再对照单步与迭代检索的成本。</p>
+<div class="paper-actions"><a href="../papers/2405.14831.html">读论文卡</a><a href="https://arxiv.org/abs/2405.14831">arXiv 原文</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2405.14831" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2405.14831">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2405.14831">略过</button></div></div></article>
+<article class="paper-card" data-pid="2410.05779" data-catalog-card data-category="图索引与效率" data-priority="P0" data-keywords="lightrag: simple and fast retrieval-augmented generation 平铺的文本块很容易把实体细节与跨文档的关系拆散。lightrag 把向量表示和图结构结合起来，分别检索低层实体与高层关系，并支持增量纳入新文档。作者报告该设计改善了检索准确性和效率，提供了开源实现。  图索引与效率 graphrag">
+<div class="paper-card-index">12</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P0">P0 · 核心</span><span class="seed-mark">基础论文</span><span>图索引与效率</span>
+<time>arXiv · 2024-10-08</time></div>
+<h3><a href="../papers/2410.05779.html">LightRAG: Simple and Fast Retrieval-Augmented Generation</a></h3>
+<p class="quick"><b>快速摘要</b> 平铺的文本块很容易把实体细节与跨文档的关系拆散。LightRAG 把向量表示和图结构结合起来，分别检索低层实体与高层关系，并支持增量纳入新文档。作者报告该设计改善了检索准确性和效率，提供了开源实现。</p><p class="card-tech"><b>阅读提示</b> 选一个实体问题和一个主题问题，比较两路检索各自提供的证据。</p>
+<div class="paper-actions"><a href="../papers/2410.05779.html">读论文卡</a><a href="https://arxiv.org/abs/2410.05779">arXiv 原文</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2410.05779" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2410.05779">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2410.05779">略过</button></div></div></article></div></section></main><footer class="footer"><div>跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。</div><div>阅读进度保存在当前浏览器</div></footer>
+<script src="../assets/graphrag.js"></script></body></html>

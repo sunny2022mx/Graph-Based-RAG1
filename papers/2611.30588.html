@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SuSi-RAG: A Hybrid Graph RAG for Equipment Maintenance · GraphRAG 研究速递</title>
+<meta name="description" content="跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/graphrag.css"></head>
+<body><header class="masthead">
+<div class="masthead-kicker">A research digest for Graph-Based Retrieval-Augmented Generation</div>
+<div class="masthead-row"><a class="brand" href="../index.html">GraphRAG 研究速递</a>
+<div class="masthead-meta"><span>第 2026-12-30 期</span><span>每日更新 · 北京时间 09:00 启动检索</span></div></div>
+</header><nav class="site-nav" aria-label="主导航"><a class="nav-link" href="../index.html">头版</a><a class="nav-link" href="../issues/2026-12-30.html">本期速递</a><a class="nav-link" href="../pages/catalog.html">论文目录</a><a class="nav-link" href="../pages/dblp.html">DBLP 论文库</a><a class="nav-link" href="../pages/timeline.html">时间线</a><span class="nav-streak">◆ 连续追踪 <b data-streak>0</b> 天</span></nav>
+<main><article class="detail-wrap" data-pid="2611.30588"><div class="detail">
+<div class="kicker">工业设备维护 · P1 · arXiv 2026-11-23</div>
+<h1>SuSi-RAG: A Hybrid Graph RAG for Equipment Maintenance</h1><p class="meta">Hansi Zhang, Wilma Johanna Schmidt, Wanlin Yang, Xiaozhi Shen, Adrian Paschke, Evgeny Kharlamov</p>
+<div class="paper-actions"><a href="https://arxiv.org/abs/2611.30588">arXiv 原文</a></div>
+<h2>快速摘要</h2><p>制造业设备维护依赖专家知识，而这些文档常来自异构格式与来源。RAG 有助弥合分散知识，但传统向量 RAG 在维护查询常见的复杂因果链和跨域综合上表现弱。论文提出 SuSi-RAG，一个用子图相似度匹配用户查询与每条维护记录的混合 Graph RAG 方案。这是已投入使用的系统：SuSi-RAG 在活跃的 Bosch 产线上运行超过八个月，处理 10,664 次问答交互，展示出 96.25% 的回答准确率上界（已确认错误率 3.75%）。在一个概念验证中，相对向量基线，SuSi-RAG 把 top-1 检索准确率从 61.5% 提升到 96.2%，专家评分答案质量从 44.9% 提升到 84.1%；论文还介绍用于更新 SuSi-RAG 的集成运维反馈回路。</p><h2>核心问题</h2><p>制造业设备维护文档异构分散，而传统向量 RAG 对维护查询常含的复杂因果链和跨域综合能力弱。</p><h2>方法怎么做</h2><p>SuSi-RAG 用子图相似度把用户查询与每条维护记录匹配，形成混合 Graph RAG，并加入集成运维反馈回路来更新系统。</p><h2>主要贡献</h2><p>给出在真实 Bosch 产线长期运行的混合 Graph RAG 系统，展示实际问答与检索准确率的大幅提升。</p><h2>证据和实验</h2><p>Bosch 产线运行 8 个多月、处理 10,664 次问答，回答准确率上界 96.25%（确认错误率 3.75%）；POC 中 top-1 检索 61.5%→96.2%、专家评分答案质量 44.9%→84.1%。</p><h2>边界与风险</h2><p>单一制造商与领域、作者报告的准确率上界；在实际部署中的维护成本、知识更新质量及对其他工厂的迁移需核对。</p><h2>建议阅读顺序</h2><p>先看子图相似度如何匹配查询与维护记录，再看运营反馈闭环；最后核对在线指标与 POC 对照。</p><details><summary>查看作者摘要原文</summary><p lang="en">In the manufacturing domain, equipment maintenance tasks depend on expert knowledge. Their documentation is often stored in heterogeneous formats and sources. The enhancement of LLMs with Retrieval-Augmented Generation (RAG) is promising for bridging the scattered knowledge, but traditional vector-based RAG shows weaknesses with two characteristics which are common in real maintenance queries: complex causal chains and cross-domain synthesis. To address this, we propose SuSi-RAG, a hybrid Graph RAG solution, that matches a user query and each maintenance record using subgraph similarity. This work shows an in-use system: SuSi-RAG has run on an active Bosch production line for more than eight months, handling 10,664 question-answer interactions and demonstrates upper bound answer accuracy of 96.25% (confirmed error rate 3.75%). In a proof-of-concept, SuSi-RAG improves top-1 retrieval accuracy from 61.5% to 96.2% and expert-rated answer quality from 44.9% to 84.1% against a vector-based baseline. We present an integrated operational feedback loop to update SuSi-RAG.</p></details><div class="paper-actions"><a href="../issues/2026-12-30.html">返回 2026-12-30 速递</a><a href="../pages/catalog.html">论文目录 →</a></div>
+</div><aside class="detail-side"><button class="readbtn" type="button" data-read-toggle="2611.30588" title="标记已读" aria-label="标记已读">✓</button> 标记已读<dl>
+<dt>一句话导读</dt><dd>用子图相似度匹配查询与维护记录，组成混合 Graph RAG；已在 Bosch 产线运行 8 个多月、处理 10,664 次问答，POC 中 top-1 检索 61.5%→96.2%。</dd>
+<dt>选编日期</dt><dd>2026-12-30</dd><dt>关键词</dt><dd>graph rag, rag</dd></dl>
+<a href="../pages/dblp.html">浏览 DBLP 论文库 →</a></aside></article></main><footer class="footer"><div>跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。</div><div>阅读进度保存在当前浏览器</div></footer>
+<script src="../assets/graphrag.js"></script></body></html>

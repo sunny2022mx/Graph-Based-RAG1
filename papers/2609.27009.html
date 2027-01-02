@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEGO: Synergizing Expert GraphRAG and Expert Chain-of-Thought for Legal Reasoning · GraphRAG 研究速递</title>
+<meta name="description" content="跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/graphrag.css"></head>
+<body><header class="masthead">
+<div class="masthead-kicker">A research digest for Graph-Based Retrieval-Augmented Generation</div>
+<div class="masthead-row"><a class="brand" href="../index.html">GraphRAG 研究速递</a>
+<div class="masthead-meta"><span>第 2026-12-22 期</span><span>每日更新 · 北京时间 09:00 启动检索</span></div></div>
+</header><nav class="site-nav" aria-label="主导航"><a class="nav-link" href="../index.html">头版</a><a class="nav-link" href="../issues/2026-12-22.html">本期速递</a><a class="nav-link" href="../pages/catalog.html">论文目录</a><a class="nav-link" href="../pages/dblp.html">DBLP 论文库</a><a class="nav-link" href="../pages/timeline.html">时间线</a><span class="nav-streak">◆ 连续追踪 <b data-streak>0</b> 天</span></nav>
+<main><article class="detail-wrap" data-pid="2609.27009"><div class="detail">
+<div class="kicker">法律推理 · P1 · arXiv 2026-09-22</div>
+<h1>LEGO: Synergizing Expert GraphRAG and Expert Chain-of-Thought for Legal Reasoning</h1><p class="meta">Qingjing Chen, Junkai Zhang, Shaochun Wang, Jiahao Ding, Siyuan Zheng, Yukun Yan, Zhi Zheng, Antonino Rotolo, Yun Liu, Weixing Shen</p>
+<div class="paper-actions"><a href="https://arxiv.org/abs/2609.27009">arXiv 原文</a><a href="https://dblp.org/rec/conf/emnlp/ChenZWDZYZRLS26">DBLP · EMNLP (Findings) 2026</a></div>
+<h2>快速摘要</h2><p>按词义找出的相似法条可能缺少适用条件或例外条款。LEGO 在专家标注的民法典图中按规范覆盖率贪心选取子图，再把条文、事实和结论组织成推理链。使用 Qwen3-8B 时，作者在 LawExamQA_Civil 上报告 40.53% 的精确匹配率，超过所测的 RAG 和思维链基线。</p><h2>核心问题</h2><p>按词义找出的相似法条可能缺少适用条件或例外条款。</p><h2>方法怎么做</h2><p>LEGO 在专家标注的民法典图中按规范覆盖率贪心选取子图，再把条文、事实和结论组织成推理链。</p><h2>主要贡献</h2><p>检索与推理都显式利用法律规范的结构，可分别消融检验两个模块的作用。</p><h2>证据和实验</h2><p>使用 Qwen3-8B 时，作者在 LawExamQA_Civil 上报告 40.53% 的精确匹配率，超过所测的 RAG 和思维链基线。</p><h2>边界与风险</h2><p>专家标注图的维护成本、法域变化和题型都会影响迁移效果。</p><h2>建议阅读顺序</h2><p>选一道多跳题，找出覆盖算法新选入的条文，再看缺少该条文时结论怎样变化。</p><details><summary>查看作者摘要原文</summary><p lang="en">Large language models are increasingly applied to high-risk domains such as law, yet complex legal reasoning remains limited by two structural challenges. First, existing RAG and GraphRAG methods emphasize lexical or semantic similarity while overlooking normative relations among legal provisions. Second, vanilla Chain-of-Thought prompting may generate plausible rationales without enforcing the normative structure of legal reasoning. To deal with the bottleneck of pipelines in the legal reasoning domain, we propose LEGO, a dual-module framework that synergizes Legal Expert GraphRAG and expert Chain-of-thought for complex legal reasoning. ExpertGraphRAG uses an expert-annotated civil code graph encoding these normative relations with a greedy normative-coverage retrieval algorithm to dynamically extract instance-specific provision subgraphs, while ExpertCoT organizes the retrieved provisions and case facts into structured Provision-Fact-Conclusion reasoning. With a Qwen3-8B backbone, LEGO achieves 40.53% exact-match accuracy on LawExamQA_Civil, outperforming the evaluated RAG and CoT baselines and performing comparably to the evaluated larger models, while remaining robust on multi-hop questions. It also achieves the best results among the evaluated baselines on the open-ended benchmarks. Ablation studies confirm the individual and complementary contributions of both modules, demonstrating LEGO&#x27;s effectiveness in improving LLMs&#x27; complex legal reasoning ability. Code and dataset can be found in the link: https://github.com/BLK-WHT/LEGO</p></details><div class="paper-actions"><a href="../issues/2026-12-22.html">返回 2026-12-22 速递</a><a href="../pages/catalog.html">论文目录 →</a></div>
+</div><aside class="detail-side"><button class="readbtn" type="button" data-read-toggle="2609.27009" title="标记已读" aria-label="标记已读">✓</button> 标记已读<dl>
+<dt>一句话导读</dt><dd>找齐适用条文后，再逐条对应案件事实，检验结论是否有依据。</dd>
+<dt>选编日期</dt><dd>2026-12-22</dd><dt>关键词</dt><dd>graphrag, rag</dd></dl>
+<a href="../pages/dblp.html">浏览 DBLP 论文库 →</a></aside></article></main><footer class="footer"><div>跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。</div><div>阅读进度保存在当前浏览器</div></footer>
+<script src="../assets/graphrag.js"></script></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SelfGraphRAG: Bridging the Supervision Gap in Graph-Based RAG with Synthetic QA Generation · GraphRAG 研究速递</title>
+<meta name="description" content="跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/graphrag.css"></head>
+<body><header class="masthead">
+<div class="masthead-kicker">A research digest for Graph-Based Retrieval-Augmented Generation</div>
+<div class="masthead-row"><a class="brand" href="../index.html">GraphRAG 研究速递</a>
+<div class="masthead-meta"><span>第 2026-12-29 期</span><span>每日更新 · 北京时间 09:00 启动检索</span></div></div>
+</header><nav class="site-nav" aria-label="主导航"><a class="nav-link" href="../index.html">头版</a><a class="nav-link" href="../issues/2026-12-29.html">本期速递</a><a class="nav-link" href="../pages/catalog.html">论文目录</a><a class="nav-link" href="../pages/dblp.html">DBLP 论文库</a><a class="nav-link" href="../pages/timeline.html">时间线</a><span class="nav-streak">◆ 连续追踪 <b data-streak>0</b> 天</span></nav>
+<main><article class="detail-wrap" data-pid="2608.25123"><div class="detail">
+<div class="kicker">合成监督图检索 · P2 · arXiv 2026-08-25</div>
+<h1>SelfGraphRAG: Bridging the Supervision Gap in Graph-Based RAG with Synthetic QA Generation</h1><p class="meta">Ben Lagnese, Manas Gaur</p>
+<div class="paper-actions"><a href="https://arxiv.org/abs/2608.25123">arXiv 原文</a><a href="https://dblp.org/rec/journals/corr/abs-2608-25123">DBLP · CoRR 2026</a> <a href="https://doi.org/10.48550/ARXIV.2608.25123">DOI ↗</a></div>
+<h2>快速摘要</h2><p>RAG 通过外部知识增强 LLM 而不重训，但现有方法常未充分利用知识图中的关系结构；基于图的 RAG 能捕捉实体关系，但监督式图检索通常需要标注问答数据，而新构造的图可能没有。SelfGraphRAG 从知识图结构直接生成问答对，用来训练查询条件的图检索器；生成的问题覆盖多跳路径与局部邻域，提供无需人工标注的关系监督。多跳问答与分类基准上的实验显示，相比基于嵌入的基线，它提高了检索精度与下游推理表现；作者认为当标注数据不足时，图结构本身可以提供有用的监督。</p><h2>核心问题</h2><p>监督图检索需要标注问答，新构造的知识图往往没有；现有方法也没有充分利用图里的关系结构。</p><h2>方法怎么做</h2><p>SelfGraphRAG 直接从图结构生成覆盖多跳路径和局部邻域的问题—答案对，用来训练查询条件的图检索器，无需人工标注。</p><h2>主要贡献</h2><p>把图结构本身变成训练信号，为缺少标注的新图提供自监督的图检索器训练方式。</p><h2>证据和实验</h2><p>多跳问答和分类基准上，相比 embedding-based 基线提高检索精度与下游推理表现；摘要未列具体数值。</p><h2>边界与风险</h2><p>合成问题的覆盖与难度分布可能偏离真实用户问题；需核对多跳 QA 具体增益、生成成本与对错误图结构的敏感性。</p><h2>建议阅读顺序</h2><p>先看如何从图结构生成多跳 QA，再看它如何训练查询条件检索器；最后看检索与下游结果的消融。</p><details><summary>查看作者摘要原文</summary><p lang="en">Retrieval-augmented generation (RAG) improves large language models by incorporating external knowledge without retraining, but existing methods often underuse the relational structure encoded in knowledge graphs. Graph-based RAG can capture entity relationships, yet supervised graph retrieval typically requires labeled question-answer data that may not be available for newly constructed graphs. We address this limitation with SelfGraphRAG, a framework that generates question-answer pairs directly from knowledge graph structure and uses them to train a query-conditioned graph retriever. The generated questions capture multi-hop paths and local neighborhoods, providing relational supervision without manual annotation. Experiments on multi-hop question answering and classification benchmarks show that SelfGraphRAG improves retrieval precision and downstream reasoning performance over embedding-based baselines. These results suggest that knowledge graph structure can provide useful supervision for training graph retrievers when labeled data are unavailable.</p></details><div class="paper-actions"><a href="../issues/2026-12-29.html">返回 2026-12-29 速递</a><a href="../pages/catalog.html">论文目录 →</a></div>
+</div><aside class="detail-side"><button class="readbtn" type="button" data-read-toggle="2608.25123" title="标记已读" aria-label="标记已读">✓</button> 标记已读<dl>
+<dt>一句话导读</dt><dd>新建知识图缺少标注问答时，可从图结构自造覆盖多跳路径和局部邻域的 QA，训练查询条件图检索器。</dd>
+<dt>选编日期</dt><dd>2026-12-29</dd><dt>关键词</dt><dd>knowledge graph, rag</dd></dl>
+<a href="../pages/dblp.html">浏览 DBLP 论文库 →</a></aside></article></main><footer class="footer"><div>跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。</div><div>阅读进度保存在当前浏览器</div></footer>
+<script src="../assets/graphrag.js"></script></body></html>

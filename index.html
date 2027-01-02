@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>头版 · GraphRAG 研究速递</title>
+<meta name="description" content="跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/graphrag.css"></head>
+<body><header class="masthead">
+<div class="masthead-kicker">A research digest for Graph-Based Retrieval-Augmented Generation</div>
+<div class="masthead-row"><a class="brand" href="index.html">GraphRAG 研究速递</a>
+<div class="masthead-meta"><span>第 2027-01-02 期</span><span>每日更新 · 北京时间 09:00 启动检索</span></div></div>
+</header><nav class="site-nav" aria-label="主导航"><a class="nav-link active" aria-current="page" href="index.html">头版</a><a class="nav-link" href="issues/2027-01-02.html">今日速递</a><a class="nav-link" href="pages/catalog.html">论文目录</a><a class="nav-link" href="pages/dblp.html">DBLP 论文库</a><a class="nav-link" href="pages/timeline.html">时间线</a><span class="nav-streak">◆ 连续追踪 <b data-streak>0</b> 天</span></nav>
+<main><section class="hero-grid"><article class="lead-story">
+<div class="kicker">2027-01-02 · 主文导读 · 金融幻觉基准</div>
+<h1><a href="papers/2603.20252.html">FinReflectKG -- HalluBench: GraphRAG Hallucination Benchmark for Financial Question Answering Systems</a></h1>
+<p class="dek">机构把 AI 问答接入财务信息系统用于合规、风险评估和决策支持后，确保输出事实准确成为关键工程挑战；当前 KG 增强 QA 缺乏系统性的幻觉检测机制。作者提出 FinBench-QA-Hallucination 基准，评测 SEC 10-K 上 KG 增强金融问答的幻觉检测：约 300 页的 755 条标注样本，每条用保守的证据链接协议标定 groundedness，要求同时有文本 chunk 和抽取关系三元组支持。作者在带与不带 KG 三元组两种条件下评测六类检测方法（LLM judges、微调分类器、NLI、span 检测器、嵌入法等）：干净条件下 LLM 判官与嵌入法表现最好（F1 0.82–0.86）；但引入噪声三元组后，多数方法显著退化，MCC 下降 44–84%，嵌入法较稳健只降 9%。Cochran Q 与 McNemar 检验确认差异显著（p&lt;0.001）。作者指出当前 KG 增强系统的漏洞，并为高利害领域构建可靠信息系统提供基准与框架。</p>
+<div class="paper-actions"><a href="papers/2603.20252.html">阅读全文卡 →</a><a href="https://dblp.org/rec/journals/corr/abs-2603-20252">DBLP · CoRR 2026</a> <a href="https://doi.org/10.48550/ARXIV.2603.20252">DOI ↗</a><a href="issues/2027-01-02.html">本期速递</a></div>
+<section class="stats">
+<a href="#today" class="stat"><strong>12</strong><span class="stat-label">本期选编 ↓</span></a>
+<a href="pages/catalog.html" class="stat"><strong>129</strong><span class="stat-label">累计精读卡 →</span></a>
+<a href="pages/dblp.html" class="stat"><strong>216</strong><span class="stat-label">DBLP 论文库 →</span></a></section>
+<div class="section-heading"><h2>DBLP 会议与期刊选读</h2><a href="pages/dblp.html">检索全部 →</a></div>
+<p class="source-note">上次同步 2027-01-02 · 这组题录暂未关联 arXiv 版本，点击标题查看出版信息。</p>
+<ul class="source-list"><li><span>Inf. Sci. · 2027</span>
+<a href="https://dblp.org/rec/journals/isci/VermaSB27">An explainable GraphRAG framework for hallucination resistant in air quality intelligence and decision support</a></li><li><span>KSEM (3) · 2027</span>
+<a href="https://dblp.org/rec/conf/ksem/LeiGXWCZ26">ID-GraphRAG: An Incremental Construction Framework of Document-Level Retrieval-Augmented Knowledge Graphs with Multi-agent Verification</a></li><li><span>MICAI (2) · 2027</span>
+<a href="https://dblp.org/rec/conf/micai/AlmaguerRBDFA26">Reconciliation Before Retrieval: An Auditable Authority Layer for GraphRAG over Historical MARC21 Bibliographic Heritage</a></li><li><span>RAID (3) · 2027</span>
+<a href="https://dblp.org/rec/conf/raid/FeiFWGSZ26">CoT-GraphPoison: A Novel Poisoning Attack Targeting Chain-of-Reasoning in GraphRAG</a></li></ul></article>
+<aside class="issue-brief"><section class="progress-widget"><div class="widget-title">我的进度</div><div class="progress-top"><div class="ring" data-ring data-ids="2603.20252,2603.19276,2603.14828,2603.13307,2603.07179,2602.23372,2612.02053,2612.01614,2611.37284,2404.16130,2405.14831,2410.05779" data-total="12"></div><div><div class="progress-name">今日精读进度</div><div class="progress-sub">累计已读 <b data-readcount>0</b> 篇</div><div class="streak-mini">◆ 连续追踪 <b data-streak>0</b> 天</div></div></div><div class="heat" data-heat data-weeks="16"></div><div class="heat-cap"><span>最近 16 周签到</span><span>今天 →</span></div><div class="progress-note">点击每篇卡片右侧的 ✓，进度会保存在当前浏览器。</div></section><section class="quick-summary"><h2>快速摘要</h2><ul>
+<li><b>主文选读</b><span>用 SEC 10-K 的 755 条标注样本评 KG 增强金融问答的幻觉检测：干净条件下 LLM 判官与嵌入法 F1 0.82–0.86，但注入噪声三元组后多数方法 MCC 掉 44–84%，嵌入法仅降 9%。</span></li>
+<li><b>建议精读顺序</b><ol><li><a href="papers/2603.20252.html">FinBench-QA-Hallucination</a></li><li><a href="papers/2603.19276.html">ASAG GraphRAG</a></li><li><a href="papers/2603.14828.html">CS-RAG</a></li></ol></li>
+<li><b>本期收录 12 篇</b><span>DBLP 选读 6 篇，arXiv 补充 3 篇，基础论文 3 篇。</span></li>
+<li><b>主要方向</b><span>金融幻觉基准 1 篇、自动短答评分 1 篇、带噪图多跳检索 1 篇</span></li></ul></section><section class="deadline-panel"><h2>顶会截止时间</h2>
+<p class="deadline-note">按会议公布的时区计日。点击会议名称核对投稿要求。</p><a class="deadline-item" href="https://2027.ijcai.org/" target="_blank" rel="noreferrer" data-deadline="2027-01-11" data-timezone="AoE"><span><b>IJCAI 2027</b><small>CCF B · AI · Full paper AoE</small></span><strong>2027-01-11</strong><em data-countdown></em></a><a class="deadline-item" href="https://2027.aclweb.org/" target="_blank" rel="noreferrer" data-deadline="" data-timezone=""><span><b>ACL 2027</b><small>CCF A · NLP · 日期待官方公布 </small></span><strong>日期待公布</strong><em data-countdown></em></a><a class="deadline-item" href="https://sigir.org/" target="_blank" rel="noreferrer" data-deadline="" data-timezone=""><span><b>SIGIR 2027</b><small>CCF A · IR · 日期待官方公布 </small></span><strong>日期待公布</strong><em data-countdown></em></a><a class="deadline-item" href="https://aaai.org/conference/aaai/aaai-27/" target="_blank" rel="noreferrer" data-deadline="2026-07-28" data-timezone="UTC-12"><span><b>AAAI 2027</b><small>CCF A · AI · Full paper UTC-12</small></span><strong>2026-07-28</strong><em data-countdown></em></a></section></aside></section>
+<section class="section-block" id="today"><div class="section-heading"><h2>本期推荐论文</h2>
+<a href="pages/catalog.html">历期论文目录 →</a></div>
+<p class="source-note">按选编日归档。卡片中的日期为 arXiv 首次提交日期，会议与期刊年份来自 DBLP。</p>
+<div class="paper-list"><article class="paper-card" data-pid="2603.20252" data-catalog-card data-category="金融幻觉基准" data-priority="P1" data-keywords="finreflectkg -- hallubench: graphrag hallucination benchmark for financial question answering systems 机构把 ai 问答接入财务信息系统用于合规、风险评估和决策支持后，确保输出事实准确成为关键工程挑战；当前 kg 增强 qa 缺乏系统性的幻觉检测机制。作者提出 finbench-qa-hallucination 基准，评测 sec 10-k 上 kg 增强金融问答的幻觉检测：约 300 页的 755 条标注样本，每条用保守的证据链接协议标定 groundedness，要求同时有文本 chunk 和抽取关系三元组支持。作者在带与不带 kg 三元组两种条件下评测六类检测方法（llm judges、微调分类器、nli、span 检测器、嵌入法等）：干净条件下 llm 判官与嵌入法表现最好（f1 0.82–0.86）；但引入噪声三元组后，多数方法显著退化，mcc 下降 44–84%，嵌入法较稳健只降 9%。cochran q 与 mcnemar 检验确认差异显著（p&lt;0.001）。作者指出当前 kg 增强系统的漏洞，并为高利害领域构建可靠信息系统提供基准与框架。 corr 金融幻觉基准 mahesh kumar bhaskarjit sarmah stefano pasquali graphrag knowledge graph">
+<div class="paper-card-index">01</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P1">P1 · 重点</span><span>金融幻觉基准</span>
+<time>arXiv · 2026-03-11</time></div>
+<h3><a href="papers/2603.20252.html">FinReflectKG -- HalluBench: GraphRAG Hallucination Benchmark for Financial Question Answering Systems</a></h3>
+<p class="quick"><b>快速摘要</b> 机构把 AI 问答接入财务信息系统用于合规、风险评估和决策支持后，确保输出事实准确成为关键工程挑战；当前 KG 增强 QA 缺乏系统性的幻觉检测机制。作者提出 FinBench-QA-Hallucination 基准，评测 SEC 10-K 上 KG 增强金融问答的幻觉检测：约 300 页的 755 条标注样本，每条用保守的证据链接协议标定 groundedness，要求同时有文本 chunk 和抽取关系三元组支持。作者在带与不带 KG 三元组两种条件下评测六类检测方法（LLM judges、微调分类器、NLI、span 检测器、嵌入法等）：干净条件下 LLM 判官与嵌入法表现最好（F1 0.82–0.86）；但引入噪声三元组后，多数方法显著退化，MCC 下降 44–84%，嵌入法较稳健只降 9%。Cochran Q 与 McNemar 检验确认差异显著（p&lt;0.001）。作者指出当前 KG 增强系统的漏洞，并为高利害领域构建可靠信息系统提供基准与框架。</p><p class="card-tech"><b>阅读提示</b> 先看 FinBench 的数据与双重支持标注，再看六类方法在干净与噪声下的 MCC 变化；最后看统计检验与适用边界。</p>
+<div class="paper-actions"><a href="papers/2603.20252.html">读论文卡</a><a href="https://arxiv.org/abs/2603.20252">arXiv 原文</a><a href="https://dblp.org/rec/journals/corr/abs-2603-20252">DBLP · CoRR 2026</a> <a href="https://doi.org/10.48550/ARXIV.2603.20252">DOI ↗</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2603.20252" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2603.20252">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2603.20252">略过</button></div></div></article>
+<article class="paper-card" data-pid="2603.19276" data-catalog-card data-category="自动短答评分" data-priority="P1" data-keywords="from flat to structural: enhancing automated short answer grading with graphrag 自动短答评分（asag）对扩大教育评估很重要，但 llm 因依赖通用预训练常出现幻觉、难以严格遵守评分标准；标准 rag 缓解一些问题，可其扁平的向量检索把知识当孤立片段，无法捕捉复杂教育内容所需的结构关系与多跳推理。论文引入 graphrag 框架：把参考材料组织成结构化知识图，显式建模概念间依赖。方法是用 microsoft graphrag 构建高保真图，再用 hipporag 的神经符号算法执行联想图遍历，从而取回全面、连通的证据子图。在 next generation science standards（ngss）数据集上的实验显示，这种结构方法在所有指标上显著优于标准 rag 基线；其中 hipporag 实现在评估 science and engineering practices（sep）上有明显提升，验证了结构检索对检查高阶学业评估所需逻辑推理链的优越性。 corr 自动短答评分 yucheng chu haoyu han shen dong hang li kaiqi yang yasemin copur-gencturk joseph krajcik namsoo shin hui liu graphrag knowledge graph rag">
+<div class="paper-card-index">02</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P1">P1 · 重点</span><span>自动短答评分</span>
+<time>arXiv · 2026-02-28</time></div>
+<h3><a href="papers/2603.19276.html">From Flat to Structural: Enhancing Automated Short Answer Grading with GraphRAG</a></h3>
+<p class="quick"><b>快速摘要</b> 自动短答评分（ASAG）对扩大教育评估很重要，但 LLM 因依赖通用预训练常出现幻觉、难以严格遵守评分标准；标准 RAG 缓解一些问题，可其扁平的向量检索把知识当孤立片段，无法捕捉复杂教育内容所需的结构关系与多跳推理。论文引入 GraphRAG 框架：把参考材料组织成结构化知识图，显式建模概念间依赖。方法是用 Microsoft GraphRAG 构建高保真图，再用 HippoRAG 的神经符号算法执行联想图遍历，从而取回全面、连通的证据子图。在 Next Generation Science Standards（NGSS）数据集上的实验显示，这种结构方法在所有指标上显著优于标准 RAG 基线；其中 HippoRAG 实现在评估 Science and Engineering Practices（SEP）上有明显提升，验证了结构检索对检查高阶学业评估所需逻辑推理链的优越性。</p><p class="card-tech"><b>阅读提示</b> 先看概念依赖图与两步（Microsoft GraphRAG 构图加 HippoRAG 遍历）流程，再看 NGSS 各指标与 SEP 结果。</p>
+<div class="paper-actions"><a href="papers/2603.19276.html">读论文卡</a><a href="https://arxiv.org/abs/2603.19276">arXiv 原文</a><a href="https://dblp.org/rec/journals/corr/abs-2603-19276">DBLP · CoRR 2026</a> <a href="https://doi.org/10.48550/ARXIV.2603.19276">DOI ↗</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2603.19276" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2603.19276">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2603.19276">略过</button></div></div></article>
+<article class="paper-card" data-pid="2603.14828" data-catalog-card data-category="带噪图多跳检索" data-priority="P1" data-keywords="don&#x27;t worry about quality: robust multi-hop retrieval despite issues in knowledge graphs graphrag 在多跳推理上进展大，但通常假设所建知识图提供足够结构支持；现实中成本与算力约束使图不完美，因此需在 kg 有缺陷时仍做好多跳检索。作者先跨不同构图器实证分析抽取错误，发现虽有不同错误比例却有相似错误模式，据此提出针对这些共错模式的检索策略。他们把模式概括为两类：伪噪声（spurious noise）与信息不全（incomplete information），分别通过误导证据选择造成 retrieval drift、通过削弱证据支持造成 retrieval hallucination。作者提出 cs-rag：先把每个查询规划为有序的可执行原子约束序列，并执行细粒度锚点与关系感知检索，把证据获取限制在预期跳语义周围；再用充分性检查决定检索到的实体能否作为后续跳的锚点，并对未解决约束激活文本恢复，从而减少幻觉式的结构延续。三个多跳 qa 基准上的实验显示 cs-rag 对构图器选择不太敏感，并在受控 kg 问题注入下保持稳定；代码已公开。 corr 带噪图多跳检索 yizhuo ma ke qin jinchuan xu tao wen rongzheng wang jiakai li nan chen lunxu liu deqiang ouyang shuang liang man-fai leung graphrag multi-hop retrieval rag">
+<div class="paper-card-index">03</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P1">P1 · 重点</span><span>带噪图多跳检索</span>
+<time>arXiv · 2026-03-16</time></div>
+<h3><a href="papers/2603.14828.html">Don&#x27;t Worry About Quality: Robust Multi-Hop Retrieval despite Issues in Knowledge Graphs</a></h3>
+<p class="quick"><b>快速摘要</b> GraphRAG 在多跳推理上进展大，但通常假设所建知识图提供足够结构支持；现实中成本与算力约束使图不完美，因此需在 KG 有缺陷时仍做好多跳检索。作者先跨不同构图器实证分析抽取错误，发现虽有不同错误比例却有相似错误模式，据此提出针对这些共错模式的检索策略。他们把模式概括为两类：伪噪声（spurious noise）与信息不全（incomplete information），分别通过误导证据选择造成 retrieval drift、通过削弱证据支持造成 retrieval hallucination。作者提出 CS-RAG：先把每个查询规划为有序的可执行原子约束序列，并执行细粒度锚点与关系感知检索，把证据获取限制在预期跳语义周围；再用充分性检查决定检索到的实体能否作为后续跳的锚点，并对未解决约束激活文本恢复，从而减少幻觉式的结构延续。三个多跳 QA 基准上的实验显示 CS-RAG 对构图器选择不太敏感，并在受控 KG 问题注入下保持稳定；代码已公开。</p><p class="card-tech"><b>阅读提示</b> 先看跨构图器的错误模式与两类失效机制，再看 CS-RAG 原子约束检索与充分性检查；最后看多跳基准与注入实验。</p>
+<div class="paper-actions"><a href="papers/2603.14828.html">读论文卡</a><a href="https://arxiv.org/abs/2603.14828">arXiv 原文</a><a href="https://dblp.org/rec/journals/corr/abs-2603-14828">DBLP · CoRR 2026</a> <a href="https://doi.org/10.48550/ARXIV.2603.14828">DOI ↗</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2603.14828" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2603.14828">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2603.14828">略过</button></div></div></article>
+<article class="paper-card" data-pid="2603.13307" data-catalog-card data-category="工程标准幻觉抑制" data-priority="P2" data-keywords="suppressing domain-specific hallucination in construction llms: a knowledge graph foundation for graphrag and qlora on river and sediment control technical standards 论文针对日本《河川与泥沙控制技术标准》的技术问题（跨卷法规，覆盖调查、规划、设计、维护河堤、坝与砂防设施），用完全本地的开源 llm 实现并评估三种互补方法：case a 20b 普通 llm 基线；case b 8b llm 在 715 条图派生问答上做 qlora 领域微调；case c 20b llm 通过 neo4j 知识图做 graphrag 增强。三例都用日语适配的 swallow 系列，在一个 100 题、跨 8 个技术类别的基准上，由独立 llm（qwen2.5-14b，0–3 分）自动评判。关键发现是性能反转：8b 的 qlora 微调模型 case b 评判均分 2.92/3，超过 20b 普通基线 case a 的 2.29/3（+0.63）和 20b graphrag 的 case c 2.62/3（+0.30），同时延迟约快 3 倍（14.2s 对 42.2s）。graphrag 有中等增益（比基线 +0.33）但在质量与效率上都被领域微调超过。论文记录完整工程管线：知识图构造（200 节点、268 关系）、从 neo4j 关系生成 qlora 训练数据、单张 16gb gpu 上用 unsloth 训练、gguf q4_k_m 量化与 ollama 部署，以及图检索与重排设计。 corr 工程标准幻觉抑制 takato yasuno graphrag knowledge graph">
+<div class="paper-card-index">04</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P2">P2 · 相关</span><span>工程标准幻觉抑制</span>
+<time>arXiv · 2026-03-03</time></div>
+<h3><a href="papers/2603.13307.html">Suppressing Domain-Specific Hallucination in Construction LLMs: A Knowledge Graph Foundation for GraphRAG and QLoRA on River and Sediment Control Technical Standards</a></h3>
+<p class="quick"><b>快速摘要</b> 论文针对日本《河川与泥沙控制技术标准》的技术问题（跨卷法规，覆盖调查、规划、设计、维护河堤、坝与砂防设施），用完全本地的开源 LLM 实现并评估三种互补方法：Case A 20B 普通 LLM 基线；Case B 8B LLM 在 715 条图派生问答上做 QLoRA 领域微调；Case C 20B LLM 通过 Neo4j 知识图做 GraphRAG 增强。三例都用日语适配的 Swallow 系列，在一个 100 题、跨 8 个技术类别的基准上，由独立 LLM（Qwen2.5-14B，0–3 分）自动评判。关键发现是性能反转：8B 的 QLoRA 微调模型 Case B 评判均分 2.92/3，超过 20B 普通基线 Case A 的 2.29/3（+0.63）和 20B GraphRAG 的 Case C 2.62/3（+0.30），同时延迟约快 3 倍（14.2s 对 42.2s）。GraphRAG 有中等增益（比基线 +0.33）但在质量与效率上都被领域微调超过。论文记录完整工程管线：知识图构造（200 节点、268 关系）、从 Neo4j 关系生成 QLoRA 训练数据、单张 16GB GPU 上用 unsloth 训练、GGUF Q4_K_M 量化与 Ollama 部署，以及图检索与重排设计。</p><p class="card-tech"><b>阅读提示</b> 先看三案设置与 100 题判评协议，再比较得分与延迟；最后看知识图、QLoRA 数据和本地部署流水线。</p>
+<div class="paper-actions"><a href="papers/2603.13307.html">读论文卡</a><a href="https://arxiv.org/abs/2603.13307">arXiv 原文</a><a href="https://dblp.org/rec/journals/corr/abs-2603-13307">DBLP · CoRR 2026</a> <a href="https://doi.org/10.48550/ARXIV.2603.13307">DOI ↗</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2603.13307" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2603.13307">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2603.13307">略过</button></div></div></article>
+<article class="paper-card" data-pid="2603.07179" data-catalog-card data-category="图基模型路径检索" data-priority="P1" data-keywords="retrieving minimal and sufficient reasoning subgraphs with graph foundation models for path-aware graphrag graphrag 用结构化知识做知识密集推理，但多数方法把图当中间产物，少数子图检索方法依赖与领域分布耦合的启发式规则，在目标域数据稀缺的冷启动下会给出信息不全或结构冗余的推理上下文。论文从结构视角重审检索，提出 gfm-retriever：直接对用户查询返回一个子图，其中预训练的图基模型（graph foundation model）作为跨域检索器做多跳路径感知推理。作者把预训练 gfm 从实体排序函数改造成泛化检索器以支持跨域检索；在检索到的图上，进一步用无标签、以信息瓶颈（information bottleneck）目标优化的子图选择器，找出包含信息充分且结构最小金标证据、自包含的 core set。为连接结构与生成，作者显式抽取并重组关系路径作为上下文提示，实现可解释推理。多跳问答基准上的大量实验显示，gfm-retriever 在检索质量与答案生成上均达 sota，同时保持效率。 corr 图基模型路径检索 haonan yuan qingyun sun junhua shi mingjun liu jiaqi yuan ziwei zhang xingcheng fu jianxin li graphrag graph-based retrieval">
+<div class="paper-card-index">05</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P1">P1 · 重点</span><span>图基模型路径检索</span>
+<time>arXiv · 2026-03-07</time></div>
+<h3><a href="papers/2603.07179.html">Retrieving Minimal and Sufficient Reasoning Subgraphs with Graph Foundation Models for Path-aware GraphRAG</a></h3>
+<p class="quick"><b>快速摘要</b> GraphRAG 用结构化知识做知识密集推理，但多数方法把图当中间产物，少数子图检索方法依赖与领域分布耦合的启发式规则，在目标域数据稀缺的冷启动下会给出信息不全或结构冗余的推理上下文。论文从结构视角重审检索，提出 GFM-Retriever：直接对用户查询返回一个子图，其中预训练的图基模型（Graph Foundation Model）作为跨域检索器做多跳路径感知推理。作者把预训练 GFM 从实体排序函数改造成泛化检索器以支持跨域检索；在检索到的图上，进一步用无标签、以信息瓶颈（Information Bottleneck）目标优化的子图选择器，找出包含信息充分且结构最小金标证据、自包含的 core set。为连接结构与生成，作者显式抽取并重组关系路径作为上下文提示，实现可解释推理。多跳问答基准上的大量实验显示，GFM-Retriever 在检索质量与答案生成上均达 SOTA，同时保持效率。</p><p class="card-tech"><b>阅读提示</b> 先看 GFM 如何从排序改成返回子图，再看 Information Bottleneck 的子图选择与关系路径提示；最后看多跳 QA 的检索与生成结果。</p>
+<div class="paper-actions"><a href="papers/2603.07179.html">读论文卡</a><a href="https://arxiv.org/abs/2603.07179">arXiv 原文</a><a href="https://dblp.org/rec/journals/corr/abs-2603-07179">DBLP · CoRR 2026</a> <a href="https://doi.org/10.48550/ARXIV.2603.07179">DOI ↗</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2603.07179" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2603.07179">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2603.07179">略过</button></div></div></article>
+<article class="paper-card" data-pid="2602.23372" data-catalog-card data-category="CPU-only 图检索" data-priority="P2" data-keywords="democratizing graphrag: linear, cpu-only graph retrieval for multi-hop qa graphrag 系统用结构建模改善多跳检索，但许多方法依赖昂贵的 llm 构图和 gpu 密集推理。作者提出 sprig（seeded propagation for retrieval in graphs），一个只用 cpu、线性时间、无需 token 的 graphrag 管线：用轻量 ner 驱动的共现图替代 llm 建图，并用 personalized pagerank（ppr）做检索。摘要给出的结果被截断，只能看到 ppr 带来 28% 的变化（具体指标口径在摘要残缺处不清）且 recall@10 变化可忽略。作者表示结果刻画了 cpu 友好图检索何时有助于多跳召回、何时强词面混合（rrf）已经足够，勾勒出无需 token 成本或 gpu 也能普及 graphrag 的现实路径。 corr cpu-only 图检索 qizhi wang graphrag multi-hop retrieval">
+<div class="paper-card-index">06</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P2">P2 · 相关</span><span>CPU-only 图检索</span>
+<time>arXiv · 2025-12-27</time></div>
+<h3><a href="papers/2602.23372.html">Democratizing GraphRAG: Linear, CPU-Only Graph Retrieval for Multi-Hop QA</a></h3>
+<p class="quick"><b>快速摘要</b> GraphRAG 系统用结构建模改善多跳检索，但许多方法依赖昂贵的 LLM 构图和 GPU 密集推理。作者提出 SPRIG（Seeded Propagation for Retrieval In Graphs），一个只用 CPU、线性时间、无需 token 的 GraphRAG 管线：用轻量 NER 驱动的共现图替代 LLM 建图，并用 Personalized PageRank（PPR）做检索。摘要给出的结果被截断，只能看到 PPR 带来 28% 的变化（具体指标口径在摘要残缺处不清）且 Recall@10 变化可忽略。作者表示结果刻画了 CPU 友好图检索何时有助于多跳召回、何时强词面混合（RRF）已经足够，勾勒出无需 token 成本或 GPU 也能普及 GraphRAG 的现实路径。</p><p class="card-tech"><b>阅读提示</b> 先查正文补全摘要缺失的结果；再看 NER 共现图与 PPR 设置，最后对照 RRF 与 Recall@10。</p>
+<div class="paper-actions"><a href="papers/2602.23372.html">读论文卡</a><a href="https://arxiv.org/abs/2602.23372">arXiv 原文</a><a href="https://dblp.org/rec/journals/corr/abs-2602-23372">DBLP · CoRR 2026</a> <a href="https://doi.org/10.48550/ARXIV.2602.23372">DOI ↗</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2602.23372" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2602.23372">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2602.23372">略过</button></div></div></article>
+<article class="paper-card" data-pid="2612.02053" data-catalog-card data-category="软件变更意图消解" data-priority="P2" data-keywords="analyzing and clarifying software change intentions via project asset dependency mining 软件变更常由简短的软件变更意图（sci）发起，开发者须查阅项目文档才能恢复实现代码所需的上下文，耗时且易误解。llm 即使配 rag 也难以把 sci 落地到项目特定知识，因为相关信息异质、分散在多种工件。论文提出 cider（用领域知识图增强推理来澄清 sci）：先通过语义对齐异构项目文档的知识，自动生成领域适配 schema 来指导实体和关系抽取，构建项目特定知识图；再迭代进行基于图的检索与 llm 澄清，把简短 sci 转成具体的实现需求。作者在来自 8 个开发项目、267 个人工标注实例的数据集上评测，相比直接 llm 澄清，cider 在正确性、完整性和忠实性上分别提升 110.25%、119.70%、205.93%。  软件变更意图消解 yingtao fang zhi jin tiankuo zhao anshun hu jia li kui liu dongming jin linyu li knowledge graph graph-based retrieval">
+<div class="paper-card-index">07</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P2">P2 · 相关</span><span>软件变更意图消解</span>
+<time>arXiv · 2026-12-01</time></div>
+<h3><a href="papers/2612.02053.html">Analyzing and Clarifying Software Change Intentions via Project Asset Dependency Mining</a></h3>
+<p class="quick"><b>快速摘要</b> 软件变更常由简短的软件变更意图（SCI）发起，开发者须查阅项目文档才能恢复实现代码所需的上下文，耗时且易误解。LLM 即使配 RAG 也难以把 SCI 落地到项目特定知识，因为相关信息异质、分散在多种工件。论文提出 CIDER（用领域知识图增强推理来澄清 SCI）：先通过语义对齐异构项目文档的知识，自动生成领域适配 schema 来指导实体和关系抽取，构建项目特定知识图；再迭代进行基于图的检索与 LLM 澄清，把简短 SCI 转成具体的实现需求。作者在来自 8 个开发项目、267 个人工标注实例的数据集上评测，相比直接 LLM 澄清，CIDER 在正确性、完整性和忠实性上分别提升 110.25%、119.70%、205.93%。</p><p class="card-tech"><b>阅读提示</b> 先看 schema 自动生成与异构图构建，再看迭代图检索澄清流程；最后看三项提升幅度与评测协议。</p>
+<div class="paper-actions"><a href="papers/2612.02053.html">读论文卡</a><a href="https://arxiv.org/abs/2612.02053">arXiv 原文</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2612.02053" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2612.02053">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2612.02053">略过</button></div></div></article>
+<article class="paper-card" data-pid="2612.01614" data-catalog-card data-category="贝叶斯图记忆检索" data-priority="P2" data-keywords="bayesian graphical memory for active evidence retrieval in large language models 用 rag 给 llm 接外部知识已成知识密集推理的标准做法，但主流的向量检索与图检索管线用语义相似或确定性实体—关系链接组织语料，缺少对任务变量的显式联合概率分布，难以利用跨历史记录的统计依赖，也难以在部分可观测下判断哪些缺失观测最重要。论文提出基于可更新贝叶斯图记忆的检索增强推理框架：把历史记录中反复出现的任务变量与离散状态抽象成贝叶斯网络，显式捕捉条件依赖。给定证据不完全的查询，框架做贝叶斯推断估计目标后验，用后验熵度量预测不确定性，并以期望信息增益优先排序未观测的候选证据；观测证据、推断后验和不确定性摘要与文本输入融合以指导 llm 预测。跨六个 llm 的评测显示，相对向量与图基线在预测准确率、检索效率和持续记忆更新上均一致提升。  贝叶斯图记忆检索 haowen wan wenqing zhou zhaoyang li qianqian yang graph-based retrieval rag">
+<div class="paper-card-index">08</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P2">P2 · 相关</span><span>贝叶斯图记忆检索</span>
+<time>arXiv · 2026-12-01</time></div>
+<h3><a href="papers/2612.01614.html">Bayesian Graphical Memory for Active Evidence Retrieval in Large Language Models</a></h3>
+<p class="quick"><b>快速摘要</b> 用 RAG 给 LLM 接外部知识已成知识密集推理的标准做法，但主流的向量检索与图检索管线用语义相似或确定性实体—关系链接组织语料，缺少对任务变量的显式联合概率分布，难以利用跨历史记录的统计依赖，也难以在部分可观测下判断哪些缺失观测最重要。论文提出基于可更新贝叶斯图记忆的检索增强推理框架：把历史记录中反复出现的任务变量与离散状态抽象成贝叶斯网络，显式捕捉条件依赖。给定证据不完全的查询，框架做贝叶斯推断估计目标后验，用后验熵度量预测不确定性，并以期望信息增益优先排序未观测的候选证据；观测证据、推断后验和不确定性摘要与文本输入融合以指导 LLM 预测。跨六个 LLM 的评测显示，相对向量与图基线在预测准确率、检索效率和持续记忆更新上均一致提升。</p><p class="card-tech"><b>阅读提示</b> 先看贝叶斯图记忆如何从历史记录抽象，再看后验熵与期望信息增益的检索排序；最后看六 LLM 的评测与更新实验。</p>
+<div class="paper-actions"><a href="papers/2612.01614.html">读论文卡</a><a href="https://arxiv.org/abs/2612.01614">arXiv 原文</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2612.01614" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2612.01614">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2612.01614">略过</button></div></div></article>
+<article class="paper-card" data-pid="2611.37284" data-catalog-card data-category="因果发现评测" data-priority="P2" data-keywords="evaluating retrieval-augmented large language models for causal discovery in cerebral palsy 理解神经肌肉损伤如何影响步态与功能结局是脑瘫研究的关键目标；识别这些因果关系需谨慎解读临床数据、领域知识与建模假设。llm 可提供背景知识，但回答可能缺少可靠因果判断所需的专门信息与支持证据，从科学文献检索可补充领域知识与证据。论文在精选脑瘫文献语料上，比较无检索 llm、基于文本的检索与基于图的检索，用两个涉及代谢功率与步态运动学的因果发现基准。结果显示检索改善了代谢功率任务的表现，但在步态运动学任务上并不优于无检索推理：说明检索在某些设置下改善因果发现，但收益跨任务不一致，额外上下文不必然提升性能。作者强调科学文献作为 llm 因果发现知识来源的价值与局限。  因果发现评测 amana batool zhangchi qiu christopher p. carty michael schwartz alan wee-chung liew graph-based retrieval">
+<div class="paper-card-index">09</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P2">P2 · 相关</span><span>因果发现评测</span>
+<time>arXiv · 2026-11-27</time></div>
+<h3><a href="papers/2611.37284.html">Evaluating Retrieval-Augmented Large Language Models for Causal Discovery in Cerebral Palsy</a></h3>
+<p class="quick"><b>快速摘要</b> 理解神经肌肉损伤如何影响步态与功能结局是脑瘫研究的关键目标；识别这些因果关系需谨慎解读临床数据、领域知识与建模假设。LLM 可提供背景知识，但回答可能缺少可靠因果判断所需的专门信息与支持证据，从科学文献检索可补充领域知识与证据。论文在精选脑瘫文献语料上，比较无检索 LLM、基于文本的检索与基于图的检索，用两个涉及代谢功率与步态运动学的因果发现基准。结果显示检索改善了代谢功率任务的表现，但在步态运动学任务上并不优于无检索推理：说明检索在某些设置下改善因果发现，但收益跨任务不一致，额外上下文不必然提升性能。作者强调科学文献作为 LLM 因果发现知识来源的价值与局限。</p><p class="card-tech"><b>阅读提示</b> 先看两个因果发现基准与三种检索设置，再看代谢功率与步态运动学的分化结果；最后思考何时检索有害。</p>
+<div class="paper-actions"><a href="papers/2611.37284.html">读论文卡</a><a href="https://arxiv.org/abs/2611.37284">arXiv 原文</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2611.37284" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2611.37284">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2611.37284">略过</button></div></div></article>
+<article class="paper-card" data-pid="2404.16130" data-catalog-card data-category="全局摘要" data-priority="P0" data-keywords="from local to global: a graph rag approach to query-focused summarization 问一批文档共同讨论了什么，少数相似段落很难覆盖分散的主题。作者先抽取实体关系图，预生成社区摘要，再让各社区分别回答问题，最后汇总成完整回答。在百万 token 量级的语料上，作者发现全局问题的答案覆盖度与多样性均有改善。  全局摘要 graph rag graphrag rag">
+<div class="paper-card-index">10</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P0">P0 · 核心</span><span class="seed-mark">基础论文</span><span>全局摘要</span>
+<time>arXiv · 2024-04-24</time></div>
+<h3><a href="papers/2404.16130.html">From Local to Global: A Graph RAG Approach to Query-Focused Summarization</a></h3>
+<p class="quick"><b>快速摘要</b> 问一批文档共同讨论了什么，少数相似段落很难覆盖分散的主题。作者先抽取实体关系图，预生成社区摘要，再让各社区分别回答问题，最后汇总成完整回答。在百万 token 量级的语料上，作者发现全局问题的答案覆盖度与多样性均有改善。</p><p class="card-tech"><b>阅读提示</b> 从全局问题的示例入手，跟随一个社区的局部回答，看它如何进入最终摘要。</p>
+<div class="paper-actions"><a href="papers/2404.16130.html">读论文卡</a><a href="https://arxiv.org/abs/2404.16130">arXiv 原文</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2404.16130" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2404.16130">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2404.16130">略过</button></div></div></article>
+<article class="paper-card" data-pid="2405.14831" data-catalog-card data-category="多跳证据检索" data-priority="P0" data-keywords="hipporag: neurobiologically inspired long-term memory for large language models 面对需要多段证据的问题，逐轮调用语言模型检索会增加时延与成本。hipporag 结合语言模型、知识图谱和个性化 pagerank，用查询实体引导图上的关联传播。作者报告单步检索在多跳问答中可达到或超过 ircot 的表现，速度提高到原来的 6 至 13 倍。  多跳证据检索 long-term memory">
+<div class="paper-card-index">11</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P0">P0 · 核心</span><span class="seed-mark">基础论文</span><span>多跳证据检索</span>
+<time>arXiv · 2024-05-23</time></div>
+<h3><a href="papers/2405.14831.html">HippoRAG: Neurobiologically Inspired Long-Term Memory for Large Language Models</a></h3>
+<p class="quick"><b>快速摘要</b> 面对需要多段证据的问题，逐轮调用语言模型检索会增加时延与成本。HippoRAG 结合语言模型、知识图谱和个性化 PageRank，用查询实体引导图上的关联传播。作者报告单步检索在多跳问答中可达到或超过 IRCoT 的表现，速度提高到原来的 6 至 13 倍。</p><p class="card-tech"><b>阅读提示</b> 先看查询实体怎样转化为传播起点，再对照单步与迭代检索的成本。</p>
+<div class="paper-actions"><a href="papers/2405.14831.html">读论文卡</a><a href="https://arxiv.org/abs/2405.14831">arXiv 原文</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2405.14831" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2405.14831">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2405.14831">略过</button></div></div></article>
+<article class="paper-card" data-pid="2410.05779" data-catalog-card data-category="图索引与效率" data-priority="P0" data-keywords="lightrag: simple and fast retrieval-augmented generation 平铺的文本块很容易把实体细节与跨文档的关系拆散。lightrag 把向量表示和图结构结合起来，分别检索低层实体与高层关系，并支持增量纳入新文档。作者报告该设计改善了检索准确性和效率，提供了开源实现。  图索引与效率 graphrag">
+<div class="paper-card-index">12</div><div class="paper-card-main">
+<div class="paper-meta"><span class="priority priority-P0">P0 · 核心</span><span class="seed-mark">基础论文</span><span>图索引与效率</span>
+<time>arXiv · 2024-10-08</time></div>
+<h3><a href="papers/2410.05779.html">LightRAG: Simple and Fast Retrieval-Augmented Generation</a></h3>
+<p class="quick"><b>快速摘要</b> 平铺的文本块很容易把实体细节与跨文档的关系拆散。LightRAG 把向量表示和图结构结合起来，分别检索低层实体与高层关系，并支持增量纳入新文档。作者报告该设计改善了检索准确性和效率，提供了开源实现。</p><p class="card-tech"><b>阅读提示</b> 选一个实体问题和一个主题问题，比较两路检索各自提供的证据。</p>
+<div class="paper-actions"><a href="papers/2410.05779.html">读论文卡</a><a href="https://arxiv.org/abs/2410.05779">arXiv 原文</a></div></div>
+<div class="paper-card-tools"><button class="readbtn" type="button" data-read-toggle="2410.05779" title="标记已读" aria-label="标记已读">✓</button><div class="prefbar">
+<button class="prefbtn" type="button" data-pref-toggle="like" data-pref-id="2410.05779">关注</button>
+<button class="prefbtn" type="button" data-pref-toggle="dismiss" data-pref-id="2410.05779">略过</button></div></div></article></div></section></main><footer class="footer"><div>跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。</div><div>阅读进度保存在当前浏览器</div></footer>
+<script src="assets/graphrag.js"></script></body></html>

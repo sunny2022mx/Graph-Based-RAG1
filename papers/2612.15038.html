@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROPE: Relational Orchestration of Parallel Evidence for Multi-Hop RAG · GraphRAG 研究速递</title>
+<meta name="description" content="跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/graphrag.css"></head>
+<body><header class="masthead">
+<div class="masthead-kicker">A research digest for Graph-Based Retrieval-Augmented Generation</div>
+<div class="masthead-row"><a class="brand" href="../index.html">GraphRAG 研究速递</a>
+<div class="masthead-meta"><span>第 2026-12-23 期</span><span>每日更新 · 北京时间 09:00 启动检索</span></div></div>
+</header><nav class="site-nav" aria-label="主导航"><a class="nav-link" href="../index.html">头版</a><a class="nav-link" href="../issues/2026-12-23.html">本期速递</a><a class="nav-link" href="../pages/catalog.html">论文目录</a><a class="nav-link" href="../pages/dblp.html">DBLP 论文库</a><a class="nav-link" href="../pages/timeline.html">时间线</a><span class="nav-streak">◆ 连续追踪 <b data-streak>0</b> 天</span></nav>
+<main><article class="detail-wrap" data-pid="2612.15038"><div class="detail">
+<div class="kicker">关系驱动检索 · AAAI 2027 已录用 · P1 · arXiv 2026-12-09</div>
+<h1>ROPE: Relational Orchestration of Parallel Evidence for Multi-Hop RAG</h1><p class="meta">Hangqi Ren, Zhaobo Zhang, Guowei Li, Yulong Han, Yunlong Hou, Hao Ya, Donggang Cao</p>
+<div class="paper-actions"><a href="https://arxiv.org/abs/2612.15038">arXiv 原文</a></div>
+<h2>快速摘要</h2><p>KG-RAG 常用实体—关系图连接跨文档证据，但关系信号往往只出现在个别阶段，排序时又被压成节点或文档分数，导致证据虽相关却不遵循问题的关系结构。ROPE 把关系作为多跳检索的组织结构：在句级隐式图中保留并锚定语料关系，把问题编译成依赖感知的关系查询，并行检索候选句子，再用受控装配拼成紧凑证据组。作者在 HotpotQA、2WikiMultihopQA 和 MuSiQue 上报告，在相同编码器与回答模型下平均准确率高 4.7%。</p><h2>核心问题</h2><p>现有 KG-RAG 仅在个别阶段使用关系，排序时又把关系信号压成节点或文档分数，无法保证证据链遵循问题要求的关系结构。</p><h2>方法怎么做</h2><p>在句级隐式图中锚定语料关系；把问题拆成依赖感知的关系查询并并行检索句子；用受控装配形成紧凑证据组。</p><h2>主要贡献</h2><p>提出“关系贯穿全程”的设计原则并实现为 ROPE，让关系结构同时指导查询、召回与证据组装。</p><h2>证据和实验</h2><p>三个多跳基准上，在相同编码器与回答模型下比最强基线平均准确率高 4.7%；摘要还报告证据密度、完整链覆盖、在线时延和 token 消耗的改善，以及各阶段的消融。</p><h2>边界与风险</h2><p>关系抽取和查询分解的错误会沿链路传播；摘要未给出开放域、跨领域或更大规模语料的验证，需核对额外预处理成本。</p><h2>建议阅读顺序</h2><p>先看句级隐式图如何保存关系，再看关系查询分解与并行检索，最后核对证据密度、完整链覆盖和成本。</p><details><summary>查看作者摘要原文</summary><p lang="en">Knowledge-graph-augmented RAG (KG-RAG) connects information across documents through entity--relation graphs, providing a natural mechanism for recovering evidence chains in multi-hop QA. However, existing KG-RAG methods tend to use relations at individual stages rather than throughout the retrieval process. During ranking, relation signals are often reduced to node or document scores and no longer guide evidence assembly across hops. Without such guidance, evidence can be highly relevant or graph-connected but still fail to follow the question&#x27;s relation structure, producing an incomplete or incorrect chain. To address this, we present Relation-Driven Throughout, a design principle that makes relations the organizing structure of multi-hop retrieval, and implement it as ROPE. ROPE preserves and anchors corpus relations in a sentence-level implicit graph. It compiles the question into dependency-aware relation queries, retrieves candidate sentences for them in parallel, and uses controlled assembly to form compact evidence groups. Across HotpotQA, 2WikiMultihopQA, and MuSiQue, ROPE achieves 4.7% higher average accuracy than the strongest baseline under a common encoder and answer model. It also improves evidence density and complete-chain coverage under a fixed budget while maintaining low online latency and token consumption. Ablations confirm the contribution of relation-driven design at each evaluated stage.</p></details><div class="paper-actions"><a href="../issues/2026-12-23.html">返回 2026-12-23 速递</a><a href="../pages/catalog.html">论文目录 →</a></div>
+</div><aside class="detail-side"><button class="readbtn" type="button" data-read-toggle="2612.15038" title="标记已读" aria-label="标记已读">✓</button> 标记已读<dl>
+<dt>一句话导读</dt><dd>把关系当作贯穿检索全过程的组织骨架，而不是只在排序时折算成节点或文档分数。</dd>
+<dt>选编日期</dt><dd>2026-12-23</dd><dt>关键词</dt><dd>multi-hop retrieval, rag</dd></dl>
+<a href="../pages/dblp.html">浏览 DBLP 论文库 →</a></aside></article></main><footer class="footer"><div>跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。</div><div>阅读进度保存在当前浏览器</div></footer>
+<script src="../assets/graphrag.js"></script></body></html>

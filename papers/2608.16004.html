@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LineageRAG: Harnessing GraphRAG by Constructing Evidence Lineages with Source Grounding · GraphRAG 研究速递</title>
+<meta name="description" content="跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/graphrag.css"></head>
+<body><header class="masthead">
+<div class="masthead-kicker">A research digest for Graph-Based Retrieval-Augmented Generation</div>
+<div class="masthead-row"><a class="brand" href="../index.html">GraphRAG 研究速递</a>
+<div class="masthead-meta"><span>第 2026-12-30 期</span><span>每日更新 · 北京时间 09:00 启动检索</span></div></div>
+</header><nav class="site-nav" aria-label="主导航"><a class="nav-link" href="../index.html">头版</a><a class="nav-link" href="../issues/2026-12-30.html">本期速递</a><a class="nav-link" href="../pages/catalog.html">论文目录</a><a class="nav-link" href="../pages/dblp.html">DBLP 论文库</a><a class="nav-link" href="../pages/timeline.html">时间线</a><span class="nav-streak">◆ 连续追踪 <b data-streak>0</b> 天</span></nav>
+<main><article class="detail-wrap" data-pid="2608.16004"><div class="detail">
+<div class="kicker">证据谱系与溯源 · P1 · arXiv 2026-08-17</div>
+<h1>LineageRAG: Harnessing GraphRAG by Constructing Evidence Lineages with Source Grounding</h1><p class="meta">Linyao Zheng, Xuhang Shi, Zhifang Mao, Sai Zhou, Shuaixian An, Xiuquan Hou, Jinze Li</p>
+<div class="paper-actions"><a href="https://arxiv.org/abs/2608.16004">arXiv 原文</a><a href="https://dblp.org/rec/journals/corr/abs-2608-16004">DBLP · CoRR 2026</a> <a href="https://doi.org/10.48550/ARXIV.2608.16004">DOI ↗</a></div>
+<h2>快速摘要</h2><p>图式 RAG（GraphRAG）在结构化语料图上为多跳问题找证据，但现有方法把证据发现与来源落地之间的联系留在隐处。LineageRAG 为每个由查询派生的证据需求构造一条证据谱系：先初始化证据需求，再在语料图上按需求条件检索扩展每条谱系，同时保留每个候选对应的需求；谱系补全利用这些来源信息选择互补段落，并在需求得到支持时用逐字的源文本跨度把它落地。HotpotQA、2WikiMultiHopQA 与 MuSiQue 上，作者报告相对领先 GraphRAG 基线，R@5、EM、F1 平均提升 3.51、5.96、5.22 点。</p><h2>核心问题</h2><p>现有 GraphRAG 把证据发现与来源落地之间的联系隐式化，难以确认哪些证据支持了哪个查询需求并逐字溯源。</p><h2>方法怎么做</h2><p>LineageRAG 为每个查询派生证据需求初始化并维护一条谱系：按需求条件在图上游走、保留候选的具体需求，互补选取段落，需求被支持时用 verbatim source span 补全。</p><h2>主要贡献</h2><p>把多跳证据组织成以需求为单位、带逐字来源落地的证据谱系，让发现与溯源同构。</p><h2>证据和实验</h2><p>HotpotQA、2WikiMultiHopQA、MuSiQue 上相对领先 GraphRAG 基线，R@5、EM、F1 平均提升 3.51、5.96、5.22 点。</p><h2>边界与风险</h2><p>摘要未给调用成本、需求初始化方式与错误传播分析；对答案正确但来源片段不匹配的情形处理需核对。</p><h2>建议阅读顺序</h2><p>先看证据需求如何初始化和条件化扩展，再看谱系补全如何选互补段落并绑定逐字跨度；最后看三个基准结果。</p><details><summary>查看作者摘要原文</summary><p lang="en">Graph-based Retrieval-Augmented Generation (GraphRAG) retrieves evidence for multi-hop questions over structured cor- pus graphs. Existing GraphRAG methods leave the connection between evidence discovery and source grounding implicit. We propose LineageRAG, which constructs one evidence lin- eage for each query-derived evidence demand and completes it with a verbatim source span when the selected evidence supports that demand. LineageRAG first initializes the evi- dence demands. It then expands each lineage through demand- conditioned retrieval over the corpus graph while retaining the demand associated with every candidate. Lineage completion uses this provenance to select complementary passages and grounds supported demands in verbatim source text. Experi- ments on HotpotQA, 2WikiMultiHopQA, and MuSiQue show that LineageRAG improves R@5, EM, and F1 by 3.51, 5.96, and 5.22 points on average over leading GraphRAG baselines.</p></details><div class="paper-actions"><a href="../issues/2026-12-30.html">返回 2026-12-30 速递</a><a href="../pages/catalog.html">论文目录 →</a></div>
+</div><aside class="detail-side"><button class="readbtn" type="button" data-read-toggle="2608.16004" title="标记已读" aria-label="标记已读">✓</button> 标记已读<dl>
+<dt>一句话导读</dt><dd>为每个查询派生的证据需求建一条证据谱系：沿图按需求条件检索、保留候选对应的需求，需求被支持时用原文逐字跨度完成谱系。</dd>
+<dt>选编日期</dt><dd>2026-12-30</dd><dt>关键词</dt><dd>graphrag, graph-based retrieval</dd></dl>
+<a href="../pages/dblp.html">浏览 DBLP 论文库 →</a></aside></article></main><footer class="footer"><div>跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。</div><div>阅读进度保存在当前浏览器</div></footer>
+<script src="../assets/graphrag.js"></script></body></html>

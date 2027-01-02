@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beyond Chunk-Local Extraction: Cross-Chunk Graph Augmentation for GraphRAG · GraphRAG 研究速递</title>
+<meta name="description" content="跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/graphrag.css"></head>
+<body><header class="masthead">
+<div class="masthead-kicker">A research digest for Graph-Based Retrieval-Augmented Generation</div>
+<div class="masthead-row"><a class="brand" href="../index.html">GraphRAG 研究速递</a>
+<div class="masthead-meta"><span>第 2026-12-23 期</span><span>每日更新 · 北京时间 09:00 启动检索</span></div></div>
+</header><nav class="site-nav" aria-label="主导航"><a class="nav-link" href="../index.html">头版</a><a class="nav-link" href="../issues/2026-12-23.html">本期速递</a><a class="nav-link" href="../pages/catalog.html">论文目录</a><a class="nav-link" href="../pages/dblp.html">DBLP 论文库</a><a class="nav-link" href="../pages/timeline.html">时间线</a><span class="nav-streak">◆ 连续追踪 <b data-streak>0</b> 天</span></nav>
+<main><article class="detail-wrap" data-pid="2605.28004"><div class="detail">
+<div class="kicker">跨块图补全 · ICLR 2027 在审 · P1 · arXiv 2026-05-27</div>
+<h1>Beyond Chunk-Local Extraction: Cross-Chunk Graph Augmentation for GraphRAG</h1><p class="meta">Jiaming Zhang, Yibo Zhao, Jing Yu, Jianxiang Yu, Xiang Li</p>
+<div class="paper-actions"><a href="https://arxiv.org/abs/2605.28004">arXiv 原文</a><a href="https://dblp.org/rec/journals/corr/abs-2605-28004">DBLP · CoRR 2026</a> <a href="https://doi.org/10.48550/ARXIV.2605.28004">DOI ↗</a></div>
+<h2>快速摘要</h2><p>GraphRAG 的实体和关系通常在单个 chunk 内抽取，证据横跨多个 chunk 的跨块关系因此系统性缺席。把所有块组合都交给 LLM 穷举并不现实。CrossAug 是一个离线图增强步骤：用自监督的图损坏构造训练对，训练拓扑感知 GNN 给子图打分以发现缺失连接，只对高分区域调用 LLM 做有证据依据的补全。作者在三个基于 LLM 的 GraphRAG 框架、四个多跳与长文档 QA 基准上报告一致提升。</p><h2>核心问题</h2><p>现有 GraphRAG 只在单个 chunk 内抽取实体与关系，跨多个段落的证据关系从索引中系统性缺失，而穷举块组合又不可行。</p><h2>方法怎么做</h2><p>用自监督图损坏训练拓扑感知 GNN，对子图的缺失程度打分，只对高分区域用带证据的 LLM 补全，在查询前离线增强索引。</p><h2>主要贡献</h2><p>把跨块关系补全做成可扩展的离线增强步骤，并让 GNN 找出值得付出 LLM 补全成本的高分区域。</p><h2>证据和实验</h2><p>三个 LLM GraphRAG 框架 × 四个多跳或长文档 QA 基准上，摘要报告各项指标一致改善；具体幅度、补全开销与消融需查正文。</p><h2>边界与风险</h2><p>GNN 的伪标签来自自监督破坏，未必对应真实缺失；LLM 补全可能引入错误关系，需要检查错误传播和补全成本。</p><h2>建议阅读顺序</h2><p>先看跨块关系缺失的例子与自监督训练对，再看 GNN 打分和 LLM 补全，最后检查四类基准上的结果。</p><details><summary>查看作者摘要原文</summary><p lang="en">GraphRAG extends retrieval-augmented generation by organizing corpora as explicit knowledge graphs, enabling graph-based retrieval for complex question answering. However, existing frameworks extract entities and relations within individual chunks, leaving cross-chunk relations -- those whose evidence spans multiple passages -- systematically absent from the index. Exhaustive LLM-based recovery of such relations is impractical due to the combinatorial explosion of chunk combinations. We present CrossAug, a GNN-guided CROSS-Chunk Graph AUGmentation method that enriches GraphRAG indices with cross-chunk relational structure as an offline step before query-time retrieval. CrossAug derives training supervision through self-supervised graph corruption, uses a topology-aware GNN to score subgraphs for missingness, and applies evidence-grounded LLM completion only to selected high-scoring regions. Experiments on three LLM-based GraphRAG frameworks across four multi-hop and long-document QA benchmarks demonstrate that CrossAug consistently improves performance, confirming the benefit of cross-chunk graph augmentation for retrieval-based question answering. Our code is available at https://github.com/DonFinliani/CrossAug.</p></details><div class="paper-actions"><a href="../issues/2026-12-23.html">返回 2026-12-23 速递</a><a href="../pages/catalog.html">论文目录 →</a></div>
+</div><aside class="detail-side"><button class="readbtn" type="button" data-read-toggle="2605.28004" title="标记已读" aria-label="标记已读">✓</button> 标记已读<dl>
+<dt>一句话导读</dt><dd>只在块内抽取会让跨段落证据从索引中消失；用 GNN 定位缺失区域，再让 LLM 只补高分区域。</dd>
+<dt>选编日期</dt><dd>2026-12-23</dd><dt>关键词</dt><dd>graphrag, graph-based retrieval</dd></dl>
+<a href="../pages/dblp.html">浏览 DBLP 论文库 →</a></aside></article></main><footer class="footer"><div>跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。</div><div>阅读进度保存在当前浏览器</div></footer>
+<script src="../assets/graphrag.js"></script></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAGU: A Multi-Step GraphRAG Engine with a Compact Domain-Adapted LLM · GraphRAG 研究速递</title>
+<meta name="description" content="跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/graphrag.css"></head>
+<body><header class="masthead">
+<div class="masthead-kicker">A research digest for Graph-Based Retrieval-Augmented Generation</div>
+<div class="masthead-row"><a class="brand" href="../index.html">GraphRAG 研究速递</a>
+<div class="masthead-meta"><span>第 2026-12-22 期</span><span>每日更新 · 北京时间 09:00 启动检索</span></div></div>
+</header><nav class="site-nav" aria-label="主导航"><a class="nav-link" href="../index.html">头版</a><a class="nav-link" href="../issues/2026-12-22.html">本期速递</a><a class="nav-link" href="../pages/catalog.html">论文目录</a><a class="nav-link" href="../pages/dblp.html">DBLP 论文库</a><a class="nav-link" href="../pages/timeline.html">时间线</a><span class="nav-streak">◆ 连续追踪 <b data-streak>0</b> 天</span></nav>
+<main><article class="detail-wrap" data-pid="2607.11683"><div class="detail">
+<div class="kicker">图构建与消歧 · P1 · arXiv 2026-07-13</div>
+<h1>RAGU: A Multi-Step GraphRAG Engine with a Compact Domain-Adapted LLM</h1><p class="meta">Mikhail Komarov, Ivan Bondarenko, Stanislav Shtuka, Oleg Sedukhin, Roman Shuvalov, Yana Dementyeva, Matvey Solovyov, Nikolay O. Nikitin</p>
+<div class="paper-actions"><a href="https://arxiv.org/abs/2607.11683">arXiv 原文</a><a href="https://dblp.org/rec/conf/emnlp/KomarovBSSSDSN26">DBLP · EMNLP (System Demonstrations) 2026</a></div>
+<h2>快速摘要</h2><p>单次抽取容易产生重复实体，破坏跨文档检索。RAGU 做两阶段类型化抽取，用 DBSCAN 去重，再由语言模型汇总，最后以 Leiden 算法划分社区。作者报告 7B 抽取器在建图指标的调和均值上相对 Qwen2.5-32B 提升 12.5%，医学基准的证据召回率最高为 0.84。</p><h2>核心问题</h2><p>单次抽取容易产生重复实体，破坏跨文档检索。</p><h2>方法怎么做</h2><p>RAGU 做两阶段类型化抽取，用 DBSCAN 去重，再由语言模型汇总，最后以 Leiden 算法划分社区。</p><h2>主要贡献</h2><p>把知识抽取和实体归并分开后，能独立评估小模型在建图阶段的表现。</p><h2>证据和实验</h2><p>作者报告 7B 抽取器在建图指标的调和均值上相对 Qwen2.5-32B 提升 12.5%，医学基准的证据召回率最高为 0.84。</p><h2>边界与风险</h2><p>问答评分对答案格式敏感，证据覆盖更完整也未必提高精确匹配率。</p><h2>建议阅读顺序</h2><p>先比较抽取器，再对照证据召回率和答案格式统一前后的问答结果。</p><details><summary>查看作者摘要原文</summary><p lang="en">Graph retrieval-augmented generation (GraphRAG) enhances large language models with structured knowledge, yet existing systems construct knowledge graphs in a single extraction pass, producing noisy entities and brittle retrieval. RAGU, an open-source modular GraphRAG engine, addresses this by separating extraction from consolidation: entities and relations pass through two-stage typed extraction, DBSCAN-backed deduplication, LLM summarization, and Leiden community detection. A key insight motivates a compact extractor: the skills an in-pipeline LLM needs - comprehension, extraction, reasoning over context - are language skills that grow only weakly with model size, unlike factual world knowledge. Accordingly, we train Meno-Lite-0.1, a 7B model optimized for language skills, which outperforms Qwen2.5-32B on knowledge-graph construction (+12.5% relative harmonic mean) and matches it on English GraphRAG tasks. On GraphRAG-Bench (Medical), RAGU retrieves the most complete context at every factoid level (evidence recall up to 0.84 vs. $\leq$0.76) and overtakes HippoRAG2 on synthesis tasks; on multi-hop factoid QA, the apparent HippoRAG2 advantage is shown to be largely an answer-format artifact. RAGU is installable via $\texttt{pip install graph_ragu}$, runs on a single GPU, and is released under MIT. The source code is publicly available at https://github.com/RaguTeam/RAGU, and the Meno-Lite-0.1 model can be obtained from https://huggingface.co/bond005/meno-lite-0.1.</p></details><div class="paper-actions"><a href="../issues/2026-12-22.html">返回 2026-12-22 速递</a><a href="../pages/catalog.html">论文目录 →</a></div>
+</div><aside class="detail-side"><button class="readbtn" type="button" data-read-toggle="2607.11683" title="标记已读" aria-label="标记已读">✓</button> 标记已读<dl>
+<dt>一句话导读</dt><dd>先抽取再合并，用小模型检验建图究竟需要多少模型容量。</dd>
+<dt>选编日期</dt><dd>2026-12-22</dd><dt>关键词</dt><dd>graphrag</dd></dl>
+<a href="../pages/dblp.html">浏览 DBLP 论文库 →</a></aside></article></main><footer class="footer"><div>跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。</div><div>阅读进度保存在当前浏览器</div></footer>
+<script src="../assets/graphrag.js"></script></body></html>

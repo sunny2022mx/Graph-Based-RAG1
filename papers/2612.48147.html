@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benchmarking and Improving GraphRAG Methods Under Polysemous Scenarios · GraphRAG 研究速递</title>
+<meta name="description" content="跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/graphrag.css"></head>
+<body><header class="masthead">
+<div class="masthead-kicker">A research digest for Graph-Based Retrieval-Augmented Generation</div>
+<div class="masthead-row"><a class="brand" href="../index.html">GraphRAG 研究速递</a>
+<div class="masthead-meta"><span>第 2026-12-31 期</span><span>每日更新 · 北京时间 09:00 启动检索</span></div></div>
+</header><nav class="site-nav" aria-label="主导航"><a class="nav-link" href="../index.html">头版</a><a class="nav-link" href="../issues/2026-12-31.html">本期速递</a><a class="nav-link" href="../pages/catalog.html">论文目录</a><a class="nav-link" href="../pages/dblp.html">DBLP 论文库</a><a class="nav-link" href="../pages/timeline.html">时间线</a><span class="nav-streak">◆ 连续追踪 <b data-streak>0</b> 天</span></nav>
+<main><article class="detail-wrap" data-pid="2612.48147"><div class="detail">
+<div class="kicker">多义词实体消歧 · P1 · arXiv 2026-12-30</div>
+<h1>Benchmarking and Improving GraphRAG Methods Under Polysemous Scenarios</h1><p class="meta">Chenfeng Xu, Tao Gong, Qi Chu, Nenghai Yu</p>
+<div class="paper-actions"><a href="https://arxiv.org/abs/2612.48147">arXiv 原文</a></div>
+<h2>快速摘要</h2><p>GraphRAG 通过 LLM 建的知识图组织外部知识，在多跳推理等复杂问答上有优势；但为保持图连通性，现有方法常把同名或近名的实体节点合并，可能将一个节点混入不同概念的知识、引入无关信息。作者构建 PolysemyQA 基准评测多义场景，发现在其上现有多款 GraphRAG 方法答案准确率明显下降。于是提出 DeNoM：一个减少同名实体噪声的即插即用方法，把混合的实体知识解耦成可独立选择的节点，并按上下文过滤无关知识，实现更细粒度噪声过滤。实验显示 DeNoM 在多义场景持续提高多款既有 GraphRAG 方法的性能，也提升它们在 HotpotQA、2WikiMultiHopQA、MuSiQue 等通用问答基准上的表现。</p><h2>核心问题</h2><p>现有 GraphRAG 为保持连通性把同名或近名实体合并，可能混入不同概念知识、引入无关信息，多义场景下准确率明显下降。</p><h2>方法怎么做</h2><p>构建 PolysemyQA 多义场景基准；提出即插即用 DeNoM，把混合实体知识解耦为可独立选择的节点，并按上下文过滤无关知识，做更细粒度噪声过滤。</p><h2>主要贡献</h2><p>揭示多义实体合并这一被忽视的 GraphRAG 噪声来源，给出基准与通用即插即用解决方案。</p><h2>证据和实验</h2><p>PolysemyQA 上现有多款 GraphRAG 方法准确率明显下降；DeNoM 在多义场景持续改进多个方法，并提升 HotpotQA、2WikiMultiHopQA、MuSiQue 等通用基准表现。</p><h2>边界与风险</h2><p>摘要未列方法与基线具体名称、提升幅度与构建成本；消歧依赖上下文质量，跨语言与极短查询下是否有效需核对。</p><h2>建议阅读顺序</h2><p>先看同名实体合并为何造成知识混淆，再看 PolysemyQA 的构造；最后看 DeNoM 的解耦与上下文过滤及其消融。</p><details><summary>查看作者摘要原文</summary><p lang="en">Graph Retrieval-Augmented Generation (GraphRAG) has shown advantages in complex question answering tasks such as multihop reasoning, since it can organize external knowledge into knowledge graphs constructed by large language models. However, to preserve graph connectivity, existing GraphRAG methods often merge entity nodes with the same or similar surface names, potentially mixing knowledge about distinct concepts within a single node and introducing irrelevant information. To study this underexplored problem, we construct PolysemyQA, a question answering benchmark designed for polysemous scenarios, and evaluate multiple existing GraphRAG methods on it. Our findings reveal that polysemy leads to a clear drop in the answer accuracy of existing GraphRAG methods. We propose DeNoM, a plug-in method for reducing same-name entity noise. DeNoM decouples mixed entity knowledge into independently selectable nodes and filters irrelevant knowledge based on context, achieving finer-grained noise filtering. Experimental results show that DeNoM consistently improves the performance of multiple existing GraphRAG methods in polysemous scenarios while also boosting their performance on general question answering benchmarks such as HotpotQA, 2WikiMultihopQA, and MuSiQue.</p></details><div class="paper-actions"><a href="../issues/2026-12-31.html">返回 2026-12-31 速递</a><a href="../pages/catalog.html">论文目录 →</a></div>
+</div><aside class="detail-side"><button class="readbtn" type="button" data-read-toggle="2612.48147" title="标记已读" aria-label="标记已读">✓</button> 标记已读<dl>
+<dt>一句话导读</dt><dd>现有 GraphRAG 合并同名或近名实体会混入不同概念的知识；作者构建多义场景基准 PolysemyQA，并提出即插即用的 DeNoM 解耦同名实体噪声。</dd>
+<dt>选编日期</dt><dd>2026-12-31</dd><dt>关键词</dt><dd>graphrag</dd></dl>
+<a href="../pages/dblp.html">浏览 DBLP 论文库 →</a></aside></article></main><footer class="footer"><div>跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。</div><div>阅读进度保存在当前浏览器</div></footer>
+<script src="../assets/graphrag.js"></script></body></html>

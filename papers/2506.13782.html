@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XGraphRAG: Interactive Visual Analysis for Graph-based Retrieval-Augmented Generation · GraphRAG 研究速递</title>
+<meta name="description" content="跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/graphrag.css"></head>
+<body><header class="masthead">
+<div class="masthead-kicker">A research digest for Graph-Based Retrieval-Augmented Generation</div>
+<div class="masthead-row"><a class="brand" href="../index.html">GraphRAG 研究速递</a>
+<div class="masthead-meta"><span>第 2026-12-26 期</span><span>每日更新 · 北京时间 09:00 启动检索</span></div></div>
+</header><nav class="site-nav" aria-label="主导航"><a class="nav-link" href="../index.html">头版</a><a class="nav-link" href="../issues/2026-12-26.html">本期速递</a><a class="nav-link" href="../pages/catalog.html">论文目录</a><a class="nav-link" href="../pages/dblp.html">DBLP 论文库</a><a class="nav-link" href="../pages/timeline.html">时间线</a><span class="nav-streak">◆ 连续追踪 <b data-streak>0</b> 天</span></nav>
+<main><article class="detail-wrap" data-pid="2506.13782"><div class="detail">
+<div class="kicker">可解释可视化 · P2 · arXiv 2025-06-10</div>
+<h1>XGraphRAG: Interactive Visual Analysis for Graph-based Retrieval-Augmented Generation</h1><p class="meta">Ke Wang, Bo Pan, Yingchaojie Feng, Yuwei Wu, Jieyi Chen, Minfeng Zhu, Wei Chen</p>
+<div class="paper-actions"><a href="https://arxiv.org/abs/2506.13782">arXiv 原文</a><a href="https://dblp.org/rec/conf/pacificvis/WangPFWC0025">DBLP · PacificVis 2025</a> <a href="https://doi.org/10.1109/PACIFICVIS64226.2025.00005">DOI ↗</a></div>
+<h2>快速摘要</h2><p>GraphRAG 用图作为中间表示，能更好捕捉语料中的结构化关系，提升生成精度与全面性；但它的处理流程复杂，构图和查询时的大量 LLM 调用让开发者难以分析其在自家数据上的有效性，限制了可解释性和可用性。论文提出可视分析框架，帮助 RAG 开发者找出 GraphRAG 的关键召回，并沿 GraphRAG 管线追踪这些召回；实现了带一组交互式可视化的原型系统 XGraphRAG，辅助失败案例收集和改进机会识别。作者报告了有效性与可用性的评测，系统已开源。</p><h2>核心问题</h2><p>GraphRAG 管线复杂、构图和查询时 LLM 调用极多，开发者难以判断它在自己数据集上的效果和失败原因。</p><h2>方法怎么做</h2><p>提出可视分析框架并实现 XGraphRAG 原型：识别 GraphRAG 的关键召回，并用交互式可视化沿管线追踪这些召回，支持失败案例收集。</p><h2>主要贡献</h2><p>把 GraphRAG 从黑盒流程变成可沿召回路径检查的白盒分析工具，面向 RAG 开发者。</p><h2>证据和实验</h2><p>作者做了有效性、可用性评估；系统已开源。摘要未列具体用户研究规模与定量指标。</p><h2>边界与风险</h2><p>可视化分析依赖开发者手工探索，难以自动化；大规模图和多模型迭代时的性能与可扩展性需核对。</p><h2>建议阅读顺序</h2><p>先看它如何定义“关键召回”并沿管线追踪，再看交互视图；最后看验证方式与开源系统。</p><details><summary>查看作者摘要原文</summary><p lang="en">Graph-based Retrieval-Augmented Generation (RAG) has shown great capability in enhancing Large Language Model (LLM)&#x27;s answer with an external knowledge base. Compared to traditional RAG, it introduces a graph as an intermediate representation to capture better structured relational knowledge in the corpus, elevating the precision and comprehensiveness of generation results. However, developers usually face challenges in analyzing the effectiveness of GraphRAG on their dataset due to GraphRAG&#x27;s complex information processing pipeline and the overwhelming amount of LLM invocations involved during graph construction and query, which limits GraphRAG interpretability and accessibility. This research proposes a visual analysis framework that helps RAG developers identify critical recalls of GraphRAG and trace these recalls through the GraphRAG pipeline. Based on this framework, we develop XGraphRAG, a prototype system incorporating a set of interactive visualizations to facilitate users&#x27; analysis process, boosting failure cases collection and improvement opportunities identification. Our evaluation demonstrates the effectiveness and usability of our approach. Our work is open-sourced and available at https://github.com/Gk0Wk/XGraphRAG.</p></details><div class="paper-actions"><a href="../issues/2026-12-26.html">返回 2026-12-26 速递</a><a href="../pages/catalog.html">论文目录 →</a></div>
+</div><aside class="detail-side"><button class="readbtn" type="button" data-read-toggle="2506.13782" title="标记已读" aria-label="标记已读">✓</button> 标记已读<dl>
+<dt>一句话导读</dt><dd>GraphRAG 管线复杂、LLM 调用多，开发者难判断它为什么成功或失败；XGraphRAG 用交互式可视分析追踪关键召回如何穿过管线。</dd>
+<dt>选编日期</dt><dd>2026-12-26</dd><dt>关键词</dt><dd>graphrag, graph-based retrieval, rag</dd></dl>
+<a href="../pages/dblp.html">浏览 DBLP 论文库 →</a></aside></article></main><footer class="footer"><div>跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。</div><div>阅读进度保存在当前浏览器</div></footer>
+<script src="../assets/graphrag.js"></script></body></html>

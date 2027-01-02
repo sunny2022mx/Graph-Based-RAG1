@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evaluating Retrieval-Augmented Large Language Models for Causal Discovery in Cerebral Palsy · GraphRAG 研究速递</title>
+<meta name="description" content="跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/graphrag.css"></head>
+<body><header class="masthead">
+<div class="masthead-kicker">A research digest for Graph-Based Retrieval-Augmented Generation</div>
+<div class="masthead-row"><a class="brand" href="../index.html">GraphRAG 研究速递</a>
+<div class="masthead-meta"><span>第 2027-01-02 期</span><span>每日更新 · 北京时间 09:00 启动检索</span></div></div>
+</header><nav class="site-nav" aria-label="主导航"><a class="nav-link" href="../index.html">头版</a><a class="nav-link" href="../issues/2027-01-02.html">本期速递</a><a class="nav-link" href="../pages/catalog.html">论文目录</a><a class="nav-link" href="../pages/dblp.html">DBLP 论文库</a><a class="nav-link" href="../pages/timeline.html">时间线</a><span class="nav-streak">◆ 连续追踪 <b data-streak>0</b> 天</span></nav>
+<main><article class="detail-wrap" data-pid="2611.37284"><div class="detail">
+<div class="kicker">因果发现评测 · P2 · arXiv 2026-11-27</div>
+<h1>Evaluating Retrieval-Augmented Large Language Models for Causal Discovery in Cerebral Palsy</h1><p class="meta">Amana Batool, Zhangchi Qiu, Christopher P. Carty, Michael Schwartz, Alan Wee-Chung Liew</p>
+<div class="paper-actions"><a href="https://arxiv.org/abs/2611.37284">arXiv 原文</a></div>
+<h2>快速摘要</h2><p>理解神经肌肉损伤如何影响步态与功能结局是脑瘫研究的关键目标；识别这些因果关系需谨慎解读临床数据、领域知识与建模假设。LLM 可提供背景知识，但回答可能缺少可靠因果判断所需的专门信息与支持证据，从科学文献检索可补充领域知识与证据。论文在精选脑瘫文献语料上，比较无检索 LLM、基于文本的检索与基于图的检索，用两个涉及代谢功率与步态运动学的因果发现基准。结果显示检索改善了代谢功率任务的表现，但在步态运动学任务上并不优于无检索推理：说明检索在某些设置下改善因果发现，但收益跨任务不一致，额外上下文不必然提升性能。作者强调科学文献作为 LLM 因果发现知识来源的价值与局限。</p><h2>核心问题</h2><p>LLM 对脑瘫这类专门领域的因果判断可能缺少专业知识与证据；需要检验从科学文献检索（文本或图）是否改善因果发现，及跨任务是否一致。</p><h2>方法怎么做</h2><p>在精选脑瘫文献语料上比较 retrieval-free LLM、文本检索与图检索；用代谢功率与步态运动学两个因果发现基准评测。</p><h2>主要贡献</h2><p>给出检索增强与图检索用于脑瘫因果发现的实证比较，并指出收益依赖任务、额外上下文不必然有益。</p><h2>证据和实验</h2><p>检索改善代谢功率任务，但在步态运动学任务上不优于无检索；摘要未列具体数值。</p><h2>边界与风险</h2><p>单一疾病文献语料与两个因果发现基准；标签、专家评估和检索方法设计可能影响结论，需要更广任务验证。</p><h2>建议阅读顺序</h2><p>先看两个因果发现基准与三种检索设置，再看代谢功率与步态运动学的分化结果；最后思考何时检索有害。</p><details><summary>查看作者摘要原文</summary><p lang="en">Understanding how neuromuscular impairments affect gait and functional outcomes is a key goal of cerebral palsy research. Identifying these causal relationships requires careful interpretation of clinical data, domain knowledge, and modeling assumptions. Large language models (LLMs) offer a potential source of this background knowledge, but their responses may lack the specialized information and supporting evidence needed for reliable causal judgments. Retrieval from scientific literature provides supplementary domain knowledge and evidence to inform these judgments. We investigate this approach through a comparative study of retrieval-free LLMs, text-based retrieval, and graph-based retrieval, using a curated corpus of cerebral palsy literature and two causal discovery benchmarks involving metabolic power and gait kinematics. Results show that retrieval improves performance on the metabolic power task but does not outperform retrieval-free reasoning on the gait kinematics task, indicating improved causal discovery in some settings, but inconsistent benefits across tasks, and that additional context does not necessarily improve performance. These findings highlight both the value and limitations of scientific literature as a source of knowledge for LLM-based causal discovery in cerebral palsy.</p></details><div class="paper-actions"><a href="../issues/2027-01-02.html">返回 2027-01-02 速递</a><a href="../pages/catalog.html">论文目录 →</a></div>
+</div><aside class="detail-side"><button class="readbtn" type="button" data-read-toggle="2611.37284" title="标记已读" aria-label="标记已读">✓</button> 标记已读<dl>
+<dt>一句话导读</dt><dd>用脑瘫文献语料与代谢功率、步态运动学两个因果发现基准比较无检索 LLM、文本检索与图检索：检索只在代谢功率任务上改善，步态任务反而不如无检索。</dd>
+<dt>选编日期</dt><dd>2027-01-02</dd><dt>关键词</dt><dd>graph-based retrieval</dd></dl>
+<a href="../pages/dblp.html">浏览 DBLP 论文库 →</a></aside></article></main><footer class="footer"><div>跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。</div><div>阅读进度保存在当前浏览器</div></footer>
+<script src="../assets/graphrag.js"></script></body></html>

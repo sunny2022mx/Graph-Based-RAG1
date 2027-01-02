@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LivingRAG: Augmenting Graph RAG with Experience · GraphRAG 研究速递</title>
+<meta name="description" content="跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/graphrag.css"></head>
+<body><header class="masthead">
+<div class="masthead-kicker">A research digest for Graph-Based Retrieval-Augmented Generation</div>
+<div class="masthead-row"><a class="brand" href="../index.html">GraphRAG 研究速递</a>
+<div class="masthead-meta"><span>第 2026-12-22 期</span><span>每日更新 · 北京时间 09:00 启动检索</span></div></div>
+</header><nav class="site-nav" aria-label="主导航"><a class="nav-link" href="../index.html">头版</a><a class="nav-link" href="../issues/2026-12-22.html">本期速递</a><a class="nav-link" href="../pages/catalog.html">论文目录</a><a class="nav-link" href="../pages/dblp.html">DBLP 论文库</a><a class="nav-link" href="../pages/timeline.html">时间线</a><span class="nav-streak">◆ 连续追踪 <b data-streak>0</b> 天</span></nav>
+<main><article class="detail-wrap" data-pid="2608.25960"><div class="detail">
+<div class="kicker">GraphRAG / reusable reasoning memory · P1 · arXiv 2026-08-26</div>
+<h1>LivingRAG: Augmenting Graph RAG with Experience</h1><p class="meta">Yuzhuo Cui, Zongye Zhang, Qingjie Liu</p>
+<div class="paper-actions"><a href="https://arxiv.org/abs/2608.25960">arXiv 原文</a></div>
+<h2>快速摘要</h2><p>LivingRAG 指出现有系统通常把每个问题独立处理，推理结束后丢弃可复用的信息。它在图检索骨干上增加可写入的经验库，保存经过验证的检索信号与推理摘要，分别帮助后续问题定位证据和组织答案。多跳问答实验显示，复用相关经验时准确率提高且生成 token 减少；关键风险在于经验验证、过期和错误累积。</p><h2>核心问题</h2><p>相似问题反复出现时，传统 RAG 仍会重新找证据并从头推理，已有回答中的有用信息没有被利用。</p><h2>方法怎么做</h2><p>将验证过的实体、图邻域、问题模板和推理摘要写入经验存储，供检索与生成阶段复用。</p><h2>主要贡献</h2><p>为 GraphRAG 加入可写、可复用的推理经验，使检索线索和答案组织方式能够随问答流积累。</p><h2>证据和实验</h2><p>多跳问答基准显示准确率提升，并在命中相关历史经验时减少生成 token。</p><h2>边界与风险</h2><p>长期运行需要控制经验错误、过期和相似问题误复用，需检查经验质量与存储增长。</p><h2>建议阅读顺序</h2><p>先看经验写入和验证规则，再看检索信号、答案摘要复用以及 token/准确率对照。</p><details><summary>查看作者摘要原文</summary><p lang="en">Graph-based RAG improves multi-hop question answering by organizing evidence as a knowledge graph. However, most existing RAG systems process each query in isolation and discard useful reasoning from the LLM&#x27;s response after inference. As a result, later related queries need to retrieve evidence and reason from scratch. We propose LivingRAG, a Graph RAG framework with writable and reusable reasoning experience. LivingRAG adds a writable experience store to a graph-based retrieval backbone, enabling verified experiences to be reused during inference in two ways. Stored graph signals help retrieval find entities and passages that were useful in earlier related queries. Stored summaries provide a reference reasoning pattern for answer generation. We analyze online QA streams and find reusable signals from shared entities, graph neighborhoods, and question templates. Experiments on multi-hop QA benchmarks show that LivingRAG improves accuracy over strong RAG baselines and reduces completion-token use when relevant prior experience is reused.</p></details><div class="paper-actions"><a href="../issues/2026-12-22.html">返回 2026-12-22 速递</a><a href="../pages/catalog.html">论文目录 →</a></div>
+</div><aside class="detail-side"><button class="readbtn" type="button" data-read-toggle="2608.25960" title="标记已读" aria-label="标记已读">✓</button> 标记已读<dl>
+<dt>一句话导读</dt><dd>将已验证的历史推理写入经验库，供后续相关问题复用检索线索和答案推理模式。</dd>
+<dt>选编日期</dt><dd>2026-12-22</dd><dt>关键词</dt><dd>graph rag, knowledge graph, graph-based retrieval, rag</dd></dl>
+<a href="../pages/dblp.html">浏览 DBLP 论文库 →</a></aside></article></main><footer class="footer"><div>跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。</div><div>阅读进度保存在当前浏览器</div></footer>
+<script src="../assets/graphrag.js"></script></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Policy-Gated Verifiable Inference for GraphRAG · GraphRAG 研究速递</title>
+<meta name="description" content="跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/graphrag.css"></head>
+<body><header class="masthead">
+<div class="masthead-kicker">A research digest for Graph-Based Retrieval-Augmented Generation</div>
+<div class="masthead-row"><a class="brand" href="../index.html">GraphRAG 研究速递</a>
+<div class="masthead-meta"><span>第 2026-12-21 期</span><span>每日更新 · 北京时间 09:00 启动检索</span></div></div>
+</header><nav class="site-nav" aria-label="主导航"><a class="nav-link" href="../index.html">头版</a><a class="nav-link" href="../issues/2026-12-21.html">本期速递</a><a class="nav-link" href="../pages/catalog.html">论文目录</a><a class="nav-link" href="../pages/dblp.html">DBLP 论文库</a><a class="nav-link" href="../pages/timeline.html">时间线</a><span class="nav-streak">◆ 连续追踪 <b data-streak>0</b> 天</span></nav>
+<main><article class="detail-wrap" data-pid="2612.20492"><div class="detail">
+<div class="kicker">证据与溯源 · P1 · arXiv 2026-12-13</div>
+<h1>Policy-Gated Verifiable Inference for GraphRAG</h1><p class="meta">AmirAli Hosseini Abrishami, Sadegh Dorri Nogoorani</p>
+<div class="paper-actions"><a href="https://arxiv.org/abs/2612.20492">arXiv 原文</a></div>
+<h2>快速摘要</h2><p>普通引用只能指出文本出处，很难还原回答时用过的子图和当时生效的审核规则。作者给回答附上带签名的记录，保存查询、片段摘要值、遍历子图、主张对应实体以及策略判断。实验涵盖六套监管语料和两个模型，每个模型做了 4,080 次分层消融；作者报告加入记录后评测表现变化很小。</p><h2>核心问题</h2><p>普通引用只能指出文本出处，很难还原回答时用过的子图和当时生效的审核规则。</p><h2>方法怎么做</h2><p>作者给回答附上带签名的记录，保存查询、片段摘要值、遍历子图、主张对应实体以及策略判断。</p><h2>主要贡献</h2><p>将检索时的证据与放行、附条件回答或拒答的决策保存在一起，支持第三方核对记录完整性。</p><h2>证据和实验</h2><p>实验涵盖六套监管语料和两个模型，每个模型做了 4,080 次分层消融；作者报告加入记录后评测表现变化很小。</p><h2>边界与风险</h2><p>记录完整只能说明保存的信息未被改动，仍需另外核对来源是否正确、证据能否支撑结论。</p><h2>建议阅读顺序</h2><p>先看一次回答记录了哪些信息，再区分完整性核验和事实正确性评测。</p><details><summary>查看作者摘要原文</summary><p lang="en">Deploying retrieval-augmented generation (RAG) in high-risk, audit-critical environments requires verifiable evidence provenance and immutable state. Standard textual citations provide surface-level attribution but fail to cryptographically bind responses to query-time retrieval state or guarantee temporal integrity. We present a GraphRAG architecture that pairs each served response with a digitally signed Verifiable Inference Receipt. Canonically serialized receipts capture retrieval state (queries, chunk digests, traversed subgraphs) and governance outputs: claim-entity bindings and the ternary decision (allow, qualify, abstain) of Candor, a versioned policy engine whose active version is bound into the receipt. Receipts are committed to an append-only Merkle log, enabling third-party auditors with only the public key to verify log inclusion and message integrity. We evaluated the architecture over 4,080 layer-wise ablation runs per model across six regulatory corpora and two hosted LLMs. The evaluations show that receipt generation incurs minimal performance variance of at most 0.007 relative to baseline graph and policy operations, yet adds verifiability to all responses. A three-judge rescoring and a measured comparison with a signed-citation baseline support these findings.</p></details><div class="paper-actions"><a href="../issues/2026-12-21.html">返回 2026-12-21 速递</a><a href="../pages/catalog.html">论文目录 →</a></div>
+</div><aside class="detail-side"><button class="readbtn" type="button" data-read-toggle="2612.20492" title="标记已读" aria-label="标记已读">✓</button> 标记已读<dl>
+<dt>一句话导读</dt><dd>给每次回答保留可核验的检索记录，便于事后检查系统当时看到了什么。</dd>
+<dt>选编日期</dt><dd>2026-12-21</dd><dt>关键词</dt><dd>graphrag, rag</dd></dl>
+<a href="../pages/dblp.html">浏览 DBLP 论文库 →</a></aside></article></main><footer class="footer"><div>跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。</div><div>阅读进度保存在当前浏览器</div></footer>
+<script src="../assets/graphrag.js"></script></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MuR2: Mutually Guided Retrieval and Reasoning in GraphRAG for Knowledge Graph Question Answering · GraphRAG 研究速递</title>
+<meta name="description" content="跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/graphrag.css"></head>
+<body><header class="masthead">
+<div class="masthead-kicker">A research digest for Graph-Based Retrieval-Augmented Generation</div>
+<div class="masthead-row"><a class="brand" href="../index.html">GraphRAG 研究速递</a>
+<div class="masthead-meta"><span>第 2026-12-20 期</span><span>每日更新 · 北京时间 09:00 启动检索</span></div></div>
+</header><nav class="site-nav" aria-label="主导航"><a class="nav-link" href="../index.html">头版</a><a class="nav-link" href="../issues/2026-12-20.html">本期速递</a><a class="nav-link" href="../pages/catalog.html">论文目录</a><a class="nav-link" href="../pages/dblp.html">DBLP 论文库</a><a class="nav-link" href="../pages/timeline.html">时间线</a><span class="nav-streak">◆ 连续追踪 <b data-streak>0</b> 天</span></nav>
+<main><article class="detail-wrap" data-pid="2612.10481"><div class="detail">
+<div class="kicker">GraphRAG / KGQA retrieval and reasoning · P1 · arXiv 2026-12-07</div>
+<h1>MuR2: Mutually Guided Retrieval and Reasoning in GraphRAG for Knowledge Graph Question Answering</h1><p class="meta">Qian Guo, Yajing Wu, Yongqiang Tang, Wensheng Zhang</p>
+<div class="paper-actions"><a href="https://arxiv.org/abs/2612.10481">arXiv 原文</a></div>
+<h2>快速摘要</h2><p>MuR2 针对图检索器与语言模型分阶段决策造成的语义错位，设计检索和推理相互引导的框架。训练时将正确答案实体的图表示对齐到语言语义特征，并把实体分数和路径相关性结合起来排序。随后系统从检索到的路径事实构造子问题，帮助语言模型围绕实际可用的图证据推理；论文报告其在同设置对比中提升 KGQA 的 H@1 与 F1。</p><h2>核心问题</h2><p>图检索和语言模型推理通常分开决策，检索到的关系可能无法对应模型对问题的理解。</p><h2>方法怎么做</h2><p>用语言语义监督 GNN 实体检索，并用检索路径事实生成与候选答案相关的子问题。</p><h2>主要贡献</h2><p>通过实体语义对齐、路径相关性排序和证据驱动的问题分解实现双向引导。</p><h2>证据和实验</h2><p>摘要报告在知识图谱问答基准上，相同实验设置下的 H@1 与 F1 优于所比较 GraphRAG 方法。</p><h2>边界与风险</h2><p>需要查看训练信号、路径构造和问题生成各自的消融，并核实不同图谱规模下的成本。</p><h2>建议阅读顺序</h2><p>先看 GNN 语义监督，再看路径相关性排序和子问题生成，最后读 H@1/F1 消融。</p><details><summary>查看作者摘要原文</summary><p lang="en">Graph-based Retrieval-Augmented Generation (GraphRAG) supports Knowledge Graph Question Answering (KGQA) by retrieving relational evidence with a Graph Neural Network (GNN) for Large Language Model (LLM) reasoning. However, in most GraphRAG frameworks, retrievers and LLM reasoners often make key decisions at separate stages, which can leave evidence selection semantically misaligned with the reasoner&#x27;s interpretation of the question. To this end, we propose MuR2 (Mutually Guided Retrieval and Reasoning), which uses language semantics to guide GNN retrieval and retrieved relations to guide LLM question decomposition. Specifically, to provide feature-level semantic supervision beyond answer-entity labels, MuR2 aligns projected final states of reachable correct-answer entities with frozen semantic features during training. Further, we combine entity scores with maximum accumulated path relevance in both the intermediate ranking loss and final candidate ranking. In turn, MuR2 constructs reference questions from retrieved path facts and selects them by question relevance and candidate rank, helping the LLM formulate subquestions that correspond to the available graph evidence. Extensive experiments on KGQA benchmarks demonstrate the effectiveness of MuR2, achieving state-of-the-art performance in both H@1 and F1 among the compared GraphRAG methods under identical settings.</p></details><div class="paper-actions"><a href="../issues/2026-12-20.html">返回 2026-12-20 速递</a><a href="../pages/catalog.html">论文目录 →</a></div>
+</div><aside class="detail-side"><button class="readbtn" type="button" data-read-toggle="2612.10481" title="标记已读" aria-label="标记已读">✓</button> 标记已读<dl>
+<dt>一句话导读</dt><dd>让图神经网络检索和语言模型问题分解互相提供信号，减少证据与推理目标错位。</dd>
+<dt>选编日期</dt><dd>2026-12-20</dd><dt>关键词</dt><dd>graphrag, knowledge graph, graph-based retrieval, graph neural, rag</dd></dl>
+<a href="../pages/dblp.html">浏览 DBLP 论文库 →</a></aside></article></main><footer class="footer"><div>跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。</div><div>阅读进度保存在当前浏览器</div></footer>
+<script src="../assets/graphrag.js"></script></body></html>

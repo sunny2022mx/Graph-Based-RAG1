@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BadCarrier: Exploiting GraphRAG Retrieval Interfaces for Prompt Injection · GraphRAG 研究速递</title>
+<meta name="description" content="跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/graphrag.css"></head>
+<body><header class="masthead">
+<div class="masthead-kicker">A research digest for Graph-Based Retrieval-Augmented Generation</div>
+<div class="masthead-row"><a class="brand" href="../index.html">GraphRAG 研究速递</a>
+<div class="masthead-meta"><span>第 2026-12-23 期</span><span>每日更新 · 北京时间 09:00 启动检索</span></div></div>
+</header><nav class="site-nav" aria-label="主导航"><a class="nav-link" href="../index.html">头版</a><a class="nav-link" href="../issues/2026-12-23.html">本期速递</a><a class="nav-link" href="../pages/catalog.html">论文目录</a><a class="nav-link" href="../pages/dblp.html">DBLP 论文库</a><a class="nav-link" href="../pages/timeline.html">时间线</a><span class="nav-streak">◆ 连续追踪 <b data-streak>0</b> 天</span></nav>
+<main><article class="detail-wrap" data-pid="2612.14246"><div class="detail">
+<div class="kicker">图检索安全 · AAAI 2027 已录用 · P1 · arXiv 2026-12-09</div>
+<h1>BadCarrier: Exploiting GraphRAG Retrieval Interfaces for Prompt Injection</h1><p class="meta">Xinlong Xu, Leiming Yan</p>
+<div class="paper-actions"><a href="https://arxiv.org/abs/2612.14246">arXiv 原文</a></div>
+<h2>快速摘要</h2><p>GraphRAG 会把图上获得检索相关性的对象再投影成文本送入 LLM，但这两个环节并不相同。BadCarrier 把 GraphRAG 检索形式化为查询—图映射、图传播、图到文本投影三个环节，发现结构性提示投递漏洞：文档中的查询对齐路由块可以先取得图入口并传播相关性，投影再把同一文档的提示块送到生成器。作为黑盒文档注入攻击，它在 Microsoft GraphRAG、HippoRAG 2 和 PropRAG 上，用 HotpotQA 与 2WikiMultiHopQA，让 GPT-4o-mini 在 52.1–92.9% 的回答中输出一个无害标记，比最强基线高 3.8–45.8 个百分点。</p><h2>核心问题</h2><p>传统 RAG 攻击聚焦段落检索或答案生成，GraphRAG 攻击多针对图知识或推理；但检索三段流程之间“检索对象 ≠ 暴露文本”的错位尚未被系统研究。</p><h2>方法怎么做</h2><p>先把 GraphRAG 检索形式化为查询—图映射、图传播、图到文本投影；再用查询感知的黑盒文档注入，把查询对齐的路由块与提示块放进同一篇文档。</p><h2>主要贡献</h2><p>指认出结构性提示投递漏洞并给出 BadCarrier 攻击，在三种 GraphRAG 系统上检验其可迁移性。</p><h2>证据和实验</h2><p>两个基准上，GPT-4o-mini 的标记引出率为 52.1–92.9%，比最强基线高 3.8–45.8 个百分点；相对 graph-aware 基线高 47.9–68.0 个百分点，同时少用 79.1–79.8% 的词。</p><h2>边界与风险</h2><p>攻击依赖查询对齐的路由块与提示块配合；真实部署中的来源过滤、投影策略和校验机制可能改变成功率，需要核对威胁模型与防御评估。</p><h2>建议阅读顺序</h2><p>先看三段检索的形式化和漏洞定义，再看文档如何同时扮演两个角色，最后对照基线、消融与防御边界。</p><details><summary>查看作者摘要原文</summary><p lang="en">Graph Retrieval-Augmented Generation (GraphRAG) can expose source text that was not itself ranked for query relevance. Prior attacks on conventional RAG target passage retrieval or answer generation, while attacks on GraphRAG typically target graph knowledge or reasoning. By formalizing GraphRAG retrieval as query-to-graph mapping, graph propagation, and graph-to-text projection, we identify a structural prompt-delivery vulnerability: the graph object that earns retrieval relevance need not be the text exposed to the large language model (LLM). The vulnerability allows query-aligned entries extracted from a routing block to gain graph access and propagate relevance, while projection returns their shared prompt-bearing document to the answer generator. To exploit this vulnerability, we design BadCarrier, a query-aware black-box document-injection attack that co-locates a query-aligned routing block and a prompt block in one document. Across Microsoft GraphRAG, HippoRAG 2, and PropRAG on HotpotQA and 2WikiMultiHopQA, BadCarrier elicits a harmless marker from GPT-4o-mini in 52.1-92.9% of answers, exceeding the strongest baseline by 3.8-45.8 percentage points. Against the graph-aware baseline, it gains 47.9-68.0 points while using 79.1-79.8% fewer words. Controlled ablations link graph entry, relevance transfer, and prompt exposure to distinct retrieval interfaces.</p></details><div class="paper-actions"><a href="../issues/2026-12-23.html">返回 2026-12-23 速递</a><a href="../pages/catalog.html">论文目录 →</a></div>
+</div><aside class="detail-side"><button class="readbtn" type="button" data-read-toggle="2612.14246" title="标记已读" aria-label="标记已读">✓</button> 标记已读<dl>
+<dt>一句话导读</dt><dd>利用“被图检索到的不一定是送给模型的文本”这一错位，让一篇文档同时充当路由入口和提示注入载体。</dd>
+<dt>选编日期</dt><dd>2026-12-23</dd><dt>关键词</dt><dd>graphrag, rag</dd></dl>
+<a href="../pages/dblp.html">浏览 DBLP 论文库 →</a></aside></article></main><footer class="footer"><div>跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。</div><div>阅读进度保存在当前浏览器</div></footer>
+<script src="../assets/graphrag.js"></script></body></html>

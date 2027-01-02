@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plasma GraphRAG: Physics-Grounded Parameter Selection for Gyrokinetic Simulations · GraphRAG 研究速递</title>
+<meta name="description" content="跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/graphrag.css"></head>
+<body><header class="masthead">
+<div class="masthead-kicker">A research digest for Graph-Based Retrieval-Augmented Generation</div>
+<div class="masthead-row"><a class="brand" href="../index.html">GraphRAG 研究速递</a>
+<div class="masthead-meta"><span>第 2027-01-01 期</span><span>每日更新 · 北京时间 09:00 启动检索</span></div></div>
+</header><nav class="site-nav" aria-label="主导航"><a class="nav-link" href="../index.html">头版</a><a class="nav-link" href="../issues/2027-01-01.html">本期速递</a><a class="nav-link" href="../pages/catalog.html">论文目录</a><a class="nav-link" href="../pages/dblp.html">DBLP 论文库</a><a class="nav-link" href="../pages/timeline.html">时间线</a><span class="nav-streak">◆ 连续追踪 <b data-streak>0</b> 天</span></nav>
+<main><article class="detail-wrap" data-pid="2604.06279"><div class="detail">
+<div class="kicker">等离子体物理应用 · P2 · arXiv 2026-04-07</div>
+<h1>Plasma GraphRAG: Physics-Grounded Parameter Selection for Gyrokinetic Simulations</h1><p class="meta">Ruichen Zhang, Feda AlMuhisen, Chenguang Wan, Zhisong Qu, Kunpeng Li, Youngwoo Cho, Kyungtak Lim, Virginie Grandgirard, Xavier Garbet</p>
+<div class="paper-actions"><a href="https://arxiv.org/abs/2604.06279">arXiv 原文</a><a href="https://dblp.org/rec/journals/corr/abs-2604-06279">DBLP · CoRR 2026</a> <a href="https://doi.org/10.48550/ARXIV.2604.06279">DOI ↗</a></div>
+<h2>快速摘要</h2><p>参数选择对回旋动理学等离子体模拟至关重要，但目前主要靠人工文献综述，低效且不一致。Plasma GraphRAG 把 GraphRAG 与 LLM 结合，自动识别有物理依据的参数范围：从精选等离子体文献构建领域特定知识图，并支持对图锚定实体与关系的结构化检索，让 LLM 生成准确、考虑上下文的建议。作者在全面性、多样性、grounding、幻觉和 empowerment 五个指标上广泛评测，报告总体质量比 vanilla RAG 高 10% 以上，幻觉率最高降低 25%；论文认为这除提升模拟可靠性外，也为复杂数据丰富领域的科学发现提供方法。</p><h2>核心问题</h2><p>回旋动理学模拟的参数选择靠人工文献综述，效率低且不一致；需要自动、基于物理知识的参数范围推荐。</p><h2>方法怎么做</h2><p>Plasma GraphRAG 从精选等离子体文献构建领域特定知识图，启用对图锚定实体与关系的结构化检索，让 LLM 生成参数建议；用五项指标评测。</p><h2>主要贡献</h2><p>将 GraphRAG 用于等离子体模拟参数选择，报告质量提升与幻觉下降，并提出面向复杂科学领域的方法论。</p><h2>证据和实验</h2><p>全面性、多样性、grounding、幻觉、empowerment 五项指标上总体质量比 vanilla RAG 高 10% 以上，幻觉率最高降 25%。</p><h2>边界与风险</h2><p>领域特定文献与指标由作者选定；是否真正改善模拟结果与参数选取的可复现性，需核对实验与领域专家验证。</p><h2>建议阅读顺序</h2><p>先看领域知识图的构建与图锚定检索，再看五项指标结果；最后看物理有效性讨论。</p><details><summary>查看作者摘要原文</summary><p lang="en">Accurate parameter selection is fundamental to gyrokinetic plasma simulations, yet current practices rely heavily on manual literature reviews, leading to inefficiencies and inconsistencies. We introduce Plasma GraphRAG, a novel framework that integrates Graph Retrieval-Augmented Generation (GraphRAG) with large language models (LLMs) for automated, physics-grounded parameter range identification. By constructing a domain-specific knowledge graph from curated plasma literature and enabling structured retrieval over graph-anchored entities and relations, Plasma GraphRAG enables LLMs to generate accurate, context-aware recommendations. Extensive evaluations across five metrics, comprehensiveness, diversity, grounding, hallucination, and empowerment, demonstrate that Plasma GraphRAG outperforms vanilla RAG by over $10\%$ in overall quality and reduces hallucination rates by up to $25\%$. {Beyond enhancing simulation reliability, Plasma GraphRAG offers a methodology for accelerating scientific discovery across complex, data-rich domains.</p></details><div class="paper-actions"><a href="../issues/2027-01-01.html">返回 2027-01-01 速递</a><a href="../pages/catalog.html">论文目录 →</a></div>
+</div><aside class="detail-side"><button class="readbtn" type="button" data-read-toggle="2604.06279" title="标记已读" aria-label="标记已读">✓</button> 标记已读<dl>
+<dt>一句话导读</dt><dd>为回旋动理学模拟从精选等离子体文献构建领域知识图，让 LLM 做图锚定的结构化检索并给出有物理依据的参数范围；总体质量比 vanilla RAG 高 10% 以上、幻觉最高降 25%。</dd>
+<dt>选编日期</dt><dd>2027-01-01</dd><dt>关键词</dt><dd>graphrag, knowledge graph, rag</dd></dl>
+<a href="../pages/dblp.html">浏览 DBLP 论文库 →</a></aside></article></main><footer class="footer"><div>跟踪图结构检索、知识图谱增强生成、多跳检索与长期记忆的研究进展。</div><div>阅读进度保存在当前浏览器</div></footer>
+<script src="../assets/graphrag.js"></script></body></html>
